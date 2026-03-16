@@ -1,0 +1,56 @@
+%% JARVIS Framework: How It Works
+%% Renders in Mermaid Live (https://mermaid.live) or Cursor/VS Code Mermaid preview
+
+flowchart TB
+    subgraph User["You (User)"]
+        Cursor["Cursor IDE\n(Chat / Composer / Agent)"]
+    end
+
+    subgraph JARVIS["JARVIS Framework"]
+        Rules[".cursorrules &\n.cursor/rules/"]
+        Discovery["capability-discovery.py\n(.cursor/capability-report.json)"]
+        Creds["jarvis-credentials/\ncredentials.env"]
+        Hooks["Cursor Hooks\n(compliance, audit, etc.)"]
+        Automation["Automation/\n(Python & shell scripts)"]
+        JarvisMCP["JARVIS MCP Server\n(jarvis_* tools)"]
+    end
+
+    subgraph MCP["Other MCP Servers (80 tools total)"]
+        Slack["Slack"]
+        MSLearn["MS Learn"]
+        Browser["Browser"]
+        CursorMCP["Cursor MCP"]
+        Atlassian["Atlassian\n(Jira, Confluence)"]
+        PAI["PAI\n(context, local AI)"]
+        Fabric["Fabric\n(233 patterns)"]
+    end
+
+    subgraph External["External Systems & Programs"]
+        GitHub["GitHub\n(API, clone)"]
+        AtlassianAPI["Atlassian API\n(Jira, Confluence)"]
+        QuickBase["QuickBase API"]
+        Contrast["Contrast Security API"]
+        Kali["JARVIS-Kali VM\n(SSH, DAST)"]
+        Semgrep["Semgrep\n(CommandCenter)"]
+        Trivy["Trivy\n(CommandCenter)"]
+    end
+
+    Cursor --> Rules
+    Cursor --> Discovery
+    Cursor --> JarvisMCP
+    Cursor --> MCP
+    Rules --> Discovery
+    JarvisMCP --> Creds
+    Automation --> Creds
+    Automation --> GitHub
+    Automation --> AtlassianAPI
+    Automation --> QuickBase
+    Automation --> Contrast
+    Automation --> Kali
+    Automation --> Semgrep
+    Automation --> Trivy
+    Atlassian --> AtlassianAPI
+    JarvisMCP --> MCP
+    Discovery -.-> JarvisMCP
+    Discovery -.-> MCP
+    Discovery -.-> Automation

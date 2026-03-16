@@ -1,0 +1,4 @@
+---
+jarvis_cluster_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOuGu/MMFwo78zyFUkmLvfXLX06RTlPQRuu8K+XbRj/5 jarvis-cluster@SIGIL"
+user_bin_dir: "{{ ansible_env.HOME }}/bin"
+user_local_bin: "{{ ansible_env.HOME }}/.local/bin"

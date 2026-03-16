@@ -1,0 +1,19 @@
+[Unit]
+Description=JARVIS Web Platform (Next.js)
+After=network.target pocketbase.service
+Wants=pocketbase.service
+
+[Service]
+Type=simple
+User=augustine
+WorkingDirectory={{ jarvis_web_dir }}
+ExecStart=/usr/bin/node {{ jarvis_web_dir }}/.next/standalone/server.js
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=4096
+ProtectSystem=strict
+ReadWritePaths={{ jarvis_web_dir }}
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

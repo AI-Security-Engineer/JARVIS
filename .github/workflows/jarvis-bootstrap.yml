@@ -1,0 +1,102 @@
+# Validate tool bootstrap, capability discovery, and cross-platform portability on PR.
+# Linux (P0) and macOS (P1) are tested. Windows runner deferred until Phase 3 Python
+# wrappers are fully validated in production.
+name: JARVIS Bootstrap
+
+on:
+  pull_request:
+    branches: [master, main]
+  push:
+    branches: [master, main]
+
+jobs:
+  bootstrap:
+    name: Bootstrap (${{ matrix.os }} / Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install uv
+        run: pip install uv --quiet
+
+      - name: Bootstrap (regen only)
+        run: python3 Automation/jarvis-tool-bootstrap.py --regen --quiet
+
+      - name: Capability discovery
+        run: |
+          python3 Automation/capability-discovery.py --format json --output .cursor/capability-report.json || true
+          test -f .cursor/capability-report.json && echo "Capability report generated" || echo "Discovery completed (report optional)"
+
+      - name: Cross-platform portability tests (includes uv-priority tests)
+        run: |
+          uv pip install pytest --quiet
+          python3 -m pytest tests/test_cross_platform.py -v --tb=short \
+            --junit-xml=test-reports/cross-platform-${{ matrix.os }}-py${{ matrix.python-version }}.xml
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: test-reports/
+          if-no-files-found: ignore
+
+      - name: Smoke test
+        run: python3 Automation/smoke-test-cross-platform.py
+
+  macos-brew-install:
+    name: macOS Brew Install
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        run: pip install uv --quiet
+
+      - name: Install via Brewfile (core formulae only)
+        run: |
+          brew bundle --file=Brewfile --no-lock 2>&1 | tail -30 || true
+
+      - name: Install Python tools (uv preferred, fallback pipx)
+        run: |
+          uv tool install semgrep 2>/dev/null || pipx install semgrep || true
+          uv tool install checkov 2>/dev/null || pipx install checkov || true
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+
+      - name: Bootstrap audit and regen
+        run: python3 Automation/jarvis-tool-bootstrap.py --regen --quiet
+
+      - name: Verify tool count
+        run: |
+          python3 -c "
+          import json, pathlib
+          cap = pathlib.Path('.cursor/jarvis-kali-capabilities.json')
+          if cap.exists():
+              r = json.loads(cap.read_text())
+              n = r.get('tools_installed', 0)
+              print(f'Tools installed: {n}')
+              assert n >= 15, f'Expected >=15 tools on macOS CI, got {n}'
+          else:
+              print('Capabilities file not generated (non-fatal in CI)')
+          "
+
+      - name: Cross-platform tests (includes uv-priority tests)
+        run: |
+          uv pip install pytest --quiet
+          python3 -m pytest tests/test_cross_platform.py -v --tb=short

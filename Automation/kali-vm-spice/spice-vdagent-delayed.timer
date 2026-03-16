@@ -1,0 +1,11 @@
+[Unit]
+Description=Delayed start of SPICE vdagent (after socket exists)
+After=graphical-session.target
+
+[Timer]
+# Start 8 seconds after user's systemd starts (graphical login)
+# so /run/spice-vdagentd/spice-vdagent-sock exists
+OnBootSec=8
+
+[Install]
+WantedBy=timers.target

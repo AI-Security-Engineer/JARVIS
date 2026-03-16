@@ -1,0 +1,167 @@
+# JARVIS Framework — Kali Linux Container
+# Identical tooling on macOS, Linux, and Windows via Docker.
+# Based on kalilinux/kali-rolling for native access to security tool repos.
+#
+# Build:  docker build -f Dockerfile.kali -t jarvis:kali .
+# Run:    docker run -it -v ~/Cursor_Projects/Projects:/projects jarvis:kali
+# Scan:   docker run --rm -v ~/Cursor_Projects/Projects:/projects jarvis:kali \
+#           python3 Automation/run-security-scan-pipeline.py --repo owner/repo --project-folder
+
+FROM kalilinux/kali-rolling
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8
+
+# ════════════════════════════════════════════════════════════════
+# 1. System packages + Kali security tools (apt — native to Kali)
+# ════════════════════════════════════════════════════════════════
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    # Core utilities
+    curl wget git jq unzip ca-certificates gnupg lsb-release \
+    build-essential libffi-dev libssl-dev pkg-config \
+    # Python
+    python3 python3-pip python3-venv python3-dev \
+    # Kali security tools (Rule 08)
+    nmap masscan nikto whatweb dirb gobuster \
+    subfinder httpx-toolkit nuclei \
+    sqlmap wfuzz feroxbuster sslscan \
+    # Ruby (for some tools)
+    ruby ruby-dev ruby-bundler \
+    && rm -rf /var/lib/apt/lists/*
+
+# ════════════════════════════════════════════════════════════════
+# 2. Go runtime
+# ════════════════════════════════════════════════════════════════
+ARG GO_VERSION=1.24.1
+RUN ARCH=$(dpkg --print-architecture) && \
+    curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-${ARCH}.tar.gz" \
+    | tar -xz -C /usr/local
+ENV PATH="/usr/local/go/bin:/root/go/bin:${PATH}"
+
+# ════════════════════════════════════════════════════════════════
+# 3. Node.js LTS
+# ════════════════════════════════════════════════════════════════
+ARG NODE_VERSION=22
+RUN mkdir -p /etc/apt/keyrings && \
+    curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
+    | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg && \
+    echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_${NODE_VERSION}.x nodistro main" \
+    > /etc/apt/sources.list.d/nodesource.list && \
+    apt-get update && \
+    apt-get install -y nodejs && \
+    rm -rf /var/lib/apt/lists/*
+
+# ════════════════════════════════════════════════════════════════
+# 4. Java (Temurin JDK) + Maven + Gradle
+# ════════════════════════════════════════════════════════════════
+ARG JAVA_VERSION=21
+RUN mkdir -p /etc/apt/keyrings && \
+    curl -fsSL https://packages.adoptium.net/artifactory/api/gpg/key/public \
+    | gpg --dearmor -o /etc/apt/keyrings/adoptium.gpg && \
+    echo "deb [signed-by=/etc/apt/keyrings/adoptium.gpg] https://packages.adoptium.net/artifactory/deb bookworm main" \
+    > /etc/apt/sources.list.d/adoptium.list && \
+    apt-get update && \
+    apt-get install -y --no-install-recommends temurin-${JAVA_VERSION}-jdk && \
+    rm -rf /var/lib/apt/lists/*
+RUN ln -sf /usr/lib/jvm/temurin-*-jdk-* /usr/lib/jvm/java-home
+ENV JAVA_HOME="/usr/lib/jvm/java-home"
+
+ARG MAVEN_VERSION=3.9.9
+RUN curl -fsSL "https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz" \
+    | tar -xz -C /opt && \
+    ln -s /opt/apache-maven-${MAVEN_VERSION}/bin/mvn /usr/local/bin/mvn
+
+ARG GRADLE_VERSION=8.12
+RUN curl -fsSL "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip" \
+    -o /tmp/gradle.zip && \
+    unzip -q /tmp/gradle.zip -d /opt && \
+    ln -s /opt/gradle-${GRADLE_VERSION}/bin/gradle /usr/local/bin/gradle && \
+    rm /tmp/gradle.zip
+
+# ════════════════════════════════════════════════════════════════
+# 5. Go-based security tools (not in Kali repos or need latest)
+# ════════════════════════════════════════════════════════════════
+RUN go install github.com/anchore/grype/cmd/grype@latest && \
+    go install github.com/anchore/syft/cmd/syft@latest
+
+# ════════════════════════════════════════════════════════════════
+# 6. Binary security tools (pinned versions)
+# ════════════════════════════════════════════════════════════════
+RUN curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh \
+    | sh -s -- -b /usr/local/bin
+
+ARG GITLEAKS_VERSION=8.30.0
+RUN DPKG_ARCH=$(dpkg --print-architecture) && \
+    case "$DPKG_ARCH" in amd64) GL_ARCH=x64;; arm64) GL_ARCH=arm64;; *) GL_ARCH=$DPKG_ARCH;; esac && \
+    curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_${GL_ARCH}.tar.gz" \
+    | tar -xz -C /usr/local/bin gitleaks
+
+ARG HADOLINT_VERSION=2.14.0
+RUN DPKG_ARCH=$(dpkg --print-architecture) && \
+    case "$DPKG_ARCH" in amd64) HL_ARCH=x86_64;; arm64) HL_ARCH=arm64;; *) HL_ARCH=$DPKG_ARCH;; esac && \
+    curl -sSfL -o /usr/local/bin/hadolint \
+    "https://github.com/hadolint/hadolint/releases/download/v${HADOLINT_VERSION}/hadolint-Linux-${HL_ARCH}" && \
+    chmod +x /usr/local/bin/hadolint
+
+ARG OSV_SCANNER_VERSION=1.9.2
+RUN ARCH=$(dpkg --print-architecture) && \
+    curl -sSfL -o /usr/local/bin/osv-scanner \
+    "https://github.com/google/osv-scanner/releases/download/v${OSV_SCANNER_VERSION}/osv-scanner_linux_${ARCH}" && \
+    chmod +x /usr/local/bin/osv-scanner
+
+RUN curl -sSfL https://raw.githubusercontent.com/trufflesecurity/trufflehog/main/scripts/install.sh \
+    | sh -s -- -b /usr/local/bin 2>/dev/null || true
+
+# ════════════════════════════════════════════════════════════════
+# 7. uv + Python virtual environment
+# ════════════════════════════════════════════════════════════════
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+ENV VIRTUAL_ENV=/jarvis/.venv \
+    PATH="/jarvis/.venv/bin:${PATH}"
+RUN uv venv /jarvis/.venv
+
+# ════════════════════════════════════════════════════════════════
+# 8. Python security tools (via uv into venv)
+# ════════════════════════════════════════════════════════════════
+RUN uv pip install --no-cache \
+    semgrep checkov detect-secrets
+
+# ════════════════════════════════════════════════════════════════
+# 9. JARVIS Framework
+# ════════════════════════════════════════════════════════════════
+WORKDIR /jarvis
+
+COPY pyproject.toml uv.lock ./
+COPY jarvis-common/ ./jarvis-common/
+RUN uv pip install --no-cache \
+    python-docx markdown markdown2 openpyxl pandas numpy matplotlib Pillow \
+    PyYAML jsonschema requests playwright plotly kaleido jinja2 && \
+    uv pip install --no-cache -e ./jarvis-common
+
+COPY Automation/ ./Automation/
+COPY jarvis-mcp-server/ ./jarvis-mcp-server/
+COPY config/ ./config/
+COPY .cursorrules CLAUDE.md ./
+
+RUN cd jarvis-mcp-server && npm install --omit=dev 2>/dev/null || true
+
+RUN mkdir -p /projects /credentials /shared-outputs logs .cursor
+
+# ════════════════════════════════════════════════════════════════
+# 10. Environment + verification
+# ════════════════════════════════════════════════════════════════
+ENV JARVIS_ROOT=/jarvis \
+    JARVIS_PROJECTS_ROOT=/projects \
+    JARVIS_CONTAINER=1 \
+    JARVIS_CONTAINER_RUNTIME=docker
+
+RUN python3 -c "\
+from jarvis_common.environment import detect_environment; \
+e = detect_environment(); \
+print(f'Platform: {e.platform.value}'); \
+print(f'Container: {e.is_containerized}'); \
+print(f'JARVIS root: {e.jarvis_root}'); \
+print(f'Projects root: {e.projects_root}'); \
+" && echo "=== JARVIS Kali container built successfully ==="
+
+ENTRYPOINT ["/bin/bash"]

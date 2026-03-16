@@ -1,0 +1,11 @@
+[Unit]
+Description=JARVIS Security Review Automation Timer - Daily at 6 AM
+Requires=security-review-automation.service
+
+[Timer]
+OnCalendar=daily
+OnCalendar=06:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

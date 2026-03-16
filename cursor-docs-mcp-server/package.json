@@ -1,0 +1,27 @@
+{
+  "name": "cursor-docs-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for accessing Cursor documentation",
+  "type": "module",
+  "main": "index.ts",
+  "bin": {
+    "cursor-docs-mcp": "./index.ts"
+  },
+  "scripts": {
+    "start": "tsx index.ts",
+    "dev": "tsx watch index.ts",
+    "build": "tsc",
+    "test": "npx @modelcontextprotocol/inspector tsx index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "axios": "^1.7.0",
+    "cheerio": "^1.0.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  }
+}

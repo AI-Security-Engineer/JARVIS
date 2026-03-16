@@ -1,0 +1,14 @@
+[Unit]
+Description=JARVIS Security Review Automation - Daily AppSec Email Analysis
+After=network.target
+
+[Service]
+Type=oneshot
+User=augustine
+WorkingDirectory=/home/augustine/Cursor_Projects/JARVIS
+ExecStart=/home/augustine/Cursor_Projects/JARVIS/Automation/schedule_security_review_automation.sh
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

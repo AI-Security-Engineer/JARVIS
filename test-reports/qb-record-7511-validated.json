@@ -1,0 +1,92 @@
+{
+  "app_id": "bfd7gf8wa",
+  "table_id": "bfd7g2jar",
+  "record_id": "7511",
+  "url": "https://candescent.quickbase.com/nav/app/bfd7gf8wa/table/bfd7g2jar/action/dr?rid=7511",
+  "record": {
+    "10": {
+      "value": "javascript:void(window.open('https://candescent.quickbase.com/tools/copyParentChildren.html?dbid=bfd7g2jar&recurse=1&dest=new&namefid=6&rid=7511','copyRecursive','top=240,left=320,width=400,height=150,location=no,menubar=no,toolbar=no'))"
+    },
+    "11": {
+      "value": "3.2.3"
+    },
+    "12": {
+      "value": false
+    },
+    "13": {
+      "value": {
+        "email": "augustine.jolliffe@candescent.com",
+        "id": "68126708.p6mb",
+        "name": "Augustine Jolliffe"
+      }
+    },
+    "14": {
+      "value": "In Progress"
+    },
+    "15": {
+      "value": "Granted"
+    },
+    "16": {
+      "value": {
+        "email": "Isabelle.Uwimana@candescent.com",
+        "id": "66841799.cz3b",
+        "name": "Isabelle Uwimana"
+      }
+    },
+    "17": {
+      "value": ""
+    },
+    "6": {
+      "value": "Business Banking Reports 3.2.3 Release"
+    },
+    "7": {
+      "value": ""
+    },
+    "8": {
+      "value": "https://candescent.quickbase.com/db/bfd7gf9e9?a=API_GenAddRecordForm&_fid_12=7511&z="
+    }
+  },
+  "fields": {
+    "10": {
+      "value": "javascript:void(window.open('https://candescent.quickbase.com/tools/copyParentChildren.html?dbid=bfd7g2jar&recurse=1&dest=new&namefid=6&rid=7511','copyRecursive','top=240,left=320,width=400,height=150,location=no,menubar=no,toolbar=no'))"
+    },
+    "11": {
+      "value": "3.2.3"
+    },
+    "12": {
+      "value": false
+    },
+    "13": {
+      "value": {
+        "email": "augustine.jolliffe@candescent.com",
+        "id": "68126708.p6mb",
+        "name": "Augustine Jolliffe"
+      }
+    },
+    "14": {
+      "value": "In Progress"
+    },
+    "15": {
+      "value": "Granted"
+    },
+    "16": {
+      "value": {
+        "email": "Isabelle.Uwimana@candescent.com",
+        "id": "66841799.cz3b",
+        "name": "Isabelle Uwimana"
+      }
+    },
+    "17": {
+      "value": ""
+    },
+    "6": {
+      "value": "Business Banking Reports 3.2.3 Release"
+    },
+    "7": {
+      "value": ""
+    },
+    "8": {
+      "value": "https://candescent.quickbase.com/db/bfd7gf9e9?a=API_GenAddRecordForm&_fid_12=7511&z="
+    }
+  }
+}

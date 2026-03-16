@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# JARVIS Worker - processes scan jobs from the job queue
+set -euo pipefail
+
+JOBS_DIR="{{ worker_jobs_dir }}"
+RESULTS_DIR="{{ worker_results_dir }}"
+POLL_INTERVAL="{{ poll_interval }}"
+
+process_job() {
+  local job_file="$1"
+  local job_id
+  job_id=$(basename "$job_file" .job)
+  local repo
+  repo=$(head -1 "$job_file")
+  local result_dir="${RESULTS_DIR}/${job_id}"
+
+  mkdir -p "$result_dir"
+  echo "Processing job $job_id: $repo"
+
+  local clone_dir="/tmp/jarvis-scan-${job_id}"
+  git clone --depth 1 "https://github.com/${repo}.git" "$clone_dir" 2>/dev/null || {
+    echo "FAILED: Could not clone $repo" > "${result_dir}/status.txt"
+    rm -f "$job_file"
+    return
+  }
+
+  # Run scan tools in parallel
+  semgrep --config auto --json "$clone_dir" > "${result_dir}/semgrep.json" 2>/dev/null &
+  trivy fs --format json "$clone_dir" > "${result_dir}/trivy.json" 2>/dev/null &
+  gitleaks detect --source "$clone_dir" --report-format json --report-path "${result_dir}/gitleaks.json" 2>/dev/null &
+  grype "dir:${clone_dir}" -o json > "${result_dir}/grype.json" 2>/dev/null &
+  wait
+
+  echo "COMPLETE" > "${result_dir}/status.txt"
+  rm -rf "$clone_dir"
+  mv "$job_file" "${job_file}.done"
+  echo "Job $job_id complete"
+}
+
+echo "JARVIS Worker started (poll every ${POLL_INTERVAL}s)"
+while true; do
+  for job_file in "${JOBS_DIR}"/*.job; do
+    [ -f "$job_file" ] || continue
+    process_job "$job_file"
+  done
+  sleep "$POLL_INTERVAL"
+done

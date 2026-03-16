@@ -1,0 +1,8 @@
+{
+  "setup-worktree-unix": ".cursor/setup-worktree-unix.sh",
+  "setup-worktree-windows": ".cursor/setup-worktree-windows.ps1",
+  "setup-worktree": [
+    "echo 'JARVIS worktree setup - using generic fallback'",
+    "echo 'For better support, ensure OS-specific scripts are defined'"
+  ]
+}

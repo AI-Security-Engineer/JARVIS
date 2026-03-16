@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jarvis.local/schemas/control_ownership.schema.json",
+  "title": "ControlOwnership",
+  "description": "Schema for Control Ownership Matrix - FFIEC-mandated accountability for controls",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "control_id",
+    "control_owner_role",
+    "control_owner_name",
+    "reviewer_role",
+    "reviewer_name",
+    "evidence_owner",
+    "escalation_owner",
+    "subsidiary",
+    "last_reviewed",
+    "review_frequency"
+  ],
+  "properties": {
+    "control_id": {
+      "type": "string",
+      "description": "Control identifier (e.g., NIST-CSF-2.0-GV.OC-01)",
+      "pattern": "^[A-Z0-9\\-\\.]+$",
+      "examples": ["NIST-CSF-2.0-GV.OC-01", "PCI-DSS-4.0-1.1.1"]
+    },
+    "control_owner_role": {
+      "type": "string",
+      "description": "Role of control owner",
+      "examples": ["CISO", "Security Architect", "VP Engineering", "Compliance Officer"]
+    },
+    "control_owner_name": {
+      "type": "string",
+      "description": "Name of control owner (person)",
+      "minLength": 1
+    },
+    "control_owner_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Email of control owner"
+    },
+    "reviewer_role": {
+      "type": "string",
+      "description": "Role of control reviewer",
+      "examples": ["Internal Audit", "Security Manager", "Compliance Manager"]
+    },
+    "reviewer_name": {
+      "type": "string",
+      "description": "Name of control reviewer (person)",
+      "minLength": 1
+    },
+    "reviewer_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Email of control reviewer"
+    },
+    "evidence_owner": {
+      "type": "string",
+      "description": "Person responsible for evidence collection",
+      "minLength": 1
+    },
+    "evidence_owner_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Email of evidence owner"
+    },
+    "escalation_owner": {
+      "type": "string",
+      "description": "Person for escalation",
+      "minLength": 1
+    },
+    "escalation_owner_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Email of escalation owner"
+    },
+    "subsidiary": {
+      "type": "string",
+      "description": "Subsidiary organization",
+      "enum": ["Candescent", "CSP", "D3", "DI", "Terafina", "Corporate", "All"]
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last review timestamp (ISO 8601)"
+    },
+    "review_frequency": {
+      "type": "string",
+      "description": "How often control is reviewed",
+      "enum": ["daily", "weekly", "monthly", "quarterly", "semi-annually", "annually"]
+    },
+    "next_review_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Next scheduled review date (YYYY-MM-DD)"
+    },
+    "delegation": {
+      "type": "object",
+      "description": "Delegation information if control is delegated",
+      "additionalProperties": false,
+      "properties": {
+        "is_delegated": {
+          "type": "boolean",
+          "description": "Whether control is delegated"
+        },
+        "delegate_name": {
+          "type": "string",
+          "description": "Name of delegate"
+        },
+        "delegate_email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email of delegate"
+        },
+        "delegation_start": {
+          "type": "string",
+          "format": "date",
+          "description": "Delegation start date"
+        },
+        "delegation_end": {
+          "type": "string",
+          "format": "date",
+          "description": "Delegation end date"
+        }
+      }
+    },
+    "backup_owner": {
+      "type": "object",
+      "description": "Backup owner information",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of backup owner"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email of backup owner"
+        },
+        "role": {
+          "type": "string",
+          "description": "Role of backup owner"
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes about control ownership"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record creation timestamp (ISO 8601)"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record last update timestamp (ISO 8601)"
+    }
+  }
+}

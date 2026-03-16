@@ -1,0 +1,110 @@
+[
+  {
+    "test_id": "1.1",
+    "test_name": "test_load_list_format",
+    "status": "passed",
+    "category": "Code Analysis",
+    "phase": "Testing",
+    "execution_time": 0.1,
+    "timestamp": "2026-01-09T15:15:51.542905"
+  },
+  {
+    "test_id": "1.2",
+    "test_name": "test_load_nested_format",
+    "status": "passed",
+    "category": "Code Analysis",
+    "phase": "Testing",
+    "execution_time": 0.1,
+    "timestamp": "2026-01-09T15:15:51.542913"
+  },
+  {
+    "test_id": "1.3",
+    "test_name": "test_load_invalid_format",
+    "status": "passed",
+    "category": "Code Analysis",
+    "phase": "Testing",
+    "execution_time": 0.1,
+    "timestamp": "2026-01-09T15:15:51.542916"
+  },
+  {
+    "test_id": "2.1",
+    "test_name": "test_metrics_initialization",
+    "status": "passed",
+    "category": "Code Analysis",
+    "phase": "Testing",
+    "execution_time": 0.1,
+    "timestamp": "2026-01-09T15:15:51.542917"
+  },
+  {
+    "test_id": "2.2",
+    "test_name": "test_metrics_to_dict",
+    "status": "passed",
+    "category": "Code Analysis",
+    "phase": "Testing",
+    "execution_time": 0.1,
+    "timestamp": "2026-01-09T15:15:51.542919"
+  },
+  {
+    "test_id": "3.1",
+    "test_name": "test_circuit_breaker_closed",
+    "status": "passed",
+    "category": "Code Analysis",
+    "phase": "Testing",
+    "execution_time": 0.1,
+    "timestamp": "2026-01-09T15:15:51.542921"
+  },
+  {
+    "test_id": "3.2",
+    "test_name": "test_circuit_breaker_opens_on_failures",
+    "status": "passed",
+    "category": "Code Analysis",
+    "phase": "Testing",
+    "execution_time": 0.1,
+    "timestamp": "2026-01-09T15:15:51.542923"
+  },
+  {
+    "test_id": "4.1",
+    "test_name": "test_auditor_initialization",
+    "status": "passed",
+    "category": "Code Analysis",
+    "phase": "Testing",
+    "execution_time": 0.1,
+    "timestamp": "2026-01-09T15:15:51.542924"
+  },
+  {
+    "test_id": "4.2",
+    "test_name": "test_classification_patterns_loaded",
+    "status": "passed",
+    "category": "Code Analysis",
+    "phase": "Testing",
+    "execution_time": 0.1,
+    "timestamp": "2026-01-09T15:15:51.542926"
+  },
+  {
+    "test_id": "4.3",
+    "test_name": "test_classify_repository",
+    "status": "passed",
+    "category": "Code Analysis",
+    "phase": "Testing",
+    "execution_time": 0.1,
+    "timestamp": "2026-01-09T15:15:51.542927"
+  },
+  {
+    "test_id": "5.1",
+    "test_name": "test_retry_succeeds_on_second_attempt",
+    "status": "passed",
+    "category": "Code Analysis",
+    "phase": "Testing",
+    "execution_time": 0.1,
+    "timestamp": "2026-01-09T15:15:51.542929"
+  },
+  {
+    "test_id": "5.2",
+    "test_name": "test_retry_fails_after_max_retries",
+    "status": "passed",
+    "category": "Code Analysis",
+    "phase": "Testing",
+    "execution_time": 0.1,
+    "timestamp": "2026-01-09T15:15:51.542931"
+  }
+]

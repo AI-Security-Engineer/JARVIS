@@ -1,0 +1,68 @@
+---
+# This role targets Xanan VMs AFTER manual Ubuntu 24.04 install
+# Prerequisites: VM provisioned via Terraform, OS installed, SSH accessible
+
+- name: Check for NVIDIA GPU
+  command: lspci
+  register: lspci_output
+  changed_when: false
+
+- name: Verify GPU is visible
+  assert:
+    that:
+      - "'NVIDIA' in lspci_output.stdout or 'VGA' in lspci_output.stdout"
+    fail_msg: "No NVIDIA GPU detected. Ensure VFIO passthrough is configured on Xanan host."
+
+- name: Install NVIDIA driver prerequisites
+  apt:
+    name:
+      - build-essential
+      - linux-headers-{{ ansible_kernel }}
+      - dkms
+    state: present
+    update_cache: true
+
+- name: Add NVIDIA driver PPA
+  apt_repository:
+    repo: "ppa:graphics-drivers/ppa"
+    state: present
+
+- name: Install NVIDIA driver
+  apt:
+    name: "nvidia-driver-{{ nvidia_driver_version }}"
+    state: present
+    update_cache: true
+  notify: reboot for nvidia
+
+- name: Install Python and pip
+  apt:
+    name:
+      - python3
+      - python3-pip
+      - python3-venv
+    state: present
+
+- name: Create vLLM virtual environment
+  command: python3 -m venv /opt/vllm-env
+  args:
+    creates: /opt/vllm-env/bin/python
+
+- name: Install vLLM
+  pip:
+    name: vllm
+    virtualenv: /opt/vllm-env
+    state: latest
+
+- name: Deploy vLLM systemd service
+  template:
+    src: vllm.service.j2
+    dest: /etc/systemd/system/vllm.service
+    mode: "0644"
+  notify: restart vllm
+
+- name: Enable and start vLLM
+  systemd:
+    name: vllm
+    enabled: true
+    state: started
+    daemon_reload: true

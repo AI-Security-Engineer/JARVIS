@@ -1,0 +1,63 @@
+---
+- name: Create PocketBase replica directories
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - "{{ pocketbase_replica_dir }}"
+    - "{{ pocketbase_replica_data }}"
+
+- name: Download PocketBase
+  get_url:
+    url: "https://github.com/pocketbase/pocketbase/releases/download/v{{ pocketbase_version }}/pocketbase_{{ pocketbase_version }}_linux_amd64.zip"
+    dest: /tmp/pocketbase.zip
+    timeout: 120
+
+- name: Extract PocketBase
+  unarchive:
+    src: /tmp/pocketbase.zip
+    dest: "{{ pocketbase_replica_dir }}"
+    remote_src: true
+
+- name: Set PocketBase binary executable
+  file:
+    path: "{{ pocketbase_replica_dir }}/pocketbase"
+    mode: "0755"
+
+- name: Deploy sync script
+  template:
+    src: sync-from-cc.sh.j2
+    dest: "{{ ansible_env.HOME }}/jarvis-knowledge/sync-from-cc.sh"
+    mode: "0755"
+
+- name: Ensure jarvis-knowledge directory
+  file:
+    path: "{{ ansible_env.HOME }}/jarvis-knowledge"
+    state: directory
+    mode: "0755"
+
+- name: Deploy PocketBase user service
+  template:
+    src: pocketbase.service.j2
+    dest: "{{ ansible_env.HOME }}/.config/systemd/user/pocketbase.service"
+    mode: "0644"
+
+- name: Ensure systemd user directory
+  file:
+    path: "{{ ansible_env.HOME }}/.config/systemd/user"
+    state: directory
+    mode: "0755"
+
+- name: Enable and start PocketBase replica
+  systemd:
+    name: pocketbase
+    enabled: true
+    state: started
+    daemon_reload: true
+    scope: user
+
+- name: Clean up download
+  file:
+    path: /tmp/pocketbase.zip
+    state: absent

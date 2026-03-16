@@ -1,0 +1,89 @@
+# Rescan non-pending repos for updated artifacts (March 2026)
+# Format: owner/repo [branch]
+# Excludes: pending repos already scanned (profileupdater, myrewards, imageservice, communicator-open, dx-docs, apex-estatements, mm-bff, fsg-gateway)
+# One repo or "repo branch" per line; # is comment; empty lines skipped
+
+dfh-digital-insight/dbk-achwire-file-def-import-service
+dfh-digital-insight/dbk-achwire-file-def-import-bff
+dfh-digital-insight/dbk-achwire-file-def-import-ui
+dfh-digital-insight/dbk-niis-c-coop-omaha
+dfh-digital-insight/dbk-niis-c-diis
+dfh-digital-insight/accounts
+dfh-digital-insight/dbk-psa-application-loanapplication
+dfh-digital-insight/decision-adapter
+dfh-digital-insight/content-generation-service
+dfh-digital-insight/dbk-niis-c-jha-symitar-symxchange
+dfh-digital-insight/dbk-niis-c-csi-nupoint-bridge
+dfh-digital-insight/prism-alert-delivery-services
+dfh-digital-insight/prism-alert-management-services
+dfh-digital-insight/dbk-ts-chief
+dfh-digital-insight/dbk-nxg-ext-admin-bff
+dfh-digital-insight/dbk-ts-pipeline-batch-importer
+dfh-digital-insight/dbk-niis-admin-service release/v1.1.3.1
+dfh-digital-insight/dbk-psa-application-rankupdater
+dfh-digital-insight/cdx-extensibility-sdk
+dfh-digital-insight/dbk-config-service dbk-config-service-3.0.1
+dfh-digital-insight/fiserv-notifi-web-service release
+dfh-digital-insight/dbk-cms
+dfh-digital-insight/dbk-mnv-anomaly-detection-service
+dfh-digital-insight/dbk-mnv-dataflow-anomaly-detection-response
+dfh-digital-insight/dbk-bb-core-service
+dfh-digital-insight/dbk-bb-entitlements-service
+dfh-digital-insight/dbk-cards-ui-platform
+dfh-digital-insight/dbk-cards-services
+dfh-digital-insight/dbk-psa-service-dynamicmiddleware
+dfh-digital-insight/dbk-epoxy-deploy-resources-nonprod
+dfh-digital-insight/dbk-psa-application-customoffers
+dfh-digital-insight/dbk-psa-service-customwires gcp-release
+dfh-digital-insight/dbk-psa-application-skippay
+dfh-digital-insight/dbk-psa-service-spectrum gke-release
+dfh-digital-insight/dbk-psa-service-notification gcp-release
+dfh-digital-insight/dbk-psa-service-atmprefcardload gcp-release
+dfh-digital-insight/dbk-psa-service-accountbalance gcp-release
+dfh-digital-insight/dbk-psa-service-applicationalerts gcp-release
+dfh-digital-insight/dbk-psa-application-dynamicforms
+dfh-digital-insight/dbk-psa-service-oauth
+dfh-digital-insight/dbk-nxg-web-ap-bff
+dfh-digital-insight/dbk-nxg-ibe-admin-bff
+dfh-digital-insight/dbk-pfm-app
+dfh-digital-insight/dbk-niis-c-ts
+dfh-digital-insight/dbk-financial-wellness main
+dfh-digital-insight/dbk-niis-c-flex-flexbridge v1.0.2
+dfh-digital-insight/dbk-psa-application-automatedsavings
+dfh-digital-insight/dbk-bb-payments
+dfh-digital-insight/dbk-sie-authorization ip-152
+dfh-digital-insight/cdx-extensibility-apps
+dfh-digital-insight/dbk-neon-widget-service
+dfh-digital-insight/dbk-bb-reports-service
+dfh-digital-insight/dbk-marketplace
+dfh-digital-insight/dbk-psa-application-loanpay
+dfh-digital-insight/dbk-nxg-olb-bff release/nxg-olb-26.3.0
+dfh-digital-insight/dbk-ui-platform release/nxg-olb-26.3.0
+dfh-digital-insight/dbk-mm-payment-activity-service
+dfh-digital-insight/dbk-mm-payments-ui
+dfh-digital-insight/dbk-mm-iac
+dfh-digital-insight/dbk-bb-reports-ui
+dfh-digital-insight/dbk-adminplatform-portlet-businessBankingAdmin
+dfh-digital-insight/dbk-psa-service-goodfunds gcp-release
+dfh-digital-insight/dbk-mm-instant-payments
+dfh-digital-insight/dbk-psa-application-customwires
+dfh-digital-insight/dbk-psa-application-batchalerts gcp-release
+dfh-digital-insight/dbk-psa-application-cashadvances
+dfh-digital-insight/dbk-aic
+dfh-digital-insight/digital-banking release/exp-grps-v8.2.1
+dfh-digital-insight/accounts accounts-service-2.6.3
+dfh-digital-insight/transactions transactions-service-2.3.8
+dfh-digital-insight/recipients recipients-service-1.9.3
+dfh-digital-insight/checks checks-service-1.6.8
+dfh-digital-insight/disclosures disclosures-service-1.7.3
+dfh-digital-insight/dbk-cbs2 development-cbs2-26.11.0
+dfh-digital-insight/dbk-psa-application-cdmaintenance
+dfh-digital-insight/dbk-mnv-mosaic
+dfh-digital-insight/dbk-aic features/GKE-migration
+dfh-digital-insight/dbk-adminplatform-portlet-businessBankingAdmin develop
+dfh-digital-insight/dbk-niis-c-fis-cardsuite-codeconnect
+dfh-digital-insight/dbk-diis-fiserv-premier-connect3
+dfh-digital-insight/dbk-diis-fis-horizon-xchange
+dfh-digital-insight/dbk-diis-fiserv-dna-coreapi
+dfh-digital-insight/dbk-pmthub-domain-service security_compliance/MMP-3011
+dfh-digital-insight/dbk-pmts-bp-bps security_compliance/MMP-3011

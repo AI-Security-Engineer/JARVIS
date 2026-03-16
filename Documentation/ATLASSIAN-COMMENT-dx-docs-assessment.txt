@@ -1,0 +1,5 @@
+Draft comment for Atlassian (Confluence) – use as "a comment from me" or run add_confluence_comment.py with your Confluence page ID.
+
+---
+
+JARVIS Framework assessment of dfh-digital-insight/dx-docs (2026-01-28): Repository is accessible via GitHub Admin token. dx-docs is the documentation site for docs.candescent.com, built with Docusaurus (CSS/TypeScript/JavaScript). It includes guides, API reference, OpenAPI integration, interactive API playground, and changelog. Summary: private repo, default branch main, CODEOWNERS at repo root; no SECURITY.md, no Dependabot config, branch protection not detected. Full assessment available in Documentation (Markdown and M365 Word) and Shared-Outputs/assessments (JSON).

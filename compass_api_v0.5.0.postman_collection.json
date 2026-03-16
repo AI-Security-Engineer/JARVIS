@@ -1,0 +1,234 @@
+{
+  "info": {
+    "_postman_id": "6b1c1fa9-708e-413c-8d54-1c660a134852",
+    "name": "COMPASS API v0.5.0",
+    "description": "Public API for the COMPASS Education Pathway System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Profiles",
+      "item": [
+        {
+          "name": "Create Profile (Kiora)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"personal\": {\n    \"full_name\": \"Kiora Rosario\",\n    \"date_of_birth\": \"2008-01-01\",\n    \"citizenships\": [\n      {\n        \"country\": \"Canada\"\n      },\n      {\n        \"country\": \"United States\"\n      }\n    ]\n  },\n  \"academics\": {\n    \"gpa\": {\n      \"weighted\": 4.14\n    },\n    \"science_prerequisites\": {\n      \"biology\": true,\n      \"chemistry\": true\n    }\n  },\n  \"financial\": {\n    \"need_full_ride\": true,\n    \"financial_need_level\": \"high_need\"\n  },\n  \"preferences\": {\n    \"location\": {\n      \"preferred_countries\": [\n        \"Canada\",\n        \"United States\",\n        \"United Kingdom\"\n      ]\n    }\n  },\n  \"veterinary\": {\n    \"pathway_preference\": \"pre_vet_then_dvm\"\n  },\n  \"personality\": {\n    \"research_interest\": 80,\n    \"stress_tolerance\": 60\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v3/profiles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "profiles"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.environment.set('profile_id', jsonData.data.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v3/profiles/{{profile_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "profiles",
+                "{{profile_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Matching",
+      "item": [
+        {
+          "name": "Match Programs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"profile_id\": \"{{profile_id}}\",\n  \"limit\": 5\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v3/matches/programs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "matches",
+                "programs"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Match Scholarships",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"profile_id\": \"{{profile_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v3/matches/scholarships",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "matches",
+                "scholarships"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Guidance",
+      "item": [
+        {
+          "name": "Get Recommendations",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v3/guidance/recommend?profile_id={{profile_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "guidance",
+                "recommend"
+              ],
+              "query": [
+                {
+                  "key": "profile_id",
+                  "value": "{{profile_id}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Timeline",
+      "item": [
+        {
+          "name": "Generate Timeline",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"profile_id\": \"{{profile_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v3/timeline/generate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "timeline",
+                "generate"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}

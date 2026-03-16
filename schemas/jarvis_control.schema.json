@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jarvis.local/schemas/jarvis_control.schema.json",
+  "title": "JarvisControl",
+  "description": "Schema for JARVIS Control Object - Control orchestration and validation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "control_id",
+    "framework",
+    "category",
+    "assertion",
+    "validation_methods",
+    "frequency",
+    "evidence_outputs",
+    "compliance_state"
+  ],
+  "properties": {
+    "control_id": {
+      "type": "string",
+      "description": "Control identifier (e.g., NIST-CSF-2.0-GV.OC-01)",
+      "pattern": "^[A-Z0-9\\-\\.]+$",
+      "examples": ["NIST-CSF-2.0-GV.OC-01", "PCI-DSS-4.0-1.1.1"]
+    },
+    "framework": {
+      "type": "string",
+      "description": "Regulatory framework",
+      "enum": ["NIST-CSF-2.0", "FFIEC", "PCI-DSS-4.0", "OWASP-2025", "NIST-AI-RMF", "SOC2", "ISO27001"]
+    },
+    "category": {
+      "type": "string",
+      "description": "Control category (e.g., GV.OC, PR.PS)",
+      "examples": ["GV.OC", "PR.PS", "DE.CM", "RS.RP", "RC.RP"]
+    },
+    "subcategory": {
+      "type": "string",
+      "description": "Control subcategory",
+      "examples": ["GV.OC-01", "PR.PS-01"]
+    },
+    "assertion": {
+      "type": "string",
+      "description": "Human-readable control statement",
+      "minLength": 10,
+      "examples": ["Organizational cybersecurity roles and responsibilities are established and communicated"]
+    },
+    "validation_methods": {
+      "type": "array",
+      "description": "Array of validation methods for this control",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/validation_method"
+      }
+    },
+    "frequency": {
+      "type": "string",
+      "description": "Validation frequency",
+      "enum": ["real-time", "hourly", "daily", "weekly", "monthly", "quarterly", "annually", "on-demand"]
+    },
+    "evidence_outputs": {
+      "type": "array",
+      "description": "Types of evidence produced by validation",
+      "items": {
+        "type": "string",
+        "enum": ["config", "log", "report", "screenshot", "ticket", "code", "test_result", "policy", "scan_result", "audit_trail"]
+      },
+      "uniqueItems": true
+    },
+    "last_validation": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last validation timestamp (ISO 8601)"
+    },
+    "next_validation": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Next scheduled validation timestamp (ISO 8601)"
+    },
+    "compliance_state": {
+      "type": "string",
+      "description": "Current compliance state",
+      "enum": ["compliant", "non-compliant", "exception", "not_applicable", "pending", "unknown"]
+    },
+    "compliance_score": {
+      "type": "number",
+      "description": "Compliance score (0-100)",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "drift_detected": {
+      "type": "boolean",
+      "description": "Whether compliance drift has been detected"
+    },
+    "drift_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When drift was detected (ISO 8601)"
+    },
+    "drift_details": {
+      "type": "object",
+      "description": "Details about detected drift",
+      "additionalProperties": false,
+      "properties": {
+        "previous_state": {
+          "type": "string",
+          "enum": ["compliant", "non-compliant", "exception", "not_applicable", "pending", "unknown"]
+        },
+        "current_state": {
+          "type": "string",
+          "enum": ["compliant", "non-compliant", "exception", "not_applicable", "pending", "unknown"]
+        },
+        "change_reason": {
+          "type": "string",
+          "description": "Reason for state change"
+        },
+        "detected_by": {
+          "type": "string",
+          "description": "System or user that detected drift"
+        }
+      }
+    },
+    "related_evidence": {
+      "type": "array",
+      "description": "Array of evidence IDs supporting this control",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "uniqueItems": true
+    },
+    "related_risks": {
+      "type": "array",
+      "description": "Array of risk IDs related to this control",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "uniqueItems": true
+    },
+    "exception": {
+      "type": "object",
+      "description": "Exception information if control has approved exception",
+      "additionalProperties": false,
+      "properties": {
+        "exception_id": {
+          "type": "string",
+          "description": "Unique exception identifier"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for exception"
+        },
+        "approved_by": {
+          "type": "string",
+          "description": "Person who approved exception"
+        },
+        "approval_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Exception approval date"
+        },
+        "expiration_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Exception expiration date"
+        },
+        "compensating_controls": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Compensating controls in place"
+        }
+      }
+    },
+    "remediation": {
+      "type": "object",
+      "description": "Remediation information for non-compliant controls",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["not_started", "in_progress", "blocked", "completed", "verified"]
+        },
+        "assigned_to": {
+          "type": "string",
+          "description": "Person assigned to remediation"
+        },
+        "target_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Target remediation completion date"
+        },
+        "jira_ticket": {
+          "type": "string",
+          "description": "JIRA ticket ID for remediation tracking"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Remediation notes"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata",
+      "additionalProperties": true,
+      "properties": {
+        "priority": {
+          "type": "string",
+          "enum": ["critical", "high", "medium", "low"]
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "url": { "type": "string", "format": "uri" }
+            }
+          }
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record creation timestamp (ISO 8601)"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record last update timestamp (ISO 8601)"
+    }
+  },
+  "$defs": {
+    "validation_method": {
+      "type": "object",
+      "description": "Validation method definition",
+      "additionalProperties": false,
+      "required": ["tool_name", "parameters", "expected_result"],
+      "properties": {
+        "tool_name": {
+          "type": "string",
+          "description": "MCP tool or system to use for validation",
+          "examples": ["jarvis_github_list_repositories", "jarvis_jira_search_issues", "contrast_list_vulnerabilities"]
+        },
+        "parameters": {
+          "type": "object",
+          "description": "Parameters to pass to validation tool",
+          "additionalProperties": true
+        },
+        "expected_result": {
+          "type": "object",
+          "description": "Expected result for compliance",
+          "additionalProperties": true,
+          "properties": {
+            "condition": {
+              "type": "string",
+              "description": "Condition to evaluate (e.g., 'count > 0', 'status == enabled')"
+            },
+            "value": {
+              "description": "Expected value"
+            }
+          }
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "description": "Validation timeout in seconds",
+          "minimum": 1,
+          "default": 300
+        },
+        "retry_count": {
+          "type": "integer",
+          "description": "Number of retries on failure",
+          "minimum": 0,
+          "default": 3
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Workflow-QA-Agent Configuration
+
+## Agent Identity
+**Agent Name:** Workflow-QA-Agent
+**Agent Type:** qa
+**Model:** GPT-4o
+
+
+## Model Configuration
+AGENT_MODEL="GPT-4o"
+
+## Workspace Configuration
+WORKSPACE_PATH="/home/augustine/Cursor_Projects/JARVIS/jarvis-mcp-server/.test-output/workflow-qa"
+CONTEXT_ISOLATION="STRICT"
+
+## Responsibilities
+[Add agent responsibilities here]

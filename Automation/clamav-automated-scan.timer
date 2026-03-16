@@ -1,0 +1,12 @@
+[Unit]
+Description=JARVIS ClamAV Automated Scan Timer - Daily at 2 AM
+Requires=clamav-automated-scan.service
+
+[Timer]
+OnCalendar=daily
+OnCalendar=02:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

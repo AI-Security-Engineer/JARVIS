@@ -1,0 +1,63 @@
+---
+- name: Ensure web platform directory
+  file:
+    path: "{{ jarvis_web_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Build Next.js application
+  command: npm run build
+  args:
+    chdir: "{{ jarvis_web_source }}"
+  environment:
+    NODE_ENV: production
+
+- name: Sync build to deployment directory
+  synchronize:
+    src: "{{ jarvis_web_source }}/"
+    dest: "{{ jarvis_web_dir }}/"
+    recursive: true
+    rsync_opts:
+      - "--exclude=node_modules"
+      - "--exclude=.git"
+      - "--exclude=.next/cache"
+  delegate_to: "{{ inventory_hostname }}"
+
+- name: Install production dependencies
+  command: npm ci --production
+  args:
+    chdir: "{{ jarvis_web_dir }}"
+
+- name: Deploy systemd service
+  template:
+    src: jarvis-web.service.j2
+    dest: /etc/systemd/system/jarvis-web.service
+    mode: "0644"
+  notify: restart jarvis-web
+
+- name: Deploy environment config
+  template:
+    src: env.conf.j2
+    dest: /etc/systemd/system/jarvis-web.service.d/env.conf
+    mode: "0600"
+  notify: restart jarvis-web
+
+- name: Ensure service drop-in directory
+  file:
+    path: /etc/systemd/system/jarvis-web.service.d
+    state: directory
+    mode: "0755"
+
+- name: Deploy Caddy config
+  template:
+    src: Caddyfile.j2
+    dest: /etc/caddy/Caddyfile
+    mode: "0644"
+  notify: restart caddy
+
+- name: Enable and start jarvis-web
+  systemd:
+    name: jarvis-web
+    enabled: true
+    state: started
+    daemon_reload: true

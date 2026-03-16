@@ -1,0 +1,118 @@
+# Candescent work repos — personal content audit patterns
+# Used by: Automation/audit_candescent_repos_for_personal_content.py
+# Purpose: Ensure credentials, personal IPs, Compass, SAGE, Scholarship, and
+#          other personal project references do not appear in Candescent work GitHub repos.
+# AI-Business-Consulting repos sync personal projects (SAGE, COMPASS, SIGIL, integrations);
+# Candescent work repos must not.
+
+# ── Secret / credential indicators ───────────────────────────────────────
+# Match triggers a finding unless the line is allowlisted.
+secrets:
+  keywords:
+    - credentials.env
+    - jarvis-credentials/
+    - GITHUB_PERSONAL_ACCESS_TOKEN
+    - GITHUB_PERSONAL_ACCESS_TOKEN=
+    - proton.me
+    - CONTRAST_AUTHORIZATION_HEADER=
+    - SLACK_BOT_TOKEN=
+    - SLACK_USER_TOKEN=
+    - QUICKBASE_APP_TOKEN=
+    - KALI_SSH_KEY_PATH=
+  regexes:
+    - pattern: 'ghp_[A-Za-z0-9]{36,}'
+      description: GitHub PAT literal
+    - pattern: 'xox[baprs]-[A-Za-z0-9-]{10,}'
+      description: Slack token literal
+
+# ── Personal lab IPs and node names ───────────────────────────────────────
+# SIGIL cluster / personal lab; must not appear in work repos.
+personal_ips:
+  regexes:
+    - pattern: '192\.168\.1\.\d+'
+      description: Personal LAN
+    - pattern: '10\.20\.30\.\d+'
+      description: Personal secondary network
+  node_names:
+    - CommandCenter
+    - RoguePurple
+    - TeamPurple
+    - Mo-o
+    - Tab
+    - Envy
+    - Silver
+
+# ── Personal project names and paths ──────────────────────────────────────
+personal_projects:
+  keywords:
+    - Scholarship-Aid
+    - Scholarship-AI-Agent
+    - Scholarship & Grant
+    - MarineScienceGrants
+    - LodoSoftware
+    - SIGIL
+  path_fragments:
+    - Cursor_Projects/Projects/tooling/Scholarship
+    - Projects/tooling/Scholarship-AI-Agent
+    - Integrations/PAI/Context/Personal
+    - ~/.claude/MEMORY
+    - ~/.claude/skills
+    - ~/.claude/agents
+  # Compass and SAGE: match as project references (paths, "Compass/SAGE" in plan docs).
+  # Style name "Compass / SAGE" in document_style_compass_sage.py is allowlisted.
+  project_names:
+    - Compass
+    - SAGE
+    - COMPASS
+
+# ── Personal identity (allowlist reduces false positives) ──────────────────
+personal_identity:
+  keywords:
+    - ai-business-consulting@proton.me
+    - augustine
+  org_mentions:
+    - AI-Business-Consulting
+  # When AI-Business-Consulting appears in "personal account" or "personal repo" context,
+  # it is a finding. Allowlist entries below exclude specific files/contexts.
+
+# ── Allowlist: file path patterns where a match is OK ───────────────────────
+# When file path contains the substring, findings in that file for the given
+# category are suppressed (or all categories if category not specified).
+allowlist:
+  # Style/template names only (no paths, no secrets)
+  - path_contains: document_style_compass_sage
+    description: Compass/SAGE as style name in code
+    categories: [personal_projects]
+  # Candescent org name in docs is work context
+  - path_contains: convert_md_to_word
+    description: Org footer in converter
+    categories: [personal_identity]
+  - path_contains: convert_all_md_to_word
+    description: Org footer in converter
+    categories: [personal_identity]
+  # Docs explaining personal vs work account
+  - path_contains: github-token-routing
+    description: GitHub account routing
+    categories: [personal_identity]
+  - path_contains: mcp-harness
+    description: MCP harness docs
+    categories: [personal_identity]
+  - path_contains: validate-git-remote
+    description: Personal remote validation
+    categories: [personal_identity]
+  - path_contains: GITHUB-TEST-SETUP
+    description: Test setup docs
+    categories: [personal_identity]
+  - path_contains: github-repository-rules-policy
+    description: Repo rules
+    categories: [personal_identity]
+  # Credential var names in example/docs (not literal secrets)
+  - path_contains: setup-credentials
+    description: Credential setup docs
+    categories: [secrets]
+  - path_contains: load-credentials
+    description: Load credentials docs
+    categories: [secrets]
+  - path_contains: git-credential-helper
+    description: Git credential helper
+    categories: [secrets]

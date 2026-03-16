@@ -1,0 +1,67 @@
+# Multi-Platform Repository Discovery Configuration
+# Copy this file to discovery-config.yaml and fill in your credentials
+
+platforms:
+  github:
+    organizations:
+      - candescent-financial
+      - ai-business-consulting
+      # Add more organizations as needed
+    personal_accounts:
+      # Add personal GitHub accounts if needed
+      # - username
+    api_token: ${GITHUB_TOKEN}  # Set via environment variable or replace with token
+
+  gitlab:
+    groups:
+      - candescent
+      # Add more GitLab groups as needed
+    api_token: ${GITLAB_TOKEN}  # Set via environment variable or replace with token
+    # Optional: Custom GitLab instance URL
+    # url: https://gitlab.example.com
+
+  bitbucket:
+    workspaces:
+      - candescent
+      # Add more BitBucket workspaces as needed
+    api_token: ${BITBUCKET_TOKEN}  # Set via environment variable or replace with token
+    # BitBucket uses app passwords: username:password format
+    # username: ${BITBUCKET_USERNAME}
+    # password: ${BITBUCKET_APP_PASSWORD}
+
+  azure_devops:
+    organizations:
+      - candescent
+      # Add more Azure DevOps organizations as needed
+    api_token: ${AZURE_DEVOPS_TOKEN}  # Set via environment variable or replace with token
+
+  gcp:
+    projects:
+      - candescent-prod
+      - candescent-dev
+      # Add more GCP projects as needed
+    service_account: ${GCP_SERVICE_ACCOUNT}  # Path to service account JSON file
+    # Or use application default credentials
+    # use_adc: true
+
+  aws:
+    regions:
+      - us-east-1
+      - us-west-2
+      # Add more AWS regions as needed
+    access_key_id: ${AWS_ACCESS_KEY_ID}
+    secret_access_key: ${AWS_SECRET_ACCESS_KEY}
+
+# Discovery settings
+settings:
+  # Include archived repositories
+  include_archived: false
+
+  # Include forked repositories
+  include_forks: false
+
+  # Maximum repositories per platform (0 = unlimited)
+  max_repos_per_platform: 0
+
+  # Discovery timeout (seconds)
+  timeout: 30

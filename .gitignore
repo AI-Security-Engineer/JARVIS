@@ -1,0 +1,154 @@
+# JARVIS .gitignore
+# Prevents accidental commits of secrets, credentials, and sensitive files
+
+# ============================================
+# Secrets and Credentials
+# ============================================
+*.env
+*.env.local
+*.env.*.local
+**/credentials.env
+**/secrets.yaml
+**/secrets.yml
+**/*secret*
+**/*token*
+**/*credential*
+**/*password*
+**/*key*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.jks
+
+# Credentials packages
+jarvis-credentials/
+jarvis-credentials.tar.gz
+**/jarvis-credentials.tar.gz
+
+# ============================================
+# MCP Configuration Files (may contain secrets)
+# ============================================
+# Note: mcp-master.json is tracked but should have empty secret values
+# Actual secrets should be injected via environment variables
+# Local overrides (if any) should not be committed
+**/mcp.json.local
+**/mcp-*.json.local
+**/*.local.json
+
+# ============================================
+# Cursor Configuration (may contain secrets)
+# ============================================
+.cursor/mcp.json.local
+.cursor/mcp-*.json.local
+~/.cursor/mcp.json.local
+
+# ============================================
+# Python
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ============================================
+# Node.js
+# ============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.pnp.*
+.yarn/
+
+# ============================================
+# IDE and Editor Files
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ============================================
+# Build and Distribution
+# ============================================
+dist/
+build/
+*.egg-info/
+*.egg
+
+# ============================================
+# Logs and Temporary Files
+# ============================================
+*.log
+*.tmp
+*.temp
+logs/
+tmp/
+temp/
+
+# ============================================
+# Large Backup Files and Archives
+# ============================================
+**/backups/**/*.tar.gz
+**/backups/**/*.tar
+*.tar.gz
+*.deb
+*.rpm
+
+# ============================================
+# Runtime Artifacts (Evidence, Approvals, etc.)
+# ============================================
+# Note: Some runtime files may need to be tracked for audit purposes
+# Uncomment if you want to exclude all runtime artifacts
+# runtime/evidence/
+# runtime/approvals/
+# runtime/audit/
+# runtime/decisions/
+
+# ============================================
+# Test Artifacts
+# ============================================
+.coverage
+.pytest_cache/
+.tox/
+.hypothesis/
+
+# ============================================
+# OS Files
+# ============================================
+Thumbs.db
+.DS_Store
+.Spotlight-V100
+.Trashes
+
+.env-secrets/
+Shared-Outputs/**
+
+# ============================================
+# Export exclusions (personal / not for public repo)
+# ============================================
+Projects/
+Integrations/PAI/Context/Personal/
+conversion_audit_log.txt
+*.jar
+
+# ============================================
+# Container artifacts
+# ============================================
+docker-compose.override.yml
+
+# ============================================
+# uv lockfile — TRACKED for reproducibility
+# ============================================
+# !uv.lock   (do NOT ignore — uv.lock should be committed)

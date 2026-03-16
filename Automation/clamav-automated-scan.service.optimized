@@ -1,0 +1,27 @@
+[Unit]
+Description=JARVIS ClamAV Automated Scan - Daily Virus/Malware Scan
+After=network.target clamav-daemon.service
+Requires=clamav-daemon.service
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/home/augustine/Cursor_Projects/JARVIS
+ExecStart=/home/augustine/Cursor_Projects/JARVIS/Automation/clamav-automated-scan.sh quick
+StandardOutput=journal
+StandardError=journal
+# Resource limits to prevent system overload
+Nice=19
+IOSchedulingClass=idle
+IOSchedulingPriority=7
+# Memory limit (2GB max)
+MemoryMax=2G
+# CPU limit (50% of one core)
+CPUQuota=50%
+# I/O limits
+IOWeight=1
+# Timeout after 4 hours (scans should complete much faster)
+TimeoutSec=14400
+
+[Install]
+WantedBy=multi-user.target

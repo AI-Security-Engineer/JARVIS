@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jarvis.local/schemas/agent_report.schema.json",
+  "title": "AgentReport",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "Standard contract for multi-agent/multi-model execution results",
+  "required": [
+    "version",
+    "agent_id",
+    "model_id",
+    "capability_used",
+    "findings",
+    "risk_flags",
+    "recommendation",
+    "confidence_score",
+    "epistemic_status_ref"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "examples": ["1.0.0"]
+    },
+    "agent_id": {
+      "type": "string",
+      "description": "Unique identifier for the agent instance"
+    },
+    "model_id": {
+      "type": "string",
+      "description": "AI model used (e.g., 'claude-3-5-sonnet', 'gpt-4o')"
+    },
+    "capability_used": {
+      "type": "string",
+      "description": "Abstract capability name invoked (e.g., 'cap.git.read', 'cap.docs.write')"
+    },
+    "findings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "details", "evidence_refs"],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "ref"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["file", "tool_output", "command", "doc"]
+              },
+              "ref": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "risk_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["flag", "severity", "description"],
+        "properties": {
+          "flag": { "type": "string" },
+          "severity": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "critical"]
+          },
+          "description": { "type": "string" },
+          "mitigation": { "type": "string" }
+        }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "required": ["action", "rationale", "alternatives"],
+      "properties": {
+        "action": { "type": "string" },
+        "rationale": { "type": "string" },
+        "alternatives": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "confidence_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "epistemic_status_ref": {
+      "type": "string",
+      "description": "Reference to epistemic_status JSON file or inline JSON string"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "execution_context": {
+      "type": "object",
+      "properties": {
+        "profile": { "type": "string" },
+        "workspace_path": { "type": "string" },
+        "project_name": { "type": "string" }
+      }
+    }
+  }
+}

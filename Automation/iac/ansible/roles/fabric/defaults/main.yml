@@ -1,0 +1,5 @@
+---
+fabric_source_host: commandcenter
+fabric_source_binary: /usr/local/bin/fabric
+fabric_patterns_dir: "{{ ansible_env.HOME }}/.config/fabric/patterns"
+fabric_env_file: "{{ ansible_env.HOME }}/.config/fabric/.env"

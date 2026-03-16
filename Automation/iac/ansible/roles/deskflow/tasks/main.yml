@@ -1,0 +1,29 @@
+---
+# Deskflow: install (where sudo) and enable session autostart on all SIGIL nodes
+
+- name: Install deskflow package (apt)
+  ansible.builtin.apt:
+    name: deskflow
+    state: present
+    update_cache: true
+  become: true
+  when: (has_sudo | default(true)) and (deskflow_exec == 'deskflow')
+  ignore_errors: true
+  register: deskflow_apt
+
+- name: Warn if deskflow apt install failed (sudo password required)
+  ansible.builtin.debug:
+    msg: "Run playbook with -K and enter sudo password to install deskflow on this node"
+  when: deskflow_apt is failed
+
+- name: Ensure autostart directory exists
+  ansible.builtin.file:
+    path: "{{ ansible_env.HOME }}/.config/autostart"
+    state: directory
+    mode: "0755"
+
+- name: Deploy deskflow autostart desktop file
+  ansible.builtin.template:
+    src: org.deskflow.deskflow.autostart.j2
+    dest: "{{ ansible_env.HOME }}/.config/autostart/org.deskflow.deskflow.desktop"
+    mode: "0644"

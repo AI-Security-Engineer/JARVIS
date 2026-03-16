@@ -1,0 +1,871 @@
+# JARVIS Framework - PAI, Fabric, and JARVIS MCP Priority Rules
+
+## Core Principle: Framework-First Approach
+
+**ALWAYS use existing JARVIS MCP tools, PAI infrastructure, Fabric patterns, and established workflows BEFORE creating new functionality.**
+
+This ensures:
+- Consistency across all projects
+- Reusability of proven patterns
+- Reduced code duplication
+- Faster development cycles
+- Enterprise-grade quality standards
+
+---
+
+## Priority Order for All Tasks
+
+### 1. **JARVIS MCP Tools (Highest Priority)**
+
+Before writing any code or creating any functionality, check if a JARVIS MCP tool exists:
+
+#### Document & Content Operations
+- ✅ `jarvis_write_documentation` - Create/update documentation
+- ✅ `jarvis_read_file` / `jarvis_write_file` - File operations
+- ✅ `jarvis_convert_to_word` - Markdown→Word conversion
+- ✅ `jarvis_generate_mermaid_diagram` - Create diagrams
+- ✅ `jarvis_create_compliant_documentation` - Compliance docs
+- ✅ `jarvis_analyze_documentation` - Documentation analysis
+
+#### Project & Agent Management
+- ✅ `jarvis_create_agent_context` - Create agent context packages
+- ✅ `jarvis_handoff_to_agent` - Transfer work to agents
+- ✅ `jarvis_track_agent_status` - Monitor agent progress
+- ✅ `jarvis_receive_agent_deliverable` - Receive agent outputs
+
+#### Time & Compliance
+- ✅ `jarvis_get_current_time` - Time awareness (ALWAYS use before dating docs)
+- ✅ `jarvis_update_risk_register` - Risk management
+
+**Action Required**: Search for `jarvis_*` tools using codebase search before implementing any feature.
+
+---
+
+### 2. **PAI (Personal AI Infrastructure) Tools**
+
+For AI queries, context management, and agent operations, use PAI tools:
+
+#### AI Query Operations
+- ✅ `jarvis_pai_query_ai` - Query AI with agent context and routing
+  - Automatically routes to Cursor AI (preferred) or fallback hosts
+  - Supports agent context and context files
+  - Use for: Domain-specific queries, expert responses, specialized tasks
+
+#### Context Management
+- ✅ `jarvis_pai_manage_context` - Manage PAI context files
+  - Actions: `read`, `write`, `list`, `switch`
+  - Use for: Loading domain knowledge, switching work contexts
+  - Paths: `Work/`, `Personal/`, or custom contexts
+
+#### Agent Management
+- ✅ `jarvis_pai_manage_agent` - Manage PAI agents
+  - Actions: `list`, `load`, `create`
+  - Use for: Specialized agent creation, loading agent definitions
+  - Location: `Integrations/PAI/Agents/`
+
+#### Host Management
+- ✅ `jarvis_pai_list_hosts` - List available AI hosts
+  - Use for: Checking AI availability, routing decisions
+
+**When to Use PAI**:
+- Need domain-specific knowledge → Load context files
+- Need specialized expertise → Use agents
+- Need consistent AI responses → Use PAI routing
+- Working with complex workflows → Combine with Fabric
+
+**Action Required**: Before writing custom AI query logic, check if `jarvis_pai_*` tools can handle the task.
+
+---
+
+### 3. **Fabric Pattern Tools**
+
+For structured, repeatable AI tasks, use Fabric patterns:
+
+#### Pattern Discovery
+- ✅ `jarvis_search_patterns` - Search patterns by query
+- ✅ `jarvis_list_patterns_by_category` - Browse by category
+- ✅ `jarvis_fabric_list_patterns` - List all available patterns
+
+#### Pattern Execution
+- ✅ `jarvis_execute_fabric_pattern_cursor` - Execute pattern with Cursor AI
+  - Returns formatted prompt ready for Cursor Chat
+  - Supports custom instructions and model selection
+  - Use for: All structured AI tasks
+
+#### Pattern Validation
+- ✅ `jarvis_fabric_validate_pattern` - Validate pattern structure
+
+#### Complete Workflows
+- ✅ `jarvis_fabric_pai_cursor_workflow` - Full Fabric + PAI + Cursor workflow
+  - Combines pattern, agent, and context
+  - Use for: Complex multi-step workflows
+
+**Available Pattern Categories** (234 patterns):
+- `analyze_*` - Analysis tasks
+- `extract_*` - Extraction tasks
+- `create_*` - Creation tasks
+- `improve_*` - Improvement tasks
+- `review_*` - Review tasks
+- `transform_*` - Transformation tasks
+
+**When to Use Fabric**:
+- Need consistent, repeatable output → Use patterns
+- Common task (summarize, analyze, extract) → Check for pattern first
+- Want proven prompts → Use existing patterns
+- Need structured output → Use patterns
+
+**Action Required**: Before writing custom prompts or AI instructions, search for existing Fabric patterns using `jarvis_search_patterns`.
+
+---
+
+### 4. **MCP Harness & Orchestration**
+
+For tool management and cross-server workflows:
+
+#### Tool Discovery
+- ✅ Use MCP Harness progressive tool discovery
+- ✅ Check `Integrations/mcp-harness/tool-profiles.yaml` for available profiles
+- ✅ Use tool profiles to load only needed tools
+
+#### Orchestration
+- ✅ Use `Integrations/mcp-orchestration-engine/` for cross-server workflows
+- ✅ Follow established workflow patterns in `workflow-patterns/`
+- ✅ Use synchronization engine for automated workflows
+
+**Action Required**: Before creating new tool integrations, check MCP Harness and orchestration engine capabilities.
+
+---
+
+## Project Workflow & Hierarchy Requirements
+
+### Project Structure Compliance
+
+**ALL projects MUST follow the standardized structure**:
+
+```
+Projects/{project-name}/
+├── .cursorrules              # Project-specific rules (extends root .cursorrules)
+├── project-config.yaml       # Tool selection and project settings
+├── README.md                  # Project overview
+├── docs/                      # Project documentation
+│   ├── PRD.md                 # Product requirements
+│   ├── architecture.md       # Architecture docs
+│   └── guides/                 # How-to guides
+├── reports/                   # Project reports
+│   ├── status/                 # Status reports
+│   ├── analysis/              # Analysis reports
+│   └── audit/                  # Audit reports
+├── deliverables/              # Final deliverables
+│   ├── final/                 # Completed deliverables
+│   └── draft/                 # Draft deliverables
+├── qa/                        # QA reviews and validation
+│   ├── reviews/                # QA review reports
+│   └── required-actions/      # QA action items
+├── agents/                    # Project-specific agents
+│   └── {agent-name}/
+│       └── .cursorrules
+├── workspace/                 # Working files
+├── outputs/                   # Generated outputs
+└── risk-register.md           # Project-specific risks
+```
+
+### Project Creation Workflow
+
+**Before creating a new project**:
+
+1. ✅ Check if similar project exists in `Projects/`
+2. ✅ Use `Automation/jarvis-project-init.py` for project creation
+3. ✅ Follow project template in `Integrations/project-template.yaml`
+4. ✅ Ensure `.cursorrules` extends root rules
+5. ✅ Configure `project-config.yaml` with appropriate tools
+
+**Action Required**: Never create projects manually. Always use the initialization script or ask JARVIS to create the project structure.
+
+---
+
+## Workflow Patterns & Reusable Code
+
+### Before Writing New Code
+
+**MANDATORY CHECKLIST**:
+
+1. ✅ **Search for existing JARVIS MCP tools**
+   - Search: `jarvis_*` functions
+   - Check: `jarvis-mcp-server/enhanced-tools.ts`
+   - Review: Available tool list
+
+2. ✅ **Search for existing Fabric patterns**
+   - Use: `jarvis_search_patterns({ query: 'your task' })`
+   - Check: `Documentation/Reference/Pattern-Catalog.md`
+   - Review: 234 available patterns
+
+3. ✅ **Search for existing PAI agents/context**
+   - Check: `Integrations/PAI/Agents/`
+   - Check: `Integrations/PAI/Context/`
+   - Use: `jarvis_pai_manage_agent({ action: 'list' })`
+
+4. ✅ **Search for existing workflows**
+   - Check: `Examples/Workflows/`
+   - Check: `Integrations/synchronization-examples/`
+   - Review: `Projects/*/synchronizations/`
+
+5. ✅ **Search for existing scripts/utilities**
+   - Check: `Automation/`
+   - Check: `Projects/*/scripts/`
+   - Review: Existing report generators
+
+6. ✅ **Check project structure compliance**
+   - Verify: Follows `Projects/README.md` structure
+   - Ensure: Proper directory hierarchy
+   - Validate: Required files present
+
+**ONLY if all checks fail** → Create new functionality
+
+---
+
+## Code Reusability Rules
+
+### Scripts & Utilities
+
+**Before creating new scripts**:
+
+1. ✅ Check `Automation/` directory for existing utilities
+2. ✅ Check `Projects/*/scripts/` for project-specific scripts
+3. ✅ Review `Automation/report_generators/` for report patterns
+4. ✅ Check `jarvis-common/` for shared utilities
+
+### Report Generation
+
+**For any report generation**:
+
+1. ✅ Use `jarvis_convert_to_word` for Markdown→Word
+2. ✅ Use existing Excel generators in `Automation/report_generators/`
+3. ✅ Use existing PowerPoint generators in `Projects/GitHub-MCP-Server/repository-inventory/report_generators/`
+4. ✅ Follow M365 compatibility standards
+5. ✅ Use `openpyxl` for Excel, `python-pptx` for PowerPoint
+
+### Documentation
+
+**For any documentation**:
+
+1. ✅ Use `jarvis_write_documentation` (primary function)
+2. ✅ Use `jarvis_create_compliant_documentation` for compliance docs
+3. ✅ Use `jarvis_get_current_time` before dating documents
+4. ✅ Follow NIST CSF 2.0 and compliance frameworks
+5. ✅ Check `Documentation/` for templates
+
+---
+
+## Agent & Workflow Rules
+
+### Agent Creation
+
+**Before creating new agents**:
+
+1. ✅ Check existing agents in `Projects/*/agents/`
+2. ✅ Review PAI agents in `Integrations/PAI/Agents/`
+3. ✅ Use `jarvis_create_agent_context` for context packages
+4. ✅ Follow agent handoff patterns using `jarvis_handoff_to_agent`
+5. ✅ Use `jarvis_track_agent_status` for monitoring
+
+### Workflow Creation
+
+**Before creating new workflows**:
+
+1. ✅ Check `Examples/Workflows/` for existing patterns
+2. ✅ Review `Integrations/synchronization-examples/` for sync patterns
+3. ✅ Use MCP orchestration engine for cross-server workflows
+4. ✅ Follow established workflow YAML structure
+5. ✅ Use Fabric + PAI + Cursor workflow tools
+
+---
+
+## Error Handling & Logging
+
+### Standard Patterns
+
+**All code MUST follow JARVIS standards**:
+
+1. ✅ Structured error responses with codes
+2. ✅ No sensitive data exposure
+3. ✅ Fallback mechanisms
+4. ✅ Timeout handling
+5. ✅ Structured logging via `Automation/logging_utility.py`
+
+**Action Required**: Review `jarvis-mcp-server/wrappers/` for error handling patterns.
+
+---
+
+## Compliance & Standards
+
+### Documentation Standards
+
+- ✅ NIST CSF 2.0 compliance
+- ✅ FFIEC compliance
+- ✅ GRCM compliance
+- ✅ Time awareness (always use `jarvis_get_current_time`)
+- ✅ Professional formatting
+
+### Code Quality Standards
+
+- ✅ Error handling (structured responses)
+- ✅ Logging (JSON-structured logs)
+- ✅ Portability (environment variables)
+- ✅ Modularity (tool-based architecture)
+
+---
+
+## Decision Tree for New Functionality
+
+```
+Need to implement feature?
+│
+├─ Does JARVIS MCP tool exist?
+│  ├─ YES → Use existing tool
+│  └─ NO → Continue
+│
+├─ Does Fabric pattern exist?
+│  ├─ YES → Use pattern + Cursor AI
+│  └─ NO → Continue
+│
+├─ Does PAI agent/context exist?
+│  ├─ YES → Use PAI tools
+│  └─ NO → Continue
+│
+├─ Does workflow pattern exist?
+│  ├─ YES → Adapt existing workflow
+│  └─ NO → Continue
+│
+├─ Does script/utility exist?
+│  ├─ YES → Reuse or extend
+│  └─ NO → Continue
+│
+└─ Create new functionality
+   └─ Follow JARVIS standards
+   └─ Document in appropriate location
+   └─ Make reusable for future projects
+```
+
+---
+
+## Quick Reference Commands
+
+### Search for Tools
+```typescript
+// Search JARVIS tools
+codebase_search({ query: "jarvis_* tool for [task]" })
+
+// Search Fabric patterns
+jarvis_search_patterns({ query: "your task" })
+
+// List PAI agents
+jarvis_pai_manage_agent({ action: "list" })
+
+// List PAI context
+jarvis_pai_manage_context({ action: "list" })
+```
+
+### Execute Common Tasks
+```typescript
+// Write documentation
+jarvis_write_documentation({ file_path: "...", content: "..." })
+
+// Execute Fabric pattern
+jarvis_execute_fabric_pattern_cursor({ pattern_name: "...", input_content: "..." })
+
+// Query AI with context
+jarvis_pai_query_ai({ prompt: "...", agent_name: "...", context_files: [...] })
+
+// Create agent context
+jarvis_create_agent_context({ agent_id: "...", task: "..." })
+```
+
+---
+
+## Enforcement
+
+**When reviewing code or implementing features**:
+
+1. ✅ **First question**: "Does a JARVIS MCP tool exist for this?"
+2. ✅ **Second question**: "Does a Fabric pattern exist for this?"
+3. ✅ **Third question**: "Does PAI infrastructure support this?"
+4. ✅ **Fourth question**: "Does a workflow pattern exist for this?"
+5. ✅ **Fifth question**: "Does reusable code exist for this?"
+
+**Only proceed with new implementation if all questions are answered "NO".**
+
+---
+
+## Summary
+
+**Golden Rule**:
+> **"If it exists in JARVIS, PAI, or Fabric, use it. If it doesn't exist, create it following JARVIS standards and make it reusable."**
+
+**Priority Order**:
+1. JARVIS MCP Tools
+2. PAI Infrastructure
+3. Fabric Patterns
+4. MCP Harness & Orchestration
+5. Existing Scripts/Workflows
+6. New Implementation (following standards)
+
+**Project Compliance**:
+- Always follow `Projects/README.md` structure
+- Use project initialization scripts
+- Extend root `.cursorrules` in project-specific rules
+- Follow established workflows and hierarchies
+
+---
+
+## Dynamic Capability Discovery
+
+**MANDATORY: Execute these discovery queries at the START of every task to ensure you have the latest capabilities.**
+
+### Tool Discovery Protocol
+
+Before implementing ANY feature, dynamically discover available tools:
+
+```typescript
+// 1. Check tool registry freshness
+const toolRegistry = await jarvis_read_file({
+  file_path: 'Integrations/mcp-orchestration-engine/tool-registry.yaml'
+});
+// Extract last_updated: 2025-12-03T19:19:47Z
+// If > 7 days old: Flag for update
+
+// 2. List all JARVIS MCP tools
+// Current count: 36+ tools including:
+// - Core: jarvis_web_search, jarvis_write_documentation, jarvis_read_file, etc.
+// - Enhanced: jarvis_create_compliant_documentation, jarvis_generate_mermaid_diagram, etc.
+// - PAI: jarvis_pai_query_ai, jarvis_pai_manage_agent, jarvis_pai_manage_context, etc.
+// - Fabric: jarvis_fabric_list_patterns, jarvis_search_patterns, jarvis_execute_fabric_pattern_cursor, etc.
+// - Agent: jarvis_create_agent_context, jarvis_handoff_to_agent, jarvis_track_agent_status, etc.
+
+// 3. Check for new tools in enhanced-tools.ts
+const enhancedTools = await jarvis_read_file({
+  file_path: 'jarvis-mcp-server/enhanced-tools.ts'
+});
+// Search for: export const NEW_TOOL_DEFINITIONS
+```
+
+### Pattern Discovery Protocol
+
+Before using prompts or creating custom instructions:
+
+```typescript
+// 1. Count current patterns
+const patterns = await jarvis_fabric_list_patterns();
+// Expected count: 234 patterns
+// If count differs: Investigate new/removed patterns
+
+// 2. Search for relevant patterns
+const searchResults = await jarvis_search_patterns({
+  query: 'your task description'
+});
+// Returns: Ranked list of relevant patterns
+
+// 3. Browse by category
+const categories = await jarvis_list_patterns_by_category();
+// Categories: analysis (40+), extraction (30+), creation (50+),
+//             improvement (10+), review (8+), transformation (6+)
+
+// 4. Verify pattern catalog is current
+const catalog = await jarvis_read_file({
+  file_path: 'Documentation/Reference/Pattern-Catalog.md'
+});
+// Check documented count matches actual count
+```
+
+### PAI Discovery Protocol
+
+Before creating agents or context files:
+
+```typescript
+// 1. List available agents
+const agents = await jarvis_pai_manage_agent({ action: 'list' });
+// Current agents: example-agent, sysadmin-architect-agent, test-agent
+// Templates: code-reviewer, custom-template, researcher, security-analyst, technical-writer
+
+// 2. List available contexts
+const workContexts = await jarvis_pai_manage_context({
+  action: 'list',
+  context_type: 'work'
+});
+// Current contexts: infrastructure/, knowledge/, jarvis-integration-testing.md
+
+// 3. Check AI hosts
+const hosts = await jarvis_pai_list_hosts();
+// Returns: in_cursor status, available_hosts array
+
+// 4. Verify directory structure
+const agentDir = await jarvis_list_directory({
+  directory_path: 'Integrations/PAI/Agents'
+});
+const contextDir = await jarvis_list_directory({
+  directory_path: 'Integrations/PAI/Context'
+});
+```
+
+### Workflow Discovery Protocol
+
+Before creating new workflows:
+
+```typescript
+// 1. List existing workflows
+const workflows = await jarvis_list_directory({
+  directory_path: 'Examples/Workflows'
+});
+// Current workflows: code-review, content-creation, documentation,
+//                    research, security-analysis
+
+// 2. Check synchronization patterns
+const syncPatterns = await jarvis_list_directory({
+  directory_path: 'Integrations/synchronization-examples'
+});
+// Current patterns: data-governance-workflow, mcp-integration-workflows,
+//                   tool-integration-workflows
+
+// 3. Review project-specific workflows
+// Check: Projects/*/synchronizations/ directories
+
+// 4. Check capability aliases
+const capabilityAliases = await jarvis_read_file({
+  file_path: 'config/capability-aliases.yaml'
+});
+// Maps abstract capabilities to concrete MCP tools
+```
+
+### Project Structure Discovery Protocol
+
+Before creating or modifying projects:
+
+```typescript
+// 1. Review project structure requirements
+const projectReadme = await jarvis_read_file({
+  file_path: 'Projects/README.md'
+});
+// Standard structure: .cursorrules, project-config.yaml, README.md,
+//                     docs/, reports/, deliverables/, qa/, agents/, workspace/
+
+// 2. Check project initialization script
+const initScript = await jarvis_read_file({
+  file_path: 'Automation/jarvis-project-init.py'
+});
+
+// 3. Verify project template
+const template = await jarvis_read_file({
+  file_path: 'Integrations/project-template.yaml'
+});
+```
+
+---
+
+## Update Verification Protocol
+
+**MANDATORY: Verify these items before implementing ANY feature to ensure you're using the latest capabilities.**
+
+### 1. Tool Registry Freshness Check
+
+```typescript
+// Read tool registry
+const registry = await jarvis_read_file({
+  file_path: 'Integrations/mcp-orchestration-engine/tool-registry.yaml'
+});
+
+// Extract last_updated field
+// Current: 2025-12-03T19:19:47Z
+
+// Check age
+const lastUpdated = new Date('2025-12-03T19:19:47Z');
+const now = await jarvis_get_current_time();
+const daysSinceUpdate = (now - lastUpdated) / (1000 * 60 * 60 * 24);
+
+// Decision logic
+if (daysSinceUpdate > 7) {
+  // Flag: Tool registry may be outdated
+  // Action: Re-scan tools and update registry
+  console.warn('Tool registry is > 7 days old. Consider updating.');
+} else {
+  // Use existing registry
+  console.log('Tool registry is current.');
+}
+```
+
+### 2. Pattern Count Verification
+
+```typescript
+// Get current pattern count
+const patterns = await jarvis_fabric_list_patterns();
+const actualCount = patterns.count;
+
+// Expected count from documentation
+const expectedCount = 234;
+
+// Verification
+if (actualCount !== expectedCount) {
+  console.warn(`Pattern count mismatch: actual=${actualCount}, expected=${expectedCount}`);
+  // Action: Investigate new/removed patterns
+  // Update: Pattern catalog if count changed
+} else {
+  console.log(`Pattern count verified: ${actualCount} patterns`);
+}
+```
+
+### 3. Agent/Context Freshness Check
+
+```typescript
+// List agents dynamically
+const agents = await jarvis_pai_manage_agent({ action: 'list' });
+
+// List directory
+const agentDir = await jarvis_list_directory({
+  directory_path: 'Integrations/PAI/Agents'
+});
+
+// Compare counts
+if (agents.length !== agentDir.length - 2) { // Subtract README and templates
+  console.warn('Agent count mismatch between PAI list and directory');
+  // Action: Document new agents
+}
+
+// Repeat for contexts
+const workContexts = await jarvis_pai_manage_context({
+  action: 'list',
+  context_type: 'work'
+});
+const contextDir = await jarvis_list_directory({
+  directory_path: 'Integrations/PAI/Context/Work'
+});
+```
+
+### 4. Workflow Pattern Freshness Check
+
+```typescript
+// List workflow files
+const workflows = await jarvis_list_directory({
+  directory_path: 'Examples/Workflows'
+});
+
+// Expected workflows (as of 2026-01-07)
+const expectedWorkflows = [
+  'code-review-workflow.yaml',
+  'content-creation-workflow.yaml',
+  'documentation-workflow.yaml',
+  'research-workflow.yaml',
+  'security-analysis-workflow.yaml'
+];
+
+// Check for new workflows
+const actualWorkflows = workflows.map(f => f.name);
+const newWorkflows = actualWorkflows.filter(w => !expectedWorkflows.includes(w));
+
+if (newWorkflows.length > 0) {
+  console.log(`New workflows detected: ${newWorkflows.join(', ')}`);
+  // Action: Review and document new workflows
+}
+```
+
+### 5. Project Structure Compliance Check
+
+```typescript
+// For any project, verify structure
+const projectPath = 'Projects/your-project';
+
+// Required directories
+const requiredDirs = [
+  'docs', 'reports', 'deliverables', 'qa', 'agents', 'workspace'
+];
+
+// Required files
+const requiredFiles = [
+  '.cursorrules', 'project-config.yaml', 'README.md'
+];
+
+// Verify each
+for (const dir of requiredDirs) {
+  const exists = await jarvis_list_directory({
+    directory_path: `${projectPath}/${dir}`
+  });
+  if (!exists) {
+    console.error(`Missing required directory: ${dir}`);
+  }
+}
+
+for (const file of requiredFiles) {
+  const exists = await jarvis_read_file({
+    file_path: `${projectPath}/${file}`
+  });
+  if (!exists) {
+    console.error(`Missing required file: ${file}`);
+  }
+}
+```
+
+---
+
+## MANDATORY PRE-IMPLEMENTATION CHECKLIST
+
+**Execute this checklist BEFORE creating ANY new functionality. No exceptions.**
+
+### Checklist Execution Order
+
+1. **Check JARVIS MCP Tools** (Priority 1)
+   - [ ] Execute: Read `Integrations/mcp-orchestration-engine/tool-registry.yaml`
+   - [ ] Execute: Check `last_updated` timestamp (Current: 2025-12-03T19:19:47Z)
+   - [ ] Execute: Search `jarvis-mcp-server/enhanced-tools.ts` for tool definitions
+   - [ ] Execute: Count tools in registry (Current: 80+ tools across 8 servers)
+   - [ ] Decision: If tools exist → Use them. If registry outdated → Flag for update.
+
+2. **Check Fabric Patterns** (Priority 2)
+   - [ ] Execute: `jarvis_fabric_list_patterns()` → Get current count
+   - [ ] Execute: `jarvis_search_patterns({ query: 'your task' })` → Find relevant patterns
+   - [ ] Execute: Compare count with documented count (Expected: 234 patterns)
+   - [ ] Decision: If patterns exist → Use them. If count differs → Investigate.
+
+3. **Check PAI Infrastructure** (Priority 3)
+   - [ ] Execute: `jarvis_pai_manage_agent({ action: 'list' })` → List agents
+   - [ ] Execute: `jarvis_pai_manage_context({ action: 'list' })` → List contexts
+   - [ ] Execute: `jarvis_pai_list_hosts()` → Check AI host availability
+   - [ ] Execute: Verify `Integrations/PAI/Agents/` and `Integrations/PAI/Context/` directories
+   - [ ] Decision: If agents/contexts exist → Use them. Check for updates.
+
+4. **Check Workflows** (Priority 4)
+   - [ ] Execute: List `Examples/Workflows/` directory (Current: 5 workflows)
+   - [ ] Execute: List `Integrations/synchronization-examples/` (Current: 3 patterns)
+   - [ ] Execute: Check `Projects/*/synchronizations/` for project-specific workflows
+   - [ ] Decision: If workflows exist → Adapt them. Check for new patterns.
+
+5. **Check Project Structure** (Priority 5)
+   - [ ] Execute: Read `Projects/README.md` for structure requirements
+   - [ ] Execute: Verify `Automation/jarvis-project-init.py` exists
+   - [ ] Execute: Check project follows standard hierarchy
+   - [ ] Decision: Ensure compliance with project structure standards.
+
+6. **Check Reusable Code** (Priority 6)
+   - [ ] Execute: Search `Automation/` for existing utilities
+   - [ ] Execute: Search `Projects/*/scripts/` for project-specific scripts
+   - [ ] Execute: Review `Automation/report_generators/` for report patterns
+   - [ ] Decision: Reuse existing code. Only create new if nothing exists.
+
+### Checklist Validation
+
+After completing the checklist, you MUST answer these questions:
+
+1. **Did I find existing tools?** YES/NO
+   - If YES: Which tools? → Use them.
+   - If NO: Proceed to next check.
+
+2. **Did I find existing patterns?** YES/NO
+   - If YES: Which patterns? → Use them.
+   - If NO: Proceed to next check.
+
+3. **Did I find existing agents/contexts?** YES/NO
+   - If YES: Which ones? → Use them.
+   - If NO: Proceed to next check.
+
+4. **Did I find existing workflows?** YES/NO
+   - If YES: Which workflows? → Adapt them.
+   - If NO: Proceed to next check.
+
+5. **Did I find reusable code?** YES/NO
+   - If YES: Which code? → Reuse it.
+   - If NO: Proceed to create new functionality.
+
+**ONLY if all checks return NO, proceed with new implementation.**
+
+---
+
+## Current Capability Snapshot (As of 2026-01-07)
+
+### JARVIS MCP Tools (80+ tools across 8 servers)
+
+**Core JARVIS Tools (21 tools):**
+- File Operations: `jarvis_read_file`, `jarvis_write_file`, `jarvis_list_directory`
+- Documentation: `jarvis_write_documentation`, `jarvis_create_compliant_documentation`
+- Diagrams: `jarvis_generate_mermaid_diagram`, `jarvis_convert_to_word`
+- Project Management: `jarvis_create_project`, `jarvis_update_risk_register`
+- Configuration: `jarvis_analyze_local_settings`, `jarvis_recommend_settings`, `jarvis_explain_setting`
+- Agent Management: `jarvis_create_agent`, `jarvis_list_available_models`
+- Research: `jarvis_web_search`, `jarvis_search_cursor_docs`
+
+**PAI Tools (11 tools):**
+- `jarvis_pai_query_ai` - Query AI with agent context and routing
+- `jarvis_pai_manage_context` - Manage PAI context files (read, write, list, switch)
+- `jarvis_pai_manage_agent` - Manage PAI agents (list, load, create)
+- `jarvis_pai_list_hosts` - List available AI hosts
+
+**Fabric Tools (7 tools):**
+- `jarvis_fabric_list_patterns` - List all 234 patterns
+- `jarvis_search_patterns` - Search patterns by query
+- `jarvis_list_patterns_by_category` - Browse by category
+- `jarvis_fabric_validate_pattern` - Validate pattern structure
+- `jarvis_execute_fabric_pattern_cursor` - Execute pattern with Cursor AI
+- `jarvis_query_pai_cursor` - Query PAI with Cursor AI
+- `jarvis_fabric_pai_cursor_workflow` - Complete Fabric + PAI + Cursor workflow
+
+**Other MCP Servers:**
+- Slack (10 tools): Communication, messaging, canvas
+- MS Learn Docs (3 tools): Microsoft documentation search
+- Browser Use (15 tools): Browser automation
+- Cursor MCP (20 tools): Cursor configuration and documentation
+- Atlassian (7 tools): Jira and Confluence
+
+### Fabric Patterns (234 patterns)
+
+**Categories:**
+- Analysis (40+ patterns): `analyze_paper`, `analyze_threat_report`, `analyze_code`, etc.
+- Extraction (30+ patterns): `extract_wisdom`, `extract_ideas`, `extract_recommendations`, etc.
+- Creation (50+ patterns): `create_summary`, `create_report_finding`, `create_threat_model`, etc.
+- Improvement (10+ patterns): `improve_writing`, `improve_prompt`, etc.
+- Review (8+ patterns): `review_code`, `review_design`, etc.
+- Transformation (6+ patterns): `convert_to_markdown`, `translate`, etc.
+
+### PAI Infrastructure
+
+**Agents (7+ agents):**
+- Core: `example-agent`, `sysadmin-architect-agent`, `test-agent`
+- Templates: `code-reviewer`, `custom-template`, `researcher`, `security-analyst`, `technical-writer`
+
+**Contexts:**
+- Work: `infrastructure/`, `knowledge/`, `jarvis-integration-testing.md`
+- Personal: (available)
+- Templates: `project-context-template`, `security-context-template`, `technical-context-template`
+
+### Workflows (5 workflows + 3 sync patterns)
+
+**Example Workflows:**
+- `code-review-workflow.yaml`
+- `content-creation-workflow.yaml`
+- `documentation-workflow.yaml`
+- `research-workflow.yaml`
+- `security-analysis-workflow.yaml`
+
+**Synchronization Patterns:**
+- `data-governance-workflow.yaml`
+- `mcp-integration-workflows.yaml`
+- `tool-integration-workflows.yaml`
+
+### MCP Harness Tool Profiles
+
+**Available Profiles:**
+- `minimal` (~15 tools): Basic operations
+- `documentation` (~25 tools): Writing docs, reports, diagrams
+- `research` (~20 tools): Web/docs lookup
+- `communication` (~20 tools): Slack messaging
+- `project_management` (~20 tools): Jira and Confluence
+- `github` (~60 tools): GitHub operations
+- `security` (~35 tools): Security scanning
+- `browser_automation` (~36 tools): Web automation
+- `cursor_config` (~25 tools): Cursor configuration
+
+---
+
+**Version**: 2.0.0
+**Date**: 2026-01-07
+**Status**: ACTIVE - WITH DYNAMIC DISCOVERY
+**Applies To**: All JARVIS projects and agents
+**Last Capability Scan**: 2026-01-07
+**Tool Registry Last Updated**: 2025-12-03T19:19:47Z
+**Pattern Count**: 234 patterns
+**Agent Count**: 7+ agents
+**Workflow Count**: 5 workflows + 3 sync patterns

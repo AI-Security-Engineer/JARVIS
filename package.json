@@ -1,0 +1,19 @@
+{
+  "name": "jarvis-framework",
+  "version": "4.2.0",
+  "description": "JARVIS (Jolliffe's Autonomous Resource for Vigilant Information Security) - AI Project Manager Agent Framework",
+  "author": "Augustine Jolliffe",
+  "organization": "Candescent Financial Services",
+  "license": "PROPRIETARY",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "10.6.1"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "check-env": "node scripts/check-env.js",
+    "install-deps": "npm install"
+  }
+}

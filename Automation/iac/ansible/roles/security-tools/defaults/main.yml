@@ -1,0 +1,54 @@
+---
+# Tool versions (pinned for reproducibility)
+trivy_version: "0.62.1"
+grype_version: "0.87.0"
+syft_version: "1.20.0"
+nuclei_version: "3.3.7"
+gitleaks_version: "8.30.0"
+subfinder_version: "2.6.7"
+naabu_version: "2.3.3"
+trufflehog_version: "3.88.0"
+hadolint_version: "2.12.0"
+tfsec_version: "1.28.11"
+
+# Where to install binaries
+install_dir: "{{ '/usr/local/bin' if (has_sudo | default(true)) else ansible_env.HOME + '/bin' }}"
+
+# Go binary tools (downloaded as tarballs)
+go_binary_tools:
+  - name: trivy
+    url: "https://github.com/aquasecurity/trivy/releases/download/v{{ trivy_version }}/trivy_{{ trivy_version }}_Linux-64bit.tar.gz"
+    binary: trivy
+  - name: grype
+    url: "https://github.com/anchore/grype/releases/download/v{{ grype_version }}/grype_{{ grype_version }}_linux_amd64.tar.gz"
+    binary: grype
+  - name: syft
+    url: "https://github.com/anchore/syft/releases/download/v{{ syft_version }}/syft_{{ syft_version }}_linux_amd64.tar.gz"
+    binary: syft
+  - name: nuclei
+    url: "https://github.com/projectdiscovery/nuclei/releases/download/v{{ nuclei_version }}/nuclei_{{ nuclei_version }}_linux_amd64.zip"
+    binary: nuclei
+  - name: gitleaks
+    url: "https://github.com/gitleaks/gitleaks/releases/download/v{{ gitleaks_version }}/gitleaks_{{ gitleaks_version }}_linux_amd64.tar.gz"
+    binary: gitleaks
+  - name: subfinder
+    url: "https://github.com/projectdiscovery/subfinder/releases/download/v{{ subfinder_version }}/subfinder_{{ subfinder_version }}_linux_amd64.zip"
+    binary: subfinder
+  - name: naabu
+    url: "https://github.com/projectdiscovery/naabu/releases/download/v{{ naabu_version }}/naabu_{{ naabu_version }}_linux_amd64.zip"
+    binary: naabu
+  - name: trufflehog
+    url: "https://github.com/trufflesecurity/trufflehog/releases/download/v{{ trufflehog_version }}/trufflehog_{{ trufflehog_version }}_linux_amd64.tar.gz"
+    binary: trufflehog
+
+# Static binaries (direct download)
+static_binary_tools:
+  - name: hadolint
+    url: "https://github.com/hadolint/hadolint/releases/download/v{{ hadolint_version }}/hadolint-Linux-x86_64"
+  - name: tfsec
+    url: "https://github.com/aquasecurity/tfsec/releases/download/v{{ tfsec_version }}/tfsec-linux-amd64"
+
+# Python tools (pip install)
+python_tools:
+  - semgrep
+  - checkov

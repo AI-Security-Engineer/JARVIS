@@ -1,0 +1,3 @@
+# Gitleaks allowlist — fingerprints of known false positives
+# Example JWT from nuclei template documentation (signed with "hello-world", not a real secret)
+Integrations/fabric-mcp-server/patterns/write_nuclei_template_rule/system.md:jwt:414

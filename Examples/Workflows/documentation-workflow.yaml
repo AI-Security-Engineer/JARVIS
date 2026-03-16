@@ -1,0 +1,61 @@
+# Documentation Generation Workflow
+# Create comprehensive technical documentation
+
+name: documentation-generation
+version: 1.0
+author: augustine
+created: 2026-01-06
+description: Generate technical documentation from code or specifications
+
+inputs:
+  - name: source_content
+    type: text
+    required: true
+    description: Code, specifications, or notes to document
+
+  - name: doc_type
+    type: string
+    required: false
+    default: design_document
+    description: Type of documentation to create
+
+steps:
+  - name: load_context
+    action: load_pai_context
+    context_files:
+      - Work/_global/documentation-standards.md
+      - Work/projects/current/architecture.md
+
+  - name: load_agent
+    action: load_pai_agent
+    agent: technical-writer
+
+  - name: explain_content
+    action: execute_fabric_pattern
+    pattern: explain_code
+    input: ${inputs.source_content}
+    tool: jarvis_execute_fabric_pattern_cursor
+
+  - name: create_documentation
+    action: execute_fabric_pattern
+    pattern: create_design_document
+    input: ${inputs.source_content} + ${steps.explain_content.output}
+    agent: technical-writer
+    context: ${steps.load_context.context}
+    tool: jarvis_fabric_pai_cursor_workflow
+
+  - name: improve_documentation
+    action: execute_fabric_pattern
+    pattern: improve_writing
+    input: ${steps.create_documentation.output}
+    tool: jarvis_execute_fabric_pattern_cursor
+
+outputs:
+  - name: final_documentation
+    source: ${steps.improve_documentation.output}
+
+metadata:
+  tags:
+    - documentation
+    - technical-writing
+  estimated_time: 5-10 minutes

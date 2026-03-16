@@ -1,0 +1,7 @@
+[Unit]
+Description=Start SPICE vdagent after socket is ready (delayed)
+After=spice-vdagentd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl --user start spice-vdagent.service

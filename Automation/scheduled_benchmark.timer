@@ -1,0 +1,11 @@
+[Unit]
+Description=Run JARVIS Model Benchmark Monthly (First Monday)
+
+[Timer]
+# Run on the first Monday of each month at 2:00 AM
+OnCalendar=Mon *-*-1..7 02:00:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

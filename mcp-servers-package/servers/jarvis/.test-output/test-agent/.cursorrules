@@ -1,0 +1,17 @@
+# Test-Agent Configuration
+
+## Agent Identity
+**Agent Name:** Test-Agent
+**Agent Type:** working
+**Model:** Claude Sonnet 4.5
+
+
+## Model Configuration
+AGENT_MODEL="Claude Sonnet 4.5"
+
+## Workspace Configuration
+WORKSPACE_PATH="/home/augustine/Cursor_Projects/JARVIS/jarvis-mcp-server/.test-output/test-agent"
+CONTEXT_ISOLATION="STRICT"
+
+## Responsibilities
+[Add agent responsibilities here]

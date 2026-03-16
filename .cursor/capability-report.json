@@ -1,0 +1,703 @@
+{
+  "discovery_metadata": {
+    "timestamp": "2026-03-15T20:42:32.601565",
+    "jarvis_root": "/Users/GoodAI/Cursor_Projects/JARVIS-v2",
+    "version": "2.2.0"
+  },
+  "jarvis_mcp_tools": {},
+  "fabric_patterns": {},
+  "pai_infrastructure": {},
+  "workflows": {
+    "examples": [
+      "code-review-workflow.yaml",
+      "research-workflow.yaml",
+      "security-analysis-workflow.yaml",
+      "documentation-workflow.yaml",
+      "content-creation-workflow.yaml",
+      "cyber-range-assessment-workflow.yaml"
+    ]
+  },
+  "project_structure": {
+    "init_script_exists": true
+  },
+  "cursor_features": {
+    "version": "2.4",
+    "core_features": {
+      "tab_completion": {
+        "available": true,
+        "description": "AI-powered code completion"
+      },
+      "composer": {
+        "available": true,
+        "description": "AI coding assistant"
+      },
+      "chat_agent": {
+        "available": true,
+        "description": "Natural language code editing"
+      },
+      "codebase_indexing": {
+        "available": true,
+        "description": "Automatic codebase indexing"
+      },
+      "context_management": {
+        "available": true,
+        "description": "@ symbols, # files, context pills"
+      },
+      "checkpoints": {
+        "available": true,
+        "description": "Revert to previous code generation"
+      },
+      "history": {
+        "available": true,
+        "description": "Access previous Composer sessions"
+      },
+      "layout_options": {
+        "available": true,
+        "description": "Pane or Editor layout modes"
+      }
+    },
+    "agent_modes": {
+      "agent_mode": {
+        "available": true,
+        "description": "Proactive coding partner"
+      },
+      "plan_mode": {
+        "available": true,
+        "description": "Design approach before coding"
+      },
+      "debug_mode": {
+        "available": true,
+        "description": "Runtime logs for bug fixing"
+      },
+      "ask_mode": {
+        "available": true,
+        "description": "Read-only exploration"
+      },
+      "manual_mode": {
+        "available": true,
+        "description": "Precise, targeted edits"
+      },
+      "max_mode": {
+        "available": true,
+        "description": "Extended context window"
+      }
+    },
+    "rules_system": {
+      "global_rules": {
+        "available": true,
+        "description": "Language-agnostic principles"
+      },
+      "project_rules": {
+        "available": true,
+        "description": ".cursorrules file"
+      },
+      "pattern_rules": {
+        "available": true,
+        "description": ".mdc files for file patterns"
+      }
+    },
+    "skills": {
+      "project_level": [
+        "jarvis-cli-workflow",
+        "jarvis-debug-mode-workflow",
+        "jarvis-compliance-validator",
+        "jarvis-plan-mode-workflow"
+      ],
+      "project_count": 4,
+      "user_level": [],
+      "user_count": 0
+    },
+    "subagents": {
+      "project_level": [
+        "tool-semgrep",
+        "tool-tfsec",
+        "tool-gitleaks",
+        "tool-checkov",
+        "tool-syft",
+        "tool-snyk",
+        "security-auditor",
+        "tool-trivy",
+        "tool-trivy-config",
+        "tool-owasp-zap",
+        "tool-nuclei",
+        "tool-osv-scanner",
+        "plan-reviewer",
+        "tool-dependency-check",
+        "tool-grype"
+      ],
+      "project_count": 15,
+      "user_level": [],
+      "user_count": 0
+    },
+    "image_generation": {
+      "available": true,
+      "model": "Google Nano Banana Pro",
+      "default_save_location": "assets/"
+    },
+    "cli_features": {
+      "agent_mode": {
+        "available": true,
+        "description": "CLI agent mode"
+      },
+      "ask_mode": {
+        "available": true,
+        "description": "CLI ask mode"
+      },
+      "plan_mode": {
+        "available": true,
+        "description": "CLI plan mode"
+      },
+      "manual_mode": {
+        "available": true,
+        "description": "CLI manual mode"
+      },
+      "cloud_handoff": {
+        "available": true,
+        "description": "Push to Cloud Agent"
+      }
+    },
+    "enterprise_features": {
+      "conversation_insights": {
+        "available": false,
+        "description": "Analyze work categories",
+        "requires_enterprise": true
+      },
+      "billing_groups": {
+        "available": false,
+        "description": "Fine-grained billing visibility",
+        "requires_enterprise": true
+      },
+      "service_accounts": {
+        "available": false,
+        "description": "Non-human accounts for automation",
+        "requires_enterprise": true
+      },
+      "sandboxing": {
+        "available": false,
+        "description": "Agent sandboxing (Linux + macOS)",
+        "requires_enterprise": true
+      },
+      "shared_transcripts": {
+        "available": false,
+        "description": "Read-only conversation transcripts",
+        "requires_enterprise": true
+      },
+      "cursor_blame": {
+        "available": false,
+        "description": "AI attribution for code",
+        "requires_enterprise": true
+      },
+      "team_rules": {
+        "available": false,
+        "description": "Shared context via cloud dashboard",
+        "requires_enterprise": true
+      }
+    },
+    "mcp_integration": {
+      "mcp_servers": {
+        "available": true,
+        "description": "Model Context Protocol servers"
+      },
+      "mcp_tools": {
+        "available": true,
+        "description": "Tools provided by MCP servers"
+      },
+      "mcp_resources": {
+        "available": false,
+        "description": "Resources provided by MCP servers"
+      }
+    },
+    "hooks": {
+      "available": true,
+      "status": "beta",
+      "description": "Custom scripts to observe, control, and extend Agent loop",
+      "files": [
+        "jarvis-project-organization-hook.js",
+        "jarvis-audit-hook.js",
+        "jarvis-framework-enforcement-hook.js",
+        "jarvis-secret-redaction-hook.js",
+        "jarvis-compliance-hook.js"
+      ],
+      "count": 5
+    },
+    "background_agents": {
+      "available": true,
+      "description": "Autonomous agents for extended tasks"
+    },
+    "documentation": {
+      "cursor_2_4": {
+        "available": true,
+        "path": "Documentation/CURSOR-2.4-FEATURES.md"
+      },
+      "comprehensive_mapping": {
+        "available": true,
+        "path": "Documentation/CURSOR-CAPABILITIES-COMPREHENSIVE-MAPPING.md"
+      }
+    },
+    "rules": {
+      "cursor_2_4": {
+        "available": true,
+        "path": ".cursor/rules/02-cursor-2.4-features.md"
+      },
+      "project_rules": {
+        "available": true,
+        "path": ".cursorrules"
+      },
+      "pattern_rules": {
+        "available": false,
+        "count": 0
+      }
+    },
+    "summary": {
+      "core_features_available": 8,
+      "agent_modes_available": 6,
+      "cli_features_available": 5,
+      "total_skills": 4,
+      "total_subagents": 15,
+      "hooks_count": 5,
+      "pattern_rules_count": 0
+    }
+  },
+  "automation_capabilities": {
+    "contrast": {
+      "credential_module": "Automation/contrast_credentials.py",
+      "credential_module_exists": true,
+      "get_contrast_credentials": "Use for all Contrast API auth; supports CONTRAST_AUTHORIZATION_HEADER (raw) and API-Key.",
+      "scan_create_script": "Automation/contrast_scan_create_project.py",
+      "scan_create_script_exists": true,
+      "probe_script": "Automation/contrast_probe_api.py",
+      "probe_script_exists": true,
+      "scan_create_purpose": "Add repos as Contrast Scan (SAST) projects; use --name owner/repo --language JAVASCRIPT.",
+      "contrast_mcp_view_only": true,
+      "rule": ".cursor/rules/05-contrast-security-integration.md",
+      "rule_exists": true,
+      "docs": [
+        "Documentation/CONTRAST-OFFICIAL-DOCUMENTATION.md",
+        "Documentation/CONTRAST-ADD-REPO-DX-DOCS-JARVIS-RULES.md",
+        "Documentation/CONTRAST-ADD-REPOS-DFH-PAYMENT-INSTRUCTIONS.md"
+      ],
+      "official_docs": [
+        "https://docs.contrastsecurity.com/en/personal-keys-287425.html",
+        "https://api.contrastsecurity.com/",
+        "https://api.contrastsecurity.com/scan/v1",
+        "https://docs.contrastsecurity.com/en/contrast-mcp-server.html"
+      ]
+    }
+  },
+  "github_audit_pipeline": {
+    "available": true,
+    "scripts": {
+      "assess_repo": {
+        "path": "Automation/assess-github-repo.py",
+        "exists": true
+      },
+      "scan_pipeline": {
+        "path": "Automation/run-security-scan-pipeline.py",
+        "exists": true
+      },
+      "unified_workflow": {
+        "path": "Automation/security-scan-unified-workflow.py",
+        "exists": true
+      },
+      "register_evidence": {
+        "path": "Automation/register_github_audit_evidence.py",
+        "exists": true
+      },
+      "sync_to_confluence": {
+        "path": "Automation/sync_github_audit_to_confluence.py",
+        "exists": true
+      },
+      "schedule_sync": {
+        "path": "Automation/schedule_github_audit_sync.sh",
+        "exists": true
+      },
+      "preflight": {
+        "path": "Automation/github_audit_preflight.py",
+        "exists": true
+      },
+      "go_no_go": {
+        "path": "Automation/github_audit_go_no_go.py",
+        "exists": true
+      }
+    },
+    "stages": [
+      {
+        "stage": "discover_and_assess",
+        "owner": "appsec-automation",
+        "scripts": [
+          "assess_repo"
+        ],
+        "required_env": [
+          "GITHUB_ENTERPRISE_ADMIN_TOKEN|GITHUB_WORK_TOKEN|GITHUB_TOKEN",
+          "GITHUB_API_URL(optional)"
+        ],
+        "required_inputs": [
+          "owner/repo or GitHub URL"
+        ],
+        "outputs": [
+          "repo assessment JSON/console output"
+        ],
+        "failure_modes": [
+          "missing token",
+          "invalid repo spec",
+          "GitHub API rate limit/network errors"
+        ]
+      },
+      {
+        "stage": "scan_and_manifest",
+        "owner": "appsec-automation",
+        "scripts": [
+          "scan_pipeline",
+          "unified_workflow"
+        ],
+        "required_env": [
+          "GITHUB_ENTERPRISE_ADMIN_TOKEN|GITHUB_WORK_TOKEN|GITHUB_TOKEN"
+        ],
+        "required_inputs": [
+          "owner/repo list or repo path",
+          "tool binaries: semgrep,trivy,osv-scanner,syft"
+        ],
+        "outputs": [
+          "security-scan-repos/<repo>/artifacts/*",
+          "scan-manifest.json",
+          "unified-report.{json,md}"
+        ],
+        "failure_modes": [
+          "tool missing",
+          "clone failures",
+          "scan timeout",
+          "artifact parse errors"
+        ]
+      },
+      {
+        "stage": "register_evidence",
+        "owner": "grc-automation",
+        "scripts": [
+          "register_evidence"
+        ],
+        "required_env": [
+          "ECR database writable",
+          "schema availability"
+        ],
+        "required_inputs": [
+          "GitHub audit summary data"
+        ],
+        "outputs": [
+          "data/github_audit_evidence.json",
+          "ECR evidence record"
+        ],
+        "failure_modes": [
+          "schema validation failure",
+          "ECR write failure",
+          "missing summary file"
+        ]
+      },
+      {
+        "stage": "publish_and_sync",
+        "owner": "grc-automation",
+        "scripts": [
+          "sync_to_confluence",
+          "schedule_sync"
+        ],
+        "required_env": [
+          "ATLASSIAN_* credentials for publish",
+          "ECR evidence id"
+        ],
+        "required_inputs": [
+          "validated ECR metadata",
+          "generated Confluence page payloads"
+        ],
+        "outputs": [
+          "data/github_audit_sync_log.json",
+          "Confluence publication artifacts"
+        ],
+        "failure_modes": [
+          "missing ECR evidence",
+          "Confluence API failures",
+          "cron misconfiguration"
+        ]
+      },
+      {
+        "stage": "gating",
+        "owner": "compliance-automation",
+        "scripts": [
+          "preflight",
+          "go_no_go"
+        ],
+        "required_env": [
+          "credentials",
+          "dependencies",
+          "logs dir",
+          "schema files"
+        ],
+        "required_inputs": [
+          "runtime environment and filesystem checks"
+        ],
+        "outputs": [
+          "go/no-go pass status",
+          "optional JSON report"
+        ],
+        "failure_modes": [
+          "missing prerequisites",
+          "failing tests",
+          "invalid schema artifacts"
+        ]
+      }
+    ],
+    "required_credentials": {
+      "github": [
+        "GITHUB_ENTERPRISE_ADMIN_TOKEN",
+        "GITHUB_WORK_TOKEN",
+        "GITHUB_TOKEN"
+      ],
+      "atlassian": [
+        "ATLASSIAN_API_TOKEN",
+        "ATLASSIAN_EMAIL",
+        "ATLASSIAN_BASE_URL"
+      ]
+    },
+    "artifact_roots": [
+      "Shared-Outputs/security-scan-repos/",
+      "Shared-Outputs/security-scan-unified/",
+      "data/",
+      "~/Cursor_Projects/Projects/<Assessment>/"
+    ]
+  },
+  "jarvis_kali": {
+    "available": true,
+    "host": "Reginas-iMac.local",
+    "user": "GoodAI",
+    "source": "jarvis-tool-bootstrap",
+    "tools_installed": 29,
+    "tools_checked": 32,
+    "rule08_compliance_pct": 100.0,
+    "tools_by_category": {
+      "SAST": [
+        "semgrep"
+      ],
+      "SCA": [
+        "trivy",
+        "grype",
+        "osv-scanner",
+        "dependency-check",
+        "snyk"
+      ],
+      "SBOM": [
+        "syft"
+      ],
+      "DAST": [
+        "nuclei",
+        "nikto"
+      ],
+      "Container": [
+        "hadolint",
+        "docker",
+        "docker-scout"
+      ],
+      "Secrets": [
+        "gitleaks",
+        "trufflehog"
+      ],
+      "IaC": [
+        "checkov",
+        "tfsec"
+      ],
+      "Posture": [
+        "gh",
+        "github-api"
+      ],
+      "RECON": [
+        "nmap",
+        "masscan",
+        "naabu",
+        "subfinder"
+      ],
+      "DAST_supplementary": [
+        "sqlmap",
+        "ffuf",
+        "gobuster",
+        "httpx"
+      ],
+      "DocPipeline": [
+        "mmdc",
+        "pandoc"
+      ],
+      "VersionMap": [
+        "osv-api"
+      ]
+    },
+    "dast_tools": [
+      "nuclei",
+      "nikto"
+    ],
+    "recon_tools": [
+      "nmap",
+      "masscan",
+      "naabu",
+      "subfinder"
+    ],
+    "sast_tools": [
+      "semgrep"
+    ],
+    "sca_tools": [
+      "trivy",
+      "grype",
+      "osv-scanner",
+      "dependency-check",
+      "snyk"
+    ],
+    "secrets_tools": [
+      "gitleaks",
+      "trufflehog"
+    ],
+    "iac_tools": [
+      "checkov",
+      "tfsec"
+    ],
+    "container_tools": [
+      "hadolint",
+      "docker",
+      "docker-scout"
+    ],
+    "sudo_tools": [
+      "nikto",
+      "docker",
+      "docker-scout",
+      "nmap",
+      "masscan",
+      "naabu"
+    ],
+    "sudo_environment": {
+      "sudo_available": true,
+      "passwordless_sudo": false,
+      "sudo_mode": "auto"
+    },
+    "runner": "Automation/run-dast-via-kali.py",
+    "runner_usage": "python3 Automation/run-dast-via-kali.py --url <URL> --tool zap|nuclei|nikto --output-dir <project>/dast",
+    "base_pipeline": "Automation/run-security-scan-pipeline.py",
+    "extended_pipeline": "Automation/extended_scan_tools.py",
+    "tool_runner": "Automation/tool_runner.py",
+    "bootstrap": "Automation/jarvis-tool-bootstrap.py",
+    "docs": "Documentation/KALI-SECURITY-TOOLING.md"
+  },
+  "local_tool_coverage": {
+    "available": true,
+    "total_tools": 32,
+    "installed": 29,
+    "missing": 3,
+    "compliance_pct": 100.0,
+    "installed_tools": [
+      "semgrep",
+      "trivy",
+      "grype",
+      "osv-scanner",
+      "dependency-check",
+      "snyk",
+      "syft",
+      "nuclei",
+      "nikto",
+      "hadolint",
+      "docker",
+      "docker-scout",
+      "gitleaks",
+      "trufflehog",
+      "checkov",
+      "tfsec",
+      "gh",
+      "nmap",
+      "masscan",
+      "naabu",
+      "subfinder",
+      "sqlmap",
+      "ffuf",
+      "gobuster",
+      "httpx",
+      "mmdc",
+      "pandoc",
+      "github-api",
+      "osv-api"
+    ],
+    "missing_tools": [
+      "zap-baseline.py",
+      "whatweb",
+      "wpscan"
+    ],
+    "sudo_environment": {
+      "sudo_available": true,
+      "passwordless_sudo": false,
+      "sudo_mode": "auto"
+    },
+    "inventory_file": "/Users/GoodAI/Cursor_Projects/JARVIS-v2/.cursor/tool-inventory-local.json",
+    "bootstrap": "Automation/jarvis-tool-bootstrap.py",
+    "audit_script": "Automation/audit_local_tool_coverage.py"
+  },
+  "appsec_pipeline_scripts": {
+    "available": true,
+    "total_scripts": 11,
+    "scripts_found": 11,
+    "scripts": {
+      "run_security_scan_pipeline": {
+        "path": "Automation/run-security-scan-pipeline.py",
+        "exists": true
+      },
+      "extended_scan_tools": {
+        "path": "Automation/extended_scan_tools.py",
+        "exists": true
+      },
+      "correlation_engine": {
+        "path": "Automation/correlation_engine.py",
+        "exists": true
+      },
+      "repo_risk_scorer": {
+        "path": "Automation/repo_risk_scorer.py",
+        "exists": true
+      },
+      "generate_risk_acceptance": {
+        "path": "Automation/generate_risk_acceptance.py",
+        "exists": true
+      },
+      "severity_mapping": {
+        "path": "Automation/severity_mapping.py",
+        "exists": true
+      },
+      "tool_runner": {
+        "path": "Automation/tool_runner.py",
+        "exists": true
+      },
+      "tool_bootstrap": {
+        "path": "Automation/jarvis-tool-bootstrap.py",
+        "exists": true
+      },
+      "audit_local_tool_coverage": {
+        "path": "Automation/audit_local_tool_coverage.py",
+        "exists": true
+      },
+      "github_audit_preflight": {
+        "path": "Automation/github_audit_preflight.py",
+        "exists": true
+      },
+      "github_audit_go_no_go": {
+        "path": "Automation/github_audit_go_no_go.py",
+        "exists": true
+      }
+    },
+    "rule": ".cursor/rules/08-appsec-pipeline-and-risk-acceptance.md"
+  },
+  "validation": {
+    "checks_passed": 3,
+    "checks_failed": 2,
+    "checks_total": 5,
+    "errors": [
+      "Tool registry not found: /Users/GoodAI/Cursor_Projects/JARVIS-v2/Integrations/mcp-orchestration-engine/tool-registry.yaml",
+      "Patterns directory not found at ~/.config/fabric/patterns or Integrations/fabric-mcp-server/patterns",
+      "Projects README not found"
+    ],
+    "warnings": [
+      "PAI agents directory not found: /Users/GoodAI/Cursor_Projects/JARVIS-v2/Integrations/PAI/Agents",
+      "PAI context directory not found: /Users/GoodAI/Cursor_Projects/JARVIS-v2/Integrations/PAI/Context",
+      "Synchronization directory not found: /Users/GoodAI/Cursor_Projects/JARVIS-v2/Integrations/synchronization-examples",
+      "Project template not found"
+    ],
+    "status": "FAIL"
+  }
+}

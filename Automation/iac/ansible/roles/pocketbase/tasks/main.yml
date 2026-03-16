@@ -1,0 +1,47 @@
+---
+- name: Create PocketBase directories
+  file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ pocketbase_user }}"
+    mode: "0755"
+  loop:
+    - "{{ pocketbase_install_dir }}"
+    - "{{ pocketbase_data_dir }}"
+
+- name: Download PocketBase
+  get_url:
+    url: "https://github.com/pocketbase/pocketbase/releases/download/v{{ pocketbase_version }}/pocketbase_{{ pocketbase_version }}_linux_amd64.zip"
+    dest: /tmp/pocketbase.zip
+    timeout: 120
+
+- name: Extract PocketBase
+  unarchive:
+    src: /tmp/pocketbase.zip
+    dest: "{{ pocketbase_install_dir }}"
+    remote_src: true
+
+- name: Set PocketBase binary permissions
+  file:
+    path: "{{ pocketbase_install_dir }}/pocketbase"
+    mode: "0755"
+    owner: "{{ pocketbase_user }}"
+
+- name: Deploy PocketBase systemd service
+  template:
+    src: pocketbase.service.j2
+    dest: /etc/systemd/system/pocketbase.service
+    mode: "0644"
+  notify: restart pocketbase
+
+- name: Enable and start PocketBase
+  systemd:
+    name: pocketbase
+    enabled: true
+    state: started
+    daemon_reload: true
+
+- name: Clean up download
+  file:
+    path: /tmp/pocketbase.zip
+    state: absent

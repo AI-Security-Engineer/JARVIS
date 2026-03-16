@@ -1,0 +1,135 @@
+{
+  "timestamp": "2026-02-12T06:04:06.306178Z",
+  "component": "github_audit_go_no_go",
+  "status": "no_go",
+  "failed_required": [
+    "G1_preflight"
+  ],
+  "gates": [
+    {
+      "name": "G1_preflight",
+      "required": true,
+      "passed": false,
+      "details": {
+        "timestamp": "2026-02-12T06:04:06.305732Z",
+        "component": "github_audit_preflight",
+        "status": "fail",
+        "required_failed": [
+          "credentials"
+        ],
+        "recommended_gaps": [],
+        "checks": [
+          {
+            "name": "credentials",
+            "required": true,
+            "passed": false,
+            "details": {
+              "github_token_present": false,
+              "atlassian_publish_ready": false
+            }
+          },
+          {
+            "name": "tool_dependencies",
+            "required": true,
+            "passed": true,
+            "details": {
+              "required_tools": [
+                "semgrep",
+                "trivy",
+                "osv-scanner",
+                "syft"
+              ],
+              "missing": []
+            }
+          },
+          {
+            "name": "recommended_tools",
+            "required": false,
+            "passed": true,
+            "details": {
+              "recommended_tools": [
+                "grype",
+                "gitleaks",
+                "checkov",
+                "hadolint"
+              ],
+              "missing": [],
+              "needs_sudo": [],
+              "note": "Not required but enables extended scanning and correlation"
+            }
+          },
+          {
+            "name": "sudo_environment",
+            "required": false,
+            "passed": true,
+            "details": {
+              "sudo_available": true,
+              "passwordless_sudo": false,
+              "sudo_mode": "auto"
+            }
+          },
+          {
+            "name": "ecr_database",
+            "required": true,
+            "passed": true,
+            "details": {
+              "path": "/home/jarvis/Cursor_Projects/JARVIS/data/ecr.db",
+              "exists": true,
+              "parent_writable": true
+            }
+          },
+          {
+            "name": "schema_file",
+            "required": true,
+            "passed": true,
+            "details": {
+              "path": "/home/jarvis/Cursor_Projects/JARVIS/schemas/github_audit_evidence.schema.json",
+              "exists": true
+            }
+          },
+          {
+            "name": "log_directories",
+            "required": true,
+            "passed": true,
+            "details": {
+              "dirs": [
+                "/home/jarvis/Cursor_Projects/JARVIS/Shared-Outputs/logs/operations",
+                "/home/jarvis/Cursor_Projects/JARVIS/Shared-Outputs/logs/errors",
+                "/home/jarvis/Cursor_Projects/JARVIS/Shared-Outputs/logs/audit"
+              ],
+              "writable": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "G2_ecr_evidence",
+      "required": true,
+      "passed": true,
+      "details": {
+        "evidence_id": "35111d5e-4d81-49f7-9d85-277cf003679e",
+        "found": true,
+        "validation_status": "validated"
+      }
+    },
+    {
+      "name": "G3_sync_validate",
+      "required": false,
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "flag_not_set"
+      }
+    },
+    {
+      "name": "G4_tests",
+      "required": false,
+      "passed": true,
+      "details": {
+        "skipped": true,
+        "reason": "flag_not_set"
+      }
+    }
+  ]
+}

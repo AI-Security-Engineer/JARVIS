@@ -1,0 +1,253 @@
+[project]
+name = "jarvis-framework"
+version = "2.0.0"
+description = "JARVIS AI Framework — OS-agnostic security orchestration, DevSecOps automation, and multi-agent coordination"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Augustine", email = "ai-business-consulting@proton.me" },
+]
+
+dependencies = [
+    # Document conversion
+    "python-docx>=1.1.0",
+    "markdown>=3.5",
+    "markdown2>=2.5",
+    "openpyxl>=3.1",
+    # Data & analysis
+    "pandas>=2.1",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "Pillow>=10.0",
+    # Config & schema
+    "PyYAML>=6.0",
+    "jsonschema>=4.20",
+    # HTTP & APIs
+    "requests>=2.31",
+    # Browser automation
+    "playwright>=1.40",
+    # Visualization (VizDescriptor support)
+    "plotly>=5.18",
+    "kaleido>=0.2.1",
+    "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+    "mypy>=1.8",
+    "pre-commit>=3.6",
+]
+mcp = [
+    "fastapi>=0.109",
+    "uvicorn>=0.27",
+    "pydantic>=2.5",
+]
+distributed = [
+    "redis>=5.0",
+    "celery>=5.3",
+]
+viz = [
+    "plotly>=5.18",
+    "kaleido>=0.2.1",
+    "jinja2>=3.1",
+]
+all = [
+    "jarvis-framework[dev,mcp,distributed,viz]",
+]
+
+[project.scripts]
+jarvis-env = "jarvis_common.environment:main_cli"
+jarvis-discover = "Automation.capability_discovery:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["jarvis-common/jarvis_common"]
+
+# ── uv workspace ──────────────────────────────────────────────
+[dependency-groups]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+    "mypy>=1.8",
+    "pre-commit>=3.6",
+]
+
+[tool.uv.workspace]
+members = [
+    "jarvis-common",
+]
+
+# ── Ruff ──────────────────────────────────────────────────────
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/test_*.py" = ["E501"]
+"**/*_test.py" = ["E501"]
+"Automation/github_audit_go_no_go.py" = ["E402"]
+"Automation/add_confluence_comment.py" = ["E402", "E501"]
+"Automation/agent-team-orchestrator.py" = ["F401", "F841"]
+"Automation/aggregate-unified-report.py" = ["E501"]
+"Automation/aggregate_cfo_metrics.py" = ["E501", "F401"]
+"Automation/aggregate_org_metrics.py" = ["E402", "E501"]
+"Automation/aggregate_repos_with_criticals.py" = ["E402"]
+"Automation/assess-github-repo.py" = ["E501"]
+"Automation/assess-jarvis-vm-tooling.py" = ["E402", "E501"]
+"Automation/assess_github_members_contributors_gas.py" = ["E501", "F401", "F841", "W291"]
+"Automation/assessment_folder_registry.py" = ["E501"]
+"Automation/attack_path_diagrams.py" = ["E501", "F401"]
+"Automation/attack_path_pareto_analysis.py" = ["E501"]
+"Automation/attack_path_pareto_charts.py" = ["E402", "F841"]
+"Automation/attack_path_pareto_powerpoint.py" = ["E402", "E501", "F401", "F841"]
+"Automation/batch_assess_from_manifest.py" = ["E501"]
+"Automation/blast_radius_enrichment.py" = ["E501"]
+"Automation/build_library_escalation_list.py" = ["E501"]
+"Automation/build_rescan_manifest_from_folders.py" = ["E402", "E713"]
+"Automation/build_tmux_training_confluence_page.py" = ["E501"]
+"Automation/calculate_dora_metrics.py" = ["E402", "E501"]
+"Automation/candescent_github_controls_tracker.py" = ["E501", "F541"]
+"Automation/capture-dast-evidence-screenshots.py" = ["E501"]
+"Automation/capture-dast-evidence-via-kali.py" = ["E402", "E501"]
+"Automation/check_duplicates.py" = ["E501"]
+"Automation/cio_portfolio_ops_report.py" = ["E501", "F541"]
+"Automation/compare-nist-csf-tools.py" = ["E501"]
+"Automation/compliance_framework_mapper.py" = ["E501"]
+"Automation/confluence_pages_6_to_9.py" = ["E501"]
+"Automation/consolidate-memory.py" = ["E501", "E741", "F401"]
+"Automation/contrast_add_quickbase_in_progress_projects.py" = ["E501"]
+"Automation/contrast_add_repo_via_github_app.py" = ["E501"]
+"Automation/contrast_list_applications.py" = ["E501"]
+"Automation/contrast_scan_create_project.py" = ["E402"]
+"Automation/control_orchestration_engine.py" = ["E402", "E501"]
+"Automation/control_ownership_matrix.py" = ["E501"]
+"Automation/convert_all_md_to_word_with_mermaid.py" = ["E501", "E722"]
+"Automation/convert_md_to_word_with_images.py" = ["E501", "E722"]
+"Automation/convert_single_md_to_word.py" = ["E722"]
+"Automation/create_appsec_confluence_pages.py" = ["E501"]
+"Automation/create_assessment_history_retroactive.py" = ["E501"]
+"Automation/create_security_assessment_project.py" = ["E501"]
+"Automation/distributed-node-tests/simulate_remote_handoff.py" = ["E701"]
+"Automation/ensure_assessment_documentation.py" = ["E501"]
+"Automation/enhance_assessment_reports.py" = ["E402", "E501", "E741"]
+"Automation/export_jarvis_for_github.py" = ["E501"]
+"Automation/extract_ffiec_sections.py" = ["E501"]
+"Automation/extract_security_metrics.py" = ["E402"]
+"Automation/fetch_confluence_page.py" = ["E501"]
+"Automation/fetch_repo_owners_contributors.py" = ["E501"]
+"Automation/fix_confluence_broken_links.py" = ["E501"]
+"Automation/generate-project-reports.py" = ["E722"]
+"Automation/generate-unified-excel.py" = ["E501"]
+"Automation/generate_ai_remediation.py" = ["E402", "E501"]
+"Automation/generate_applications_libraries_inventory.py" = ["E501"]
+"Automation/generate_cab_critical_findings_report.py" = ["E402", "E501", "F401"]
+"Automation/generate_ciso_vulnerability_dashboard.py" = ["E741"]
+"Automation/generate_comprehensive_stub_from_scan.py" = ["E402", "E501"]
+"Automation/generate_corrected_checklist.py" = ["E501"]
+"Automation/generate_critical_findings_contacts.py" = ["E501", "F401"]
+"Automation/generate_cursor_usage_report.py" = ["E501"]
+"Automation/generate_dashboard_from_metrics.py" = ["E402", "E501"]
+"Automation/generate_dev_communications.py" = ["E501"]
+"Automation/generate_grc_mandate_mapping.py" = ["E402", "E501", "F401"]
+"Automation/generate_iriusrisk_threat_models.py" = ["E402", "E501", "E722"]
+"Automation/generate_jarvis_code_map.py" = ["E501", "F401"]
+"Automation/generate_library_escalation_report.py" = ["E501", "F541"]
+"Automation/generate_security_assessment_deliverables.py" = ["E402", "E501"]
+"Automation/generate_threat_model_mermaid.py" = ["E501"]
+"Automation/get_cursor_usage_report.py" = ["E402", "E501"]
+"Automation/get_quickbase_record.py" = ["E501"]
+"Automation/init_ecr_database.py" = ["E501"]
+"Automation/inject_threat_model_into_reports.py" = ["E501"]
+"Automation/inventory-ai-nodes-hardware.py" = ["E501", "E722"]
+"Automation/jarvis-backup-manager.py" = ["E501"]
+"Automation/jarvis-bidirectional-sync.py" = ["E501", "F541"]
+"Automation/jarvis-session-rules.py" = ["E501"]
+"Automation/jarvis-tour.py" = ["E501"]
+"Automation/logging_utility.py" = ["E501"]
+"Automation/map_repos.py" = ["E501"]
+"Automation/metrics_time_series.py" = ["E402"]
+"Automation/mirror-jarvis-to-remote.py" = ["E402", "E501"]
+"Automation/multi-platform-repo-discovery.py" = ["E501"]
+"Automation/normalized_finding_format.py" = ["E402"]
+"Automation/parallel_enhance_reports.py" = ["F401"]
+"Automation/parse_cursor_csv_and_generate_report.py" = ["E402", "E501"]
+"Automation/publish_to_confluence_automated.py" = ["E501"]
+"Automation/register_github_audit_evidence.py" = ["E402"]
+"Automation/rescan_dbk_mnv_dataproc.py" = ["E501"]
+"Automation/run-dast-via-kali.py" = ["E402", "E501"]
+"Automation/run-system-security-audit.py" = ["E501", "F401"]
+"Automation/run_adaptive_prompt.py" = ["E402", "E501", "E731", "E741"]
+"Automation/run_with_progress_check.py" = ["E501"]
+"Automation/scheduled_benchmark.py" = ["E722"]
+"Automation/scan_ai_generated_markers.py" = ["E501", "F401"]
+"Automation/setup-pai-fabric-cursor.py" = ["E501"]
+"Automation/sync_github_audit_to_confluence.py" = ["E402"]
+"Automation/sync_jarvis_to_confluence.py" = ["E501"]
+"Automation/test-all-nist-csf-tools.py" = ["E501"]
+"Automation/test-cleanup.py" = ["E501"]
+"Automation/test-coverage-calculator.py" = ["E501"]
+"Automation/test-dashboard-generator.py" = ["E402", "E501"]
+"Automation/test-execution-runner.py" = ["E501"]
+"Automation/test-metrics-tracker.py" = ["E501"]
+"Automation/test-report-generator.py" = ["E501", "E722"]
+"Automation/test_nist_csf_controls.py" = ["F401"]
+"Automation/update_confluence_page_direct.py" = ["E402", "E501"]
+"Automation/update_confluence_page_mcp.py" = ["E501"]
+"Automation/update_confluence_pages_with_snyk_findings.py" = ["E402", "E722"]
+"Automation/update_project_7510_confluence.py" = ["E402", "E501"]
+"Automation/update_project_7510_quickbase.py" = ["E501"]
+"Automation/update_quickbase_dast_pass.py" = ["E501"]
+"Automation/update_security_tools_confluence_page.py" = ["E501"]
+"Automation/update_security_tools_page_with_snyk.py" = ["E501"]
+"Automation/update_snyk_pov_confluence_body.py" = ["E402", "E501"]
+"Automation/upload_images_to_confluence.py" = ["E402", "E501"]
+"Automation/upload_snyk_pov_to_confluence.py" = ["E402", "E501"]
+"Automation/validate_findings_evidence_remediation.py" = ["E402", "E501"]
+"Automation/validate_lightcli_glass_schema.py" = ["E501"]
+"Automation/verify_assessment_completeness.py" = ["E501", "F841"]
+"Automation/verify_confluence_page.py" = ["E402"]
+"Automation/attack_path_pareto_export_excel.py" = ["E402"]
+"Automation/cursor_usage_report_workflow.py" = ["E402"]
+"Automation/extract_and_report_cursor_usage.py" = ["E402"]
+"Automation/update_appsec_pages_snyk_contrast.py" = ["E402"]
+"Automation/upload_confluence_attachments.py" = ["E402"]
+"Automation/upload_confluence_images_final.py" = ["E402"]
+"Automation/atlassian_credentials.py" = ["E501"]
+"Automation/contrast_credentials.py" = ["E501"]
+"Automation/github_token_router.py" = ["E501"]
+"Automation/kali_credentials.py" = ["E501"]
+"Automation/validate_credentials_access.py" = ["E501"]
+"Automation/wiz_credentials.py" = ["E501"]
+"Integrations/synchronization-engine/sync_engine.py" = ["E501", "F811"]
+"jarvis-common/testing/assertions.py" = ["F821"]
+"jarvis-cursor-complete-package/**/*.py" = ["E402", "E501", "F811"]
+"scripts/analyze_all_appsec_emails.py" = ["E722"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["jarvis_common", "Automation"]
+
+# ── pytest ────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+# ── mypy ──────────────────────────────────────────────────────
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true

@@ -1,0 +1,5 @@
+---
+worker_dir: "{{ ansible_env.HOME }}/jarvis-worker"
+worker_jobs_dir: "{{ ansible_env.HOME }}/jarvis-worker/jobs"
+worker_results_dir: "{{ ansible_env.HOME }}/jarvis-worker/results"
+poll_interval: 10

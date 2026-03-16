@@ -1,0 +1,331 @@
+# JARVIS Agent Tool Platform - Capability Aliases
+# Version: 1.0.0
+# Last Updated: 2025-12-12
+#
+# This file maps abstract capability names to concrete MCP tools.
+# Capabilities provide a stable interface that survives tool changes.
+#
+# Format: capability_name -> [list of tool IDs that implement it]
+#
+# Usage:
+#   - Agents request capabilities (e.g., "cap.git.read")
+#   - Control plane resolves to actual tools (e.g., "github_get_repository")
+#   - Policy is applied at capability level, then tool level
+
+version: "1.0.0"
+last_updated: "2025-12-12T00:00:00Z"
+
+capabilities:
+  # ---------------------------------------------------------------------------
+  # Git / Version Control Capabilities
+  # ---------------------------------------------------------------------------
+  cap.git.read:
+    description: "Read Git repository information"
+    tools:
+      - github_get_repository
+      - github_get_file_contents
+      - github_list_repositories
+      - github_search_code
+    servers:
+      - github-work
+      - github-personal
+
+  cap.git.write:
+    description: "Write to Git repositories (commits, PRs, issues)"
+    tools:
+      - github_create_issue
+      - github_create_pull_request
+      - github_create_repository
+      - github_update_issue
+      - github_update_pull_request
+    servers:
+      - github-work
+      - github-personal
+
+  cap.git.security:
+    description: "GitHub security operations (advisories, Dependabot)"
+    tools:
+      - github_get_security_advisory
+      - github_list_security_advisories
+      - github_get_dependabot_alerts
+    servers:
+      - github-work
+      - github-personal
+
+  # ---------------------------------------------------------------------------
+  # Documentation Capabilities
+  # ---------------------------------------------------------------------------
+  cap.docs.read:
+    description: "Read documentation"
+    tools:
+      - jarvis_read_file
+      - jarvis_list_directory
+      - jarvis_search_cursor_docs
+      - ms_learn_docs_search
+    servers:
+      - Jarvis_MCP
+      - MS Learn Docs
+
+  cap.docs.write:
+    description: "Write documentation"
+    tools:
+      - jarvis_write_documentation
+      - jarvis_create_compliant_documentation
+      - jarvis_write_file
+    servers:
+      - Jarvis_MCP
+
+  cap.docs.convert:
+    description: "Convert documentation formats"
+    tools:
+      - jarvis_convert_to_word
+      - jarvis_generate_mermaid_diagram
+    servers:
+      - Jarvis_MCP
+
+  # ---------------------------------------------------------------------------
+  # File Operations Capabilities
+  # ---------------------------------------------------------------------------
+  cap.files.read:
+    description: "Read files and directories"
+    tools:
+      - jarvis_read_file
+      - jarvis_list_directory
+    servers:
+      - Jarvis_MCP
+
+  cap.files.write:
+    description: "Write files (with policy enforcement)"
+    tools:
+      - jarvis_write_file
+      - jarvis_write_documentation
+    servers:
+      - Jarvis_MCP
+
+  # ---------------------------------------------------------------------------
+  # Project Management Capabilities
+  # ---------------------------------------------------------------------------
+  cap.project.create:
+    description: "Create new projects"
+    tools:
+      - jarvis_create_project
+    servers:
+      - Jarvis_MCP
+
+  cap.project.manage:
+    description: "Manage project lifecycle"
+    tools:
+      - jarvis_create_project
+      - jarvis_list_directory
+    servers:
+      - Jarvis_MCP
+
+  # ---------------------------------------------------------------------------
+  # Risk Management Capabilities
+  # ---------------------------------------------------------------------------
+  cap.risk.read:
+    description: "Read risk register"
+    tools:
+      - jarvis_read_file  # Reads risk-register.yaml
+    servers:
+      - Jarvis_MCP
+
+  cap.risk.write:
+    description: "Update risk register"
+    tools:
+      - jarvis_update_risk_register
+    servers:
+      - Jarvis_MCP
+
+  # ---------------------------------------------------------------------------
+  # Security Analysis Capabilities
+  # ---------------------------------------------------------------------------
+  cap.security.analyze:
+    description: "Analyze security vulnerabilities"
+    tools:
+      - contrast_get_vulnerabilities
+      - contrast_get_applications
+      - contrast_get_traces
+      - github_get_security_advisory
+      - github_get_dependabot_alerts
+    servers:
+      - contrast
+      - github-work
+      - github-personal
+
+  cap.security.report:
+    description: "Generate security reports"
+    tools:
+      - jarvis_create_compliant_documentation
+      - jarvis_write_documentation
+    servers:
+      - Jarvis_MCP
+
+  # ---------------------------------------------------------------------------
+  # Agent Management Capabilities
+  # ---------------------------------------------------------------------------
+  cap.agent.create:
+    description: "Create new AI agents"
+    tools:
+      - jarvis_create_agent
+    servers:
+      - Jarvis_MCP
+
+  cap.agent.context:
+    description: "Create agent context packages"
+    tools:
+      - jarvis_create_agent_context
+    servers:
+      - Jarvis_MCP
+
+  cap.agent.handoff:
+    description: "Hand off tasks between agents"
+    tools:
+      - jarvis_handoff_to_agent
+      - jarvis_receive_agent_deliverable
+    servers:
+      - Jarvis_MCP
+
+  # ---------------------------------------------------------------------------
+  # Communication Capabilities
+  # ---------------------------------------------------------------------------
+  cap.comm.slack.read:
+    description: "Read Slack messages and channels"
+    tools:
+      - slack_search_messages
+      - slack_list_channels
+      - slack_get_user_info
+    servers:
+      - slack
+
+  cap.comm.slack.write:
+    description: "Send Slack messages"
+    tools:
+      - slack_send_message
+      - slack_create_canvas
+    servers:
+      - slack
+
+  cap.comm.atlassian.read:
+    description: "Read Jira issues and Confluence pages"
+    tools:
+      - atlassian_get_issue
+      - atlassian_search_issues
+      - atlassian_get_page
+    servers:
+      - atlassian
+
+  cap.comm.atlassian.write:
+    description: "Create/update Jira issues and Confluence pages"
+    tools:
+      - atlassian_create_issue
+      - atlassian_update_issue
+      - atlassian_create_page
+      - atlassian_update_page
+    servers:
+      - atlassian
+
+  # ---------------------------------------------------------------------------
+  # Browser Automation Capabilities
+  # ---------------------------------------------------------------------------
+  cap.browser.navigate:
+    description: "Navigate web pages"
+    tools:
+      - browser_navigate
+      - playwright_navigate
+    servers:
+      - Browser Use
+      - Playwright
+
+  cap.browser.extract:
+    description: "Extract content from web pages"
+    tools:
+      - browser_snapshot
+      - browser_extract_text
+      - playwright_screenshot
+    servers:
+      - Browser Use
+      - Playwright
+
+  cap.browser.interact:
+    description: "Interact with web pages (forms, clicks)"
+    tools:
+      - browser_click
+      - browser_type
+      - playwright_click
+      - playwright_type
+    servers:
+      - Browser Use
+      - Playwright
+
+  # ---------------------------------------------------------------------------
+  # Research Capabilities
+  # ---------------------------------------------------------------------------
+  cap.research.web:
+    description: "Web search and research"
+    tools:
+      - jarvis_web_search
+      - browser_navigate
+    servers:
+      - Jarvis_MCP
+      - Browser Use
+
+  cap.research.docs:
+    description: "Search documentation"
+    tools:
+      - jarvis_search_cursor_docs
+      - ms_learn_docs_search
+    servers:
+      - Jarvis_MCP
+      - MS Learn Docs
+
+  # ---------------------------------------------------------------------------
+  # Compliance Capabilities
+  # ---------------------------------------------------------------------------
+  cap.compliance.document:
+    description: "Create compliance-ready documentation"
+    tools:
+      - jarvis_create_compliant_documentation
+    servers:
+      - Jarvis_MCP
+
+  cap.compliance.analyze:
+    description: "Analyze compliance gaps"
+    tools:
+      - jarvis_analyze_documentation
+    servers:
+      - Jarvis_MCP
+
+# Capability groups (for profile definitions)
+capability_groups:
+  read_only:
+    - cap.git.read
+    - cap.docs.read
+    - cap.files.read
+    - cap.risk.read
+    - cap.security.analyze
+    - cap.comm.slack.read
+    - cap.comm.atlassian.read
+    - cap.research.web
+    - cap.research.docs
+
+  write_operations:
+    - cap.git.write
+    - cap.docs.write
+    - cap.files.write
+    - cap.risk.write
+    - cap.comm.slack.write
+    - cap.comm.atlassian.write
+
+  high_risk:
+    - cap.git.write
+    - cap.agent.create
+    - cap.comm.slack.write
+    - cap.comm.atlassian.write
+
+  security_focused:
+    - cap.security.analyze
+    - cap.security.report
+    - cap.git.security
+    - cap.compliance.document
+    - cap.compliance.analyze

@@ -1,0 +1,22 @@
+{
+  "execution": {
+    "start_time": null,
+    "end_time": null,
+    "execution_time": null
+  },
+  "phases": {},
+  "tests": [
+    {
+      "test_id": "1.1",
+      "test_name": "Test 1.1",
+      "status": "PASS",
+      "start_time": "2026-01-08T23:33:11.132599",
+      "end_time": "2026-01-08T23:33:11.233442",
+      "execution_time": 0.100843,
+      "message": "Test 1.1 executed successfully",
+      "issues": [],
+      "artifacts": [],
+      "error": null
+    }
+  ]
+}

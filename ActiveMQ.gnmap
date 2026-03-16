@@ -1,0 +1,5 @@
+# Nmap 7.93 scan initiated Wed Dec 24 08:36:30 2025 as: nmap -vvv -p 8161,61611 -4 -Pn -sV -O -A --script=banner,vuln -vvvvv -oA ActiveMQ 35.184.139.130
+# Ports scanned: TCP(2;8161,61611) UDP(0;) SCTP(0;) PROTOCOLS(0;)
+Host: 35.184.139.130 (130.139.184.35.bc.googleusercontent.com)	Status: Up
+Host: 35.184.139.130 (130.139.184.35.bc.googleusercontent.com)	Ports: 8161/open/tcp//patrol-snmp?///, 61611/open/tcp//apachemq//ActiveMQ OpenWire transport/	Seq Index: 260	IP ID Seq: All zeros
+# Nmap done at Wed Dec 24 08:37:17 2025 -- 1 IP address (1 host up) scanned in 47.34 seconds

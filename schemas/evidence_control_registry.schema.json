@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jarvis.local/schemas/evidence_control_registry.schema.json",
+  "title": "EvidenceControlRegistry",
+  "description": "Schema for Evidence Control Registry (ECR) - Centralized evidence governance for regulatory compliance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_id",
+    "control_id",
+    "framework",
+    "evidence_type",
+    "source_system",
+    "collection_method",
+    "validation_status",
+    "retention_period",
+    "last_collected",
+    "examiner_ready",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "description": "Unique identifier for evidence record (UUID)",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "examples": ["550e8400-e29b-41d4-a716-446655440000"]
+    },
+    "control_id": {
+      "type": "string",
+      "description": "Control identifier (e.g., NIST-CSF-2.0-GV.OC-01)",
+      "pattern": "^[A-Z0-9\\-\\.]+$",
+      "examples": ["NIST-CSF-2.0-GV.OC-01", "PCI-DSS-4.0-1.1.1", "OWASP-A01"]
+    },
+        "framework": {
+          "type": "string",
+          "description": "Regulatory framework",
+          "enum": ["NIST-CSF-2.0", "FFIEC", "PCI-DSS-4.0", "OWASP-2025", "OWASP-ASVS", "OWASP-MASVS", "NIST-AI-RMF", "SOC2", "ISO27001"]
+        },
+    "evidence_type": {
+      "type": "string",
+      "description": "Type of evidence collected",
+      "enum": ["config", "log", "report", "screenshot", "ticket", "code", "test_result", "policy", "scan_result", "audit_trail"]
+    },
+    "source_system": {
+      "type": "string",
+      "description": "System where evidence was collected",
+      "examples": ["GitHub", "Jira", "SIEM", "Mend", "Contrast", "BlackDuck", "Confluence", "Azure DevOps", "GCP"]
+    },
+    "collection_method": {
+      "type": "string",
+      "description": "How evidence was collected",
+      "enum": ["manual", "automated", "MCP", "scheduled", "on-demand"]
+    },
+    "validation_status": {
+      "type": "string",
+      "description": "Evidence validation status",
+      "enum": ["pending", "validated", "invalid", "expired", "rejected"]
+    },
+    "retention_period": {
+      "type": "integer",
+      "description": "Evidence retention period in days",
+      "minimum": 1,
+      "examples": [365, 2555, 3650]
+    },
+    "last_collected": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last collection timestamp (ISO 8601)"
+    },
+    "examiner_ready": {
+      "type": "boolean",
+      "description": "Evidence is ready for examiner review"
+    },
+    "evidence_location": {
+      "type": "string",
+      "description": "URL or file path to evidence",
+      "examples": ["https://github.com/org/repo/settings", "/data/evidence/scan-123.json", "s3://bucket/evidence/"]
+    },
+    "evidence_hash": {
+      "type": "string",
+      "description": "SHA-256 hash of evidence for integrity verification",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "collected_by": {
+      "type": "string",
+      "description": "User or system that collected evidence",
+      "examples": ["jarvis-automation", "john.doe@example.com", "MCP-evidence-collector"]
+    },
+    "validation_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When evidence was validated (ISO 8601)"
+    },
+    "related_controls": {
+      "type": "array",
+      "description": "Array of related control IDs",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z0-9\\-\\.]+$"
+      },
+      "uniqueItems": true
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata for evidence",
+      "additionalProperties": true,
+      "properties": {
+        "collector_version": {
+          "type": "string",
+          "description": "Version of collection tool/script"
+        },
+        "collection_duration_ms": {
+          "type": "integer",
+          "description": "Time taken to collect evidence in milliseconds"
+        },
+        "evidence_size_bytes": {
+          "type": "integer",
+          "description": "Size of evidence in bytes"
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Tags for evidence categorization"
+        }
+      }
+    },
+    "validation_notes": {
+      "type": "string",
+      "description": "Notes from validation process"
+    },
+    "expiration_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When evidence expires (calculated from last_collected + retention_period)"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record creation timestamp (ISO 8601)"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record last update timestamp (ISO 8601)"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# JARVIS Nightly Backup: CommandCenter -> Silver
+set -euo pipefail
+
+SILVER="{{ silver_host }}"
+ARCHIVE="{{ silver_archive_dir }}"
+SSH_KEY="$HOME/.ssh/id_ed25519_jarvis_cluster"
+SSH_OPTS="-i $SSH_KEY -o StrictHostKeyChecking=no"
+DATE=$(date +%Y-%m-%d)
+LOG="$HOME/.local/share/jarvis-backup-${DATE}.log"
+
+log() { echo "[$(date -Iseconds)] $*" | tee -a "$LOG"; }
+
+log "Starting nightly backup"
+
+# PocketBase snapshot
+PB_SNAP="/tmp/pocketbase-backup-${DATE}.tar.gz"
+tar czf "$PB_SNAP" -C {{ pocketbase_data }} . 2>/dev/null || true
+rsync -az -e "ssh $SSH_OPTS" "$PB_SNAP" "augustine@${SILVER}:${ARCHIVE}/pocketbase/" && rm -f "$PB_SNAP"
+log "PocketBase snapshot archived"
+
+# Scan artifacts
+rsync -az --delete -e "ssh $SSH_OPTS" \
+  {{ scan_artifacts }}/ "augustine@${SILVER}:${ARCHIVE}/projects/" 2>/dev/null || true
+log "Scan artifacts synced"
+
+# Shared outputs
+rsync -az --delete -e "ssh $SSH_OPTS" \
+  {{ shared_outputs }}/ "augustine@${SILVER}:${ARCHIVE}/shared-outputs/" 2>/dev/null || true
+log "Shared outputs synced"
+
+log "Nightly backup complete"

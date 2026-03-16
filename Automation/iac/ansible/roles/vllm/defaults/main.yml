@@ -1,0 +1,6 @@
+---
+nvidia_driver_version: "550"
+vllm_port: 8001
+vllm_model: "meta-llama/Llama-3.2-3B-Instruct"
+vllm_max_model_len: 4096
+vllm_gpu_memory_utilization: 0.90

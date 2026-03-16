@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "Jarvis_MCP": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "tsx",
+        "/home/augustine/Cursor_Projects/JARVIS/jarvis-mcp-server/index.ts"
+      ],
+      "description": "Jarvis_MCP Server - Intelligent Project Manager AI Agent with web search, documentation, file operations, and Cursor integration",
+      "env": {
+        "JARVIS_ROOT": "/home/augustine/Cursor_Projects/JARVIS"
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+# JARVIS Framework — Docker Compose
+# Runs on any OS: Linux, macOS (Docker Desktop), Windows (WSL2/Docker Desktop)
+#
+# Usage:
+#   docker compose up -d        # Start JARVIS
+#   docker compose exec jarvis bash  # Interactive shell
+#   docker compose down         # Stop
+#
+# Projects mount: bind-mounts ~/Cursor_Projects/Projects from the HOST.
+# JARVIS never syncs project data — the user owns their Projects folder.
+
+services:
+  jarvis:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jarvis-framework
+    hostname: jarvis-container
+    stdin_open: true
+    tty: true
+    volumes:
+      # Projects — user-owned, never synced with framework
+      - ${JARVIS_PROJECTS_ROOT:-~/Cursor_Projects/Projects}:/projects
+      # Credentials — mounted read-only from host
+      - ${JARVIS_CREDENTIALS_PATH:-./jarvis-credentials}:/credentials:ro
+      # Shared outputs (reports, exports)
+      - ./Shared-Outputs:/shared-outputs
+      # MCP server source (for hot-reload during dev)
+      - ./jarvis-mcp-server:/jarvis/jarvis-mcp-server
+      # Automation scripts (for hot-reload during dev)
+      - ./Automation:/jarvis/Automation
+    environment:
+      # Framework paths
+      - JARVIS_ROOT=/jarvis
+      - JARVIS_PROJECTS_ROOT=/projects
+      - JARVIS_CONTAINER=1
+      - JARVIS_CONTAINER_RUNTIME=docker
+      # LLM backends — configure per deployment
+      # Claude API (cloud)
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      # OpenAI-compatible (vLLM, LMStudio, LocalAI, etc.)
+      - JARVIS_LLM_VLLM_URL=${JARVIS_LLM_VLLM_URL:-}
+      - JARVIS_LLM_LMSTUDIO_URL=${JARVIS_LLM_LMSTUDIO_URL:-}
+      - JARVIS_LLM_OLLAMA_URL=${JARVIS_LLM_OLLAMA_URL:-http://host.docker.internal:11434}
+      - JARVIS_LLM_OPENWEBUI_URL=${JARVIS_LLM_OPENWEBUI_URL:-}
+      - JARVIS_LLM_LOCALAI_URL=${JARVIS_LLM_LOCALAI_URL:-}
+      # GitHub (AI-Business-Consulting)
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+      # Contrast Security
+      - CONTRAST_API_KEY=${CONTRAST_API_KEY:-}
+      - CONTRAST_AUTHORIZATION_HEADER=${CONTRAST_AUTHORIZATION_HEADER:-}
+    extra_hosts:
+      # Allows container to reach host-network LLM services
+      - "host.docker.internal:host-gateway"
+    networks:
+      - jarvis-net
+
+  # MCP Server (optional — run as sidecar if needed externally)
+  mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jarvis-mcp-server
+    working_dir: /jarvis/jarvis-mcp-server
+    command: ["npx", "tsx", "index.ts"]
+    volumes:
+      - ./jarvis-mcp-server:/jarvis/jarvis-mcp-server
+      - ${JARVIS_PROJECTS_ROOT:-~/Cursor_Projects/Projects}:/projects:ro
+      - ${JARVIS_CREDENTIALS_PATH:-./jarvis-credentials}:/credentials:ro
+    environment:
+      - JARVIS_ROOT=/jarvis
+      - JARVIS_PROJECTS_ROOT=/projects
+      - JARVIS_CONTAINER=1
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+    ports:
+      - "3100:3100"
+    networks:
+      - jarvis-net
+    profiles:
+      - mcp
+
+networks:
+  jarvis-net:
+    driver: bridge

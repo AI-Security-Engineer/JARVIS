@@ -1,0 +1,7 @@
+---
+jarvis_web_dir: /opt/jarvis-web
+jarvis_web_source: "{{ ansible_env.HOME }}/Cursor_Projects/Projects/tooling/JARVIS-Web-Platform"
+jarvis_web_port: 3000
+node_env: production
+pocketbase_url: "http://127.0.0.1:8090"
+proxmox_host: "https://10.20.30.207:8006"

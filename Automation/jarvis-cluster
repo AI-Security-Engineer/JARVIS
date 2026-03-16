@@ -1,0 +1,453 @@
+#!/usr/bin/env python3
+"""
+JARVIS Cluster Commander
+Routes heavy tasks to the most capable available node, freeing the
+orchestrator (RoguePurple or wherever you're sitting) for light work.
+
+Reads node specs from iac/ansible/inventory.yml + ai-hosts.yaml,
+probes SSH reachability, and dispatches commands to the best node.
+
+Usage:
+    jarvis-cluster status                  # Show all nodes, who's up, resources
+    jarvis-cluster build                   # Docker build on fastest CPU node
+    jarvis-cluster push                    # Push image to registry
+    jarvis-cluster test-macos              # Run smoke tests on GoodAI
+    jarvis-cluster scan-self               # Self-assessment on fastest node
+    jarvis-cluster run CMD [ARGS...]       # Run arbitrary command on best node
+    jarvis-cluster run --on=xanan CMD      # Run on specific node
+    jarvis-cluster deploy                  # rsync JARVIS to all nodes
+    jarvis-cluster wake NODE               # Wake-on-LAN (if configured)
+"""
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from dataclasses import dataclass, field
+from enum import Enum
+from pathlib import Path
+from typing import Optional
+
+JARVIS_ROOT = Path(__file__).resolve().parent.parent
+INVENTORY_FILE = JARVIS_ROOT / "Automation" / "iac" / "ansible" / "inventory.yml"
+STATE_FILE = JARVIS_ROOT / ".cluster-state.json"
+
+# ════════════════════════════════════════════════════════════════
+# Node definitions — single source of truth
+# ════════════════════════════════════════════════════════════════
+
+class NodeRole(Enum):
+    ORCHESTRATOR = "orchestrator"
+    CPU_COMPUTE = "cpu_compute"
+    GPU_COMPUTE = "gpu_compute"
+    MACOS_TEST = "macos_test"
+    STORAGE = "storage"
+    SERVICES = "services"
+
+
+@dataclass
+class ClusterNode:
+    name: str
+    role: NodeRole
+    ssh_host: str          # SSH config alias (matches ~/.ssh/config Host)
+    ssh_user: str
+    lan_ip: Optional[str] = None  # 192.168.1.x or 10.20.30.x — LAN only
+    cores: int = 0
+    ram_gb: int = 0
+    gpu: Optional[str] = None
+    vram_gb: int = 0
+    has_docker: bool = False
+    os_type: str = "linux"
+    reachable: bool = False
+    load_score: float = 999.0  # lower = less loaded
+
+    @property
+    def compute_score(self) -> float:
+        """Higher = more capable. Used for task routing."""
+        score = self.cores * 1.0 + self.ram_gb * 0.5
+        if self.gpu:
+            score += self.vram_gb * 2.0
+        return score
+
+
+CLUSTER_NODES = [
+    # ── 10.20.30.0/24 (all reachable from 192.168.1.x via Spectrum modem) ──
+    ClusterNode(
+        name="CommandCenter", role=NodeRole.ORCHESTRATOR,
+        ssh_host="commandcenter", ssh_user="augustine",
+        lan_ip="10.20.30.207",
+        cores=8, ram_gb=62,
+        has_docker=True, os_type="linux",
+    ),
+    ClusterNode(
+        name="PurpleTeam", role=NodeRole.CPU_COMPUTE,
+        ssh_host="purpleteam", ssh_user="augustine",
+        lan_ip="10.20.30.100",
+        cores=32, ram_gb=31, gpu="RTX 4060", vram_gb=8,
+        has_docker=True, os_type="linux",
+    ),
+    ClusterNode(
+        name="Xanan", role=NodeRole.GPU_COMPUTE,
+        ssh_host="xanan", ssh_user="tgg",
+        lan_ip="10.20.30.104",
+        cores=16, ram_gb=157, gpu="2x RTX 3060", vram_gb=24,
+        has_docker=True, os_type="linux",
+    ),
+    ClusterNode(
+        name="Envy", role=NodeRole.SERVICES,
+        ssh_host="envy", ssh_user="augustine",
+        lan_ip="10.20.30.101",
+        cores=8, ram_gb=32,
+        has_docker=True, os_type="linux",
+    ),
+    ClusterNode(
+        name="ThinkBlack", role=NodeRole.SERVICES,
+        ssh_host="thinkblack", ssh_user="augustine",
+        lan_ip="10.20.30.102",
+        cores=8, ram_gb=16,
+        has_docker=False, os_type="linux",
+    ),
+    ClusterNode(
+        name="Silver", role=NodeRole.STORAGE,
+        ssh_host="silver", ssh_user="augustine",
+        lan_ip="10.20.30.103",
+        cores=4, ram_gb=16,
+        has_docker=False, os_type="linux",
+    ),
+    # ── macOS ──────────────────────────────────────────────
+    ClusterNode(
+        name="GoodAI", role=NodeRole.MACOS_TEST,
+        ssh_host="goodai", ssh_user="GoodAI",
+        lan_ip="192.168.1.248",
+        cores=8, ram_gb=36,
+        has_docker=False, os_type="macos",
+    ),
+    # ── Local ──────────────────────────────────────────────
+    ClusterNode(
+        name="RoguePurple", role=NodeRole.ORCHESTRATOR,
+        ssh_host="localhost", ssh_user=os.environ.get("USER", "tgg"),
+        lan_ip="192.168.1.250",
+        cores=4, ram_gb=16,
+        has_docker=True, os_type="linux",
+    ),
+]
+
+
+# ════════════════════════════════════════════════════════════════
+# SSH + Reachability
+# ════════════════════════════════════════════════════════════════
+
+def _ssh_cmd(node: ClusterNode) -> list[str]:
+    """Build SSH command prefix for a node."""
+    return [
+        "ssh", "-o", "ConnectTimeout=5", "-o", "BatchMode=yes",
+        "-o", "StrictHostKeyChecking=no",
+        f"{node.ssh_user}@{node.lan_ip or node.ssh_host}",
+    ]
+
+
+def probe_node(node: ClusterNode) -> bool:
+    """Check if a node is reachable via SSH (5s timeout)."""
+    if node.name == "RoguePurple" or node.ssh_host == "localhost":
+        node.reachable = True
+        return True
+
+    # Try LAN IP first, then SSH host alias
+    targets = []
+    if node.lan_ip:
+        targets.append(node.lan_ip)
+    targets.append(node.ssh_host)
+
+    for target in targets:
+        try:
+            r = subprocess.run(
+                ["ssh", "-o", "ConnectTimeout=4", "-o", "BatchMode=yes",
+                 "-o", "StrictHostKeyChecking=no",
+                 f"{node.ssh_user}@{target}", "hostname"],
+                capture_output=True, text=True, timeout=6,
+            )
+            if r.returncode == 0:
+                node.reachable = True
+                node.ssh_host = target  # use what worked
+                return True
+        except (subprocess.TimeoutExpired, FileNotFoundError):
+            continue
+
+    node.reachable = False
+    return False
+
+
+def probe_all() -> list[ClusterNode]:
+    """Probe all nodes in parallel (best-effort)."""
+    import concurrent.futures
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(CLUSTER_NODES)) as pool:
+        futures = {pool.submit(probe_node, n): n for n in CLUSTER_NODES}
+        concurrent.futures.wait(futures, timeout=10)
+    return CLUSTER_NODES
+
+
+def remote_exec(node: ClusterNode, cmd: str, stream: bool = True, timeout: int = 600) -> subprocess.CompletedProcess:
+    """Execute a command on a remote node via SSH."""
+    if node.ssh_host == "localhost":
+        full_cmd = ["bash", "-c", cmd]
+    else:
+        full_cmd = _ssh_cmd(node) + [cmd]
+
+    if stream:
+        proc = subprocess.run(full_cmd, timeout=timeout)
+        return proc
+    else:
+        return subprocess.run(full_cmd, capture_output=True, text=True, timeout=timeout)
+
+
+# ════════════════════════════════════════════════════════════════
+# Task Routing
+# ════════════════════════════════════════════════════════════════
+
+def best_node_for(task: str, nodes: list[ClusterNode]) -> Optional[ClusterNode]:
+    """Pick the best reachable node for a given task type."""
+    reachable = [n for n in nodes if n.reachable and n.name != "RoguePurple"]
+
+    if not reachable:
+        print("WARNING: No remote nodes reachable. Falling back to localhost.")
+        return next((n for n in nodes if n.name == "RoguePurple"), None)
+
+    if task in ("build", "scan-self", "scan"):
+        # CPU-heavy: prefer most cores + RAM, must have docker for builds
+        candidates = [n for n in reachable if n.has_docker] if task == "build" else reachable
+        return max(candidates, key=lambda n: n.compute_score) if candidates else reachable[0]
+
+    elif task == "infer":
+        # GPU-heavy: prefer most VRAM
+        gpu_nodes = [n for n in reachable if n.gpu]
+        return max(gpu_nodes, key=lambda n: n.vram_gb) if gpu_nodes else reachable[0]
+
+    elif task == "test-macos":
+        mac_nodes = [n for n in reachable if n.os_type == "macos"]
+        return mac_nodes[0] if mac_nodes else None
+
+    elif task == "deploy":
+        return None  # deploy goes to ALL reachable
+
+    # Default: most capable reachable node
+    return max(reachable, key=lambda n: n.compute_score)
+
+
+# ════════════════════════════════════════════════════════════════
+# Commands
+# ════════════════════════════════════════════════════════════════
+
+def cmd_status():
+    """Show cluster status."""
+    print("=" * 78)
+    print("  JARVIS Cluster Status")
+    print("=" * 78)
+    print()
+
+    nodes = probe_all()
+
+    print(f"  {'Node':<18} {'Role':<14} {'Cores':>5} {'RAM':>6} {'GPU':<16} {'Status':<12}")
+    print("  " + "-" * 74)
+
+    for n in nodes:
+        status = "\033[32mONLINE\033[0m" if n.reachable else "\033[31mOFFLINE\033[0m"
+        gpu_str = f"{n.gpu} ({n.vram_gb}GB)" if n.gpu else "—"
+        print(f"  {n.name:<18} {n.role.value:<14} {n.cores:>5} {n.ram_gb:>4}GB {gpu_str:<16} {status}")
+
+    online = sum(1 for n in nodes if n.reachable)
+    total = len(nodes)
+    print()
+    print(f"  {online}/{total} nodes online")
+
+    if online <= 1:
+        print()
+        print("  TIP: Power on cluster nodes, then re-run 'jarvis-cluster status'")
+        print("  192.168.1.x: CommandCenter(.98), PurpleTeam(.191), Tab(.194)")
+        print("  10.20.30.x (via CC): Xanan(.104), ThinkBlack(.102), Silver(.103), Envy(.101)")
+
+    print("=" * 78)
+    return nodes
+
+
+def cmd_build(nodes: list[ClusterNode]):
+    """Build Docker image on the best available node."""
+    target = best_node_for("build", nodes)
+    if not target:
+        print("ERROR: No node available for Docker build.")
+        return 1
+
+    print(f"=== Building JARVIS Docker image on {target.name} ({target.cores} cores, {target.ram_gb}GB RAM) ===")
+
+    if target.ssh_host == "localhost":
+        print("Building locally...")
+        return remote_exec(target, f"cd {JARVIS_ROOT} && docker build -t jarvis-framework .").returncode
+
+    # Sync code to remote, then build there
+    jarvis_remote = f"/home/{target.ssh_user}/Cursor_Projects/JARVIS"
+
+    print(f"[1/3] Syncing JARVIS to {target.name}...")
+    rsync_cmd = (
+        f"rsync -az --delete "
+        f"--exclude='.venv' --exclude='node_modules' --exclude='__pycache__' "
+        f"--exclude='Shared-Outputs/logs' --exclude='Shared-Outputs/backups' "
+        f"--exclude='.git' --exclude='Projects/' "
+        f"{JARVIS_ROOT}/ {target.ssh_user}@{target.lan_ip or target.ssh_host}:{jarvis_remote}/"
+    )
+    r = subprocess.run(rsync_cmd, shell=True, timeout=120)
+    if r.returncode != 0:
+        print(f"ERROR: rsync failed (rc={r.returncode})")
+        return 1
+
+    print(f"[2/3] Building on {target.name}...")
+    rc = remote_exec(target, f"cd {jarvis_remote} && docker build -t jarvis-framework .").returncode
+
+    if rc == 0:
+        print(f"[3/3] Build successful on {target.name}!")
+        print(f"  To use: ssh {target.ssh_host} 'docker run -it jarvis-framework'")
+    else:
+        print(f"ERROR: Build failed on {target.name} (rc={rc})")
+
+    return rc
+
+
+def cmd_deploy(nodes: list[ClusterNode]):
+    """rsync JARVIS Framework to all reachable nodes."""
+    reachable = [n for n in nodes if n.reachable and n.name != "RoguePurple"]
+    if not reachable:
+        print("ERROR: No remote nodes reachable.")
+        return 1
+
+    print(f"=== Deploying JARVIS to {len(reachable)} node(s) ===")
+
+    for node in reachable:
+        jarvis_remote = f"/home/{node.ssh_user}/Cursor_Projects/JARVIS"
+        print(f"\n  [{node.name}] Syncing...")
+
+        # Ensure target dir exists
+        remote_exec(node, f"mkdir -p {jarvis_remote}", stream=False, timeout=10)
+
+        rsync_cmd = (
+            f"rsync -az --delete "
+            f"--exclude='.venv' --exclude='node_modules' --exclude='__pycache__' "
+            f"--exclude='Shared-Outputs/logs' --exclude='Shared-Outputs/backups' "
+            f"--exclude='.git' --exclude='Projects/' --exclude='jarvis-credentials/' "
+            f"{JARVIS_ROOT}/ {node.ssh_user}@{node.lan_ip or node.ssh_host}:{jarvis_remote}/"
+        )
+        r = subprocess.run(rsync_cmd, shell=True, timeout=120)
+        if r.returncode == 0:
+            print(f"  [{node.name}] OK")
+        else:
+            print(f"  [{node.name}] FAILED (rc={r.returncode})")
+
+    return 0
+
+
+def cmd_run(nodes: list[ClusterNode], on_node: Optional[str], cmd_args: list[str]):
+    """Run an arbitrary command on a node."""
+    if not cmd_args:
+        print("ERROR: No command specified.")
+        return 1
+
+    command = " ".join(cmd_args)
+
+    if on_node:
+        target = next((n for n in nodes if n.name.lower() == on_node.lower() and n.reachable), None)
+        if not target:
+            print(f"ERROR: Node '{on_node}' not found or not reachable.")
+            return 1
+    else:
+        target = best_node_for("run", nodes)
+        if not target:
+            print("ERROR: No remote nodes reachable.")
+            return 1
+
+    print(f"=== Running on {target.name} ({target.cores} cores, {target.ram_gb}GB RAM) ===")
+    print(f"  $ {command}")
+    print()
+
+    return remote_exec(target, command).returncode
+
+
+def cmd_scan_self(nodes: list[ClusterNode]):
+    """Run JARVIS self-assessment on the fastest available node."""
+    target = best_node_for("scan-self", nodes)
+    if not target:
+        print("ERROR: No node available.")
+        return 1
+
+    print(f"=== Self-Assessment on {target.name} ===")
+
+    if target.ssh_host == "localhost":
+        return remote_exec(target, f"cd {JARVIS_ROOT} && python3 Automation/jarvis-self-assess.py").returncode
+
+    jarvis_remote = f"/home/{target.ssh_user}/Cursor_Projects/JARVIS"
+    return remote_exec(target, f"cd {jarvis_remote} && python3 Automation/jarvis-self-assess.py").returncode
+
+
+def cmd_test_macos(nodes: list[ClusterNode]):
+    """Run macOS smoke tests on GoodAI."""
+    target = best_node_for("test-macos", nodes)
+    if not target:
+        print("ERROR: No macOS node reachable. Is GoodAI powered on?")
+        return 1
+
+    print(f"=== macOS Smoke Tests on {target.name} ===")
+    jarvis_remote = f"/Users/{target.ssh_user}/Cursor_Projects/JARVIS"
+    return remote_exec(target, f"cd {jarvis_remote} && python3 Automation/smoke-test-macos.py").returncode
+
+
+# ════════════════════════════════════════════════════════════════
+# CLI
+# ════════════════════════════════════════════════════════════════
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="JARVIS Cluster Commander — route tasks to the best node",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""\
+examples:
+  jarvis-cluster status              Show all nodes
+  jarvis-cluster build               Docker build on fastest node
+  jarvis-cluster deploy              rsync JARVIS to all reachable nodes
+  jarvis-cluster run nvidia-smi      Run command on best node
+  jarvis-cluster run --on=xanan nvidia-smi
+  jarvis-cluster scan-self           Self-assessment on fastest node
+  jarvis-cluster test-macos          Smoke test on GoodAI
+""",
+    )
+    parser.add_argument("command", choices=[
+        "status", "build", "deploy", "run", "scan-self", "test-macos", "push",
+    ], help="Cluster command")
+    parser.add_argument("--on", dest="on_node", default=None, help="Target specific node (for 'run')")
+    parser.add_argument("cmd_args", nargs="*", help="Command arguments (for 'run')")
+
+    args = parser.parse_args()
+
+    # Probe all nodes first
+    print("Probing cluster nodes...")
+    nodes = probe_all()
+    online = sum(1 for n in nodes if n.reachable)
+    print(f"  {online}/{len(nodes)} nodes online\n")
+
+    if args.command == "status":
+        cmd_status()
+    elif args.command == "build":
+        sys.exit(cmd_build(nodes))
+    elif args.command == "deploy":
+        sys.exit(cmd_deploy(nodes))
+    elif args.command == "run":
+        sys.exit(cmd_run(nodes, args.on_node, args.cmd_args))
+    elif args.command == "scan-self":
+        sys.exit(cmd_scan_self(nodes))
+    elif args.command == "test-macos":
+        sys.exit(cmd_test_macos(nodes))
+    elif args.command == "push":
+        print("Push to registry — not yet configured.")
+        print("When a node with a registry is online, run:")
+        print("  jarvis-cluster run --on=commandcenter 'docker tag jarvis-framework localhost:5000/jarvis-framework && docker push localhost:5000/jarvis-framework'")
+        sys.exit(0)
+
+
+if __name__ == "__main__":
+    main()

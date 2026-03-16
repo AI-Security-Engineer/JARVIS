@@ -1,0 +1,443 @@
+# MCP Server Topology Configuration
+# JARVIS Regulatory Control System
+# Date: 2026-01-15
+# Compliance: NIST CSF 2.0, FFIEC, PCI DSS 4.0, OWASP Top 10:2025, NIST AI RMF
+# Standardization: Contrast Security standardized per Confluence page 555286814
+
+version: "1.0.1"
+updated_at: "2026-01-15T23:20:00Z"
+
+# System of Record Declaration
+system_of_record:
+  name: "JARVIS"
+  description: "JARVIS is the authoritative system of record for control truth, compliance state, and evidence validation"
+  visualization_layer: "Confluence"
+  visualization_note: "Confluence displays read-only snapshots and references. It never stores evidence."
+
+# MCP Server Topology - Multi-Plane Architecture
+topology:
+
+  # Tool Search Configuration
+  tool_search:
+    enabled: true
+    variant: "bm25"  # Preferred: natural language queries
+    fallback_variant: "regex"  # Fallback for pattern matching
+    model_compatibility:
+      supported_models:
+        - "claude-sonnet-4-5"
+        - "claude-opus-4-5"
+      auto_detect: true
+      fallback_to_synchronous: true
+    defer_loading:
+      default: true
+      always_loaded_tools:
+        - "jarvis_read_file"
+        - "jarvis_write_file"
+        - "jarvis_get_current_time"
+        - "jarvis_list_directory"
+        - "jarvis_web_search"
+    performance:
+      max_results: 5
+      min_results: 3
+      cache_enabled: true
+      cache_ttl_seconds: 300
+
+  # Control Plane - Control reasoning and compliance state management
+  control_plane:
+    description: "Manages control orchestration, compliance state, and evidence governance"
+    servers:
+      - name: "jarvis-core-mcp"
+        type: "control"
+        status: "active"
+        capabilities:
+          - "control_validation"
+          - "compliance_scoring"
+          - "drift_detection"
+          - "evidence_governance"
+          - "risk_management"
+        tools:
+          - "jarvis_ecr_register_evidence"
+          - "jarvis_ecr_query_evidence"
+          - "jarvis_control_validate"
+          - "jarvis_control_get_state"
+          - "jarvis_compliance_score"
+          - "jarvis_drift_detect"
+          - "jarvis_risk_register"
+          - "jarvis_evidence_trace"
+        data_stores:
+          - path: "data/ecr.db"
+            type: "sqlite"
+            description: "Evidence Control Registry database"
+          - path: "data/controls.json"
+            type: "json"
+            description: "Control objects storage"
+          - path: "data/ownership.json"
+            type: "json"
+            description: "Control ownership matrix"
+          - path: "data/risks.json"
+            type: "json"
+            description: "Risk objects storage"
+
+  # Knowledge Plane - Visualization and documentation
+  knowledge_plane:
+    description: "Provides visualization, documentation, and read-only access to compliance data"
+    servers:
+      - name: "confluence-mcp"
+        type: "visualization"
+        status: "active"
+        capabilities:
+          - "page_creation"
+          - "page_updates"
+          - "read_only_references"
+          - "dashboard_display"
+        tools:
+          - "atlassian_create_confluence_page"
+          - "atlassian_update_confluence_page"
+          - "atlassian_search_confluence"
+        integration:
+          sync_script: "Automation/sync_jarvis_to_confluence.py"
+          sync_frequency: "daily"
+          sync_mode: "read_only_references"
+        note: "Confluence NEVER stores evidence. It only references JARVIS ECR."
+
+  # Remediation Plane - Issue tracking and remediation management
+  remediation_plane:
+    description: "Tracks remediation activities, non-compliance issues, and control exceptions"
+    servers:
+      - name: "jira-mcp"
+        type: "remediation"
+        status: "active"
+        capabilities:
+          - "issue_creation"
+          - "issue_tracking"
+          - "remediation_workflows"
+          - "exception_management"
+        tools:
+          - "jarvis_jira_create_issue"
+          - "jarvis_jira_search_issues"
+          - "jarvis_jira_update_issue"
+        integration:
+          auto_create_issues: true
+          issue_types:
+            - "Security Vulnerability"
+            - "Compliance Gap"
+            - "Control Exception"
+            - "Remediation Task"
+
+  # Execution Plane - Evidence collection and validation execution
+  execution_plane:
+    description: "Executes evidence collection, security scans, and control validations"
+
+    # Source Control & CI/CD
+    source_control:
+      - name: "github-mcp"
+        type: "execution"
+        status: "active"
+        capabilities:
+          - "repository_security_settings"
+          - "branch_protection"
+          - "secret_scanning"
+          - "dependency_scanning"
+          - "code_scanning"
+        tools:
+          - "jarvis_github_list_repositories"
+          - "jarvis_github_security_advisories"
+          - "jarvis_github_search_code"
+        evidence_types:
+          - "config"
+          - "scan_result"
+          - "policy"
+
+      - name: "gitlab-mcp"
+        type: "execution"
+        status: "planned"
+        capabilities:
+          - "repository_security"
+          - "pipeline_security"
+          - "sast_scanning"
+        note: "Future integration"
+
+      - name: "azure-devops-mcp"
+        type: "execution"
+        status: "planned"
+        capabilities:
+          - "pipeline_security"
+          - "artifact_scanning"
+        note: "Future integration"
+
+    # Security Scanners
+    security_scanners:
+      - name: "contrast-mcp"
+        type: "execution"
+        status: "active"
+        standardization_status: "primary"
+        capabilities:
+          - "iast_scanning"  # Contrast Assess - Already standardized (115 applications)
+          - "rasp_protection"  # Contrast Protect - Already standardized
+          - "sca_scanning"  # Contrast OSS - Primary for SCA (replacing Mend/BlackDuck application SCA)
+          - "sast_scanning"  # Contrast Scan - Primary for security-focused SAST (replacing SonarQube security SAST)
+          - "sbom_generation"  # Contrast OSS - Primary for SBOM (CycloneDX, SPDX)
+          - "vulnerability_detection"
+          - "application_security"
+          - "runtime_aware_prioritization"
+        tools:
+          - "contrast_list_application_libraries_by_app_id"
+          - "contrast_get_ADR_Protect_Rules"
+          - "contrast_get_application_route_coverage_by_app_id"
+        evidence_types:
+          - "scan_result"
+          - "vulnerability_report"
+          - "sbom"
+        standardization_note: "Standardized per Confluence page 555286814. Primary for SCA, SAST (security), IAST, RASP, SBOM"
+        applications_active: 115
+
+      - name: "mend-mcp"
+        type: "execution"
+        status: "migrating"
+        standardization_status: "migrating_to_contrast_oss"
+        capabilities:
+          - "sca_scanning"
+          - "dependency_analysis"
+          - "license_compliance"
+        evidence_types:
+          - "scan_result"
+          - "dependency_report"
+        migration_note: "Migrating to Contrast OSS for application-level SCA and SBOM generation. Standardization in progress per Confluence page 555286814"
+        retention_status: "phased_decommissioning"
+
+      - name: "blackduck-mcp"
+        type: "execution"
+        status: "migrating"
+        standardization_status: "migrating_to_contrast_oss"
+        capabilities:
+          - "open_source_scanning"
+          - "license_analysis"
+          - "vulnerability_detection"
+        evidence_types:
+          - "scan_result"
+          - "license_report"
+        migration_note: "Migrating to Contrast OSS for application-level SCA. Conditional retention for deep binary/container scanning if specifically required per use case"
+        retention_status: "conditional_retention"
+        retention_criteria: "Retain only if deep binary/container image layer scanning is specifically required for compliance"
+
+      - name: "sonarqube-mcp"
+        type: "execution"
+        status: "active"
+        standardization_status: "hybrid_retention"
+        capabilities:
+          - "code_quality"  # Retained - Non-security code quality metrics
+          - "maintainability"  # Retained - Technical debt tracking
+          - "code_smells"  # Retained - Code quality analysis
+          - "security_hotspots"  # Migrating to Contrast Scan
+          - "security_sast"  # Migrating to Contrast Scan
+          - "technical_debt"
+        evidence_types:
+          - "quality_report"
+          - "technical_debt_report"
+        retention_note: "Retained for code quality, maintainability, and technical debt tracking (non-security). Security-focused SAST migrating to Contrast Scan per Confluence page 555286814"
+        hybrid_approach: "Contrast Scan for security vulnerabilities, SonarQube for code quality metrics"
+
+    # Cloud Platforms
+    cloud_platforms:
+      - name: "gcp-sdk-mcp"
+        type: "execution"
+        status: "active"
+        capabilities:
+          - "cloud_security_posture"
+          - "iam_audit"
+          - "resource_configuration"
+        evidence_types:
+          - "config"
+          - "audit_trail"
+
+      - name: "azure-mcp"
+        type: "execution"
+        status: "planned"
+        capabilities:
+          - "azure_security_center"
+          - "policy_compliance"
+        note: "Future integration"
+
+      - name: "aws-mcp"
+        type: "execution"
+        status: "planned"
+        capabilities:
+          - "security_hub"
+          - "config_rules"
+        note: "Future integration"
+
+# Future Tool Integrations (Placeholders)
+future_integrations:
+  - name: "GitHub Advanced Security"
+    type: "execution"
+    plane: "execution_plane"
+    capabilities:
+      - "code_scanning"
+      - "secret_scanning"
+      - "dependency_review"
+    priority: "high"
+    estimated_date: "2026-Q2"
+
+  - name: "GitHub Secret Scanning"
+    type: "execution"
+    plane: "execution_plane"
+    capabilities:
+      - "secret_detection"
+      - "credential_scanning"
+    priority: "high"
+    estimated_date: "2026-Q2"
+
+  - name: "Microsoft Defender for DevOps"
+    type: "execution"
+    plane: "execution_plane"
+    capabilities:
+      - "devops_security"
+      - "pipeline_protection"
+    priority: "medium"
+    estimated_date: "2026-Q3"
+
+  - name: "Azure Policy"
+    type: "execution"
+    plane: "execution_plane"
+    capabilities:
+      - "policy_enforcement"
+      - "compliance_assessment"
+    priority: "medium"
+    estimated_date: "2026-Q3"
+
+  - name: "Terraform Compliance Scanning"
+    type: "execution"
+    plane: "execution_plane"
+    capabilities:
+      - "iac_scanning"
+      - "policy_as_code"
+    priority: "medium"
+    estimated_date: "2026-Q3"
+
+  - name: "Open Policy Agent (OPA)"
+    type: "execution"
+    plane: "execution_plane"
+    capabilities:
+      - "policy_enforcement"
+      - "admission_control"
+    priority: "low"
+    estimated_date: "2026-Q4"
+
+  - name: "Cloud Security Posture Management (CSPM)"
+    type: "execution"
+    plane: "execution_plane"
+    capabilities:
+      - "multi_cloud_posture"
+      - "misconfiguration_detection"
+    priority: "medium"
+    estimated_date: "2026-Q3"
+
+# Data Flow Architecture
+data_flow:
+  evidence_collection:
+    - step: 1
+      description: "Execution plane collects evidence via MCP tools"
+      source: "execution_plane"
+      destination: "control_plane"
+      method: "MCP tool execution"
+
+    - step: 2
+      description: "Control plane validates and registers evidence in ECR"
+      source: "control_plane"
+      destination: "ecr.db"
+      method: "Evidence registration"
+
+    - step: 3
+      description: "Control plane updates compliance state"
+      source: "control_plane"
+      destination: "controls.json"
+      method: "State update"
+
+    - step: 4
+      description: "Knowledge plane syncs read-only references to Confluence"
+      source: "control_plane"
+      destination: "knowledge_plane"
+      method: "Scheduled sync (read-only)"
+
+    - step: 5
+      description: "Remediation plane creates issues for non-compliance"
+      source: "control_plane"
+      destination: "remediation_plane"
+      method: "Automated issue creation"
+
+# Compliance Frameworks Mapping
+frameworks:
+  - name: "NIST CSF 2.0"
+    controls_count: 106
+    coverage_target: 95
+    automation_target: 70
+
+  - name: "FFIEC"
+    controls_count: 50
+    coverage_target: 100
+    automation_target: 60
+
+  - name: "PCI DSS 4.0"
+    controls_count: 300
+    coverage_target: 100
+    automation_target: 70
+
+  - name: "OWASP Top 10:2025"
+    controls_count: 10
+    coverage_target: 100
+    automation_target: 80
+
+  - name: "NIST AI RMF"
+    controls_count: 25
+    coverage_target: 90
+    automation_target: 50
+
+# Audit Requirements
+audit_requirements:
+  evidence_trace_time_max_seconds: 300  # < 5 minutes
+  control_coverage_min_percentage: 95
+  automated_evidence_min_percentage: 70
+  critical_findings_max: 0
+  examiner_ready_evidence_min_percentage: 100
+
+# System Health Monitoring
+monitoring:
+  metrics:
+    - "evidence_collection_success_rate"
+    - "control_validation_success_rate"
+    - "compliance_score_trends"
+    - "drift_detection_events"
+    - "evidence_trace_time"
+    - "database_performance"
+    - "mcp_tool_availability"
+
+  alerts:
+    - condition: "evidence_collection_failure_rate > 10%"
+      severity: "high"
+      action: "Alert DevSecOps team"
+
+    - condition: "control_validation_failure"
+      severity: "critical"
+      action: "Alert CISO and create JIRA issue"
+
+    - condition: "compliance_score_drop > 5%"
+      severity: "high"
+      action: "Alert Compliance Officer"
+
+    - condition: "critical_drift_detected"
+      severity: "critical"
+      action: "Alert CISO and Security Architect"
+
+    - condition: "evidence_trace_time > 300s"
+      severity: "medium"
+      action: "Alert DevOps team for performance optimization"
+
+# Notes
+notes:
+  - "JARVIS is the authoritative system of record for all control truth, compliance state, and evidence validation"
+  - "Confluence serves only as a visualization layer with read-only references to JARVIS ECR"
+  - "All evidence must be registered in ECR with full traceability"
+  - "Control ownership is mandatory per FFIEC requirements"
+  - "Automated evidence collection is prioritized via MCP tools"
+  - "Compliance drift detection is continuous and real-time"
+  - "All MCP tools in execution plane must register evidence in ECR"

@@ -1,0 +1,339 @@
+# JARVIS Agent Tool Platform - Policy Configuration
+# Version: 1.0.0
+# Last Updated: 2025-12-12
+#
+# This file defines policy controls for MCP tools:
+# - Permissions (read/write/execute)
+# - Scopes (workspace boundaries)
+# - Approval gates (when approval required)
+# - Evidence requirements (what must be captured)
+#
+# Policy enforcement is applied at runtime by the JARVIS control plane.
+
+version: "1.0.0"
+last_updated: "2025-12-12T00:00:00Z"
+
+# Default policy for tools not explicitly listed
+default_policy:
+  permission: "read"  # Most restrictive default
+  requires_approval: true
+  requires_evidence: true
+  scope_restrictions:
+    - "No write operations without explicit policy"
+    - "No destructive operations without approval"
+
+# Tool-specific policies
+tools:
+  # ---------------------------------------------------------------------------
+  # JARVIS MCP Server Tools
+  # ---------------------------------------------------------------------------
+  jarvis_write_file:
+    permission: "write"
+    requires_approval: true
+    requires_evidence: true
+    scope_restrictions:
+      - "Protected files require explicit approval"
+      - "Files outside workspace require approval"
+    approval_triggers:
+      - "File path matches protected file patterns"
+      - "File is outside JARVIS workspace"
+      - "File overwrites existing content"
+    evidence_required:
+      - "File path"
+      - "Content hash (for audit)"
+      - "Previous file state (if overwriting)"
+    risk_level: "medium"
+
+  jarvis_write_documentation:
+    permission: "write"
+    requires_approval: false  # Documentation is generally safe
+    requires_evidence: true
+    scope_restrictions:
+      - "Must be within JARVIS workspace"
+    evidence_required:
+      - "File path"
+      - "Content hash"
+    risk_level: "low"
+
+  jarvis_create_project:
+    permission: "write"
+    requires_approval: true
+    requires_evidence: true
+    scope_restrictions:
+      - "Must create within Projects/ directory"
+    approval_triggers:
+      - "Project name conflicts with existing project"
+      - "Project domain is 'security' or 'compliance'"
+    evidence_required:
+      - "Project name"
+      - "Project domain"
+      - "Project description"
+      - "Created directory structure"
+    risk_level: "medium"
+
+  jarvis_update_risk_register:
+    permission: "write"
+    requires_approval: true
+    requires_evidence: true
+    scope_restrictions:
+      - "Must update Shared-Outputs/risk-register.yaml"
+    approval_triggers:
+      - "Risk severity is CRITICAL or HIGH"
+      - "Risk category is 'Security' or 'Compliance'"
+    evidence_required:
+      - "Risk description"
+      - "Risk severity"
+      - "Risk category"
+      - "Mitigation strategy"
+    risk_level: "high"
+
+  jarvis_create_compliant_documentation:
+    permission: "write"
+    requires_approval: false
+    requires_evidence: true
+    scope_restrictions:
+      - "Must be within JARVIS workspace"
+    evidence_required:
+      - "File path"
+      - "Compliance frameworks referenced"
+      - "Content hash"
+    risk_level: "low"
+
+  jarvis_create_agent:
+    permission: "write"
+    requires_approval: true
+    requires_evidence: true
+    scope_restrictions:
+      - "Must create within designated agent workspace"
+    approval_triggers:
+      - "Agent type is 'working' with write permissions"
+      - "Agent model is not in approved model list"
+    evidence_required:
+      - "Agent name"
+      - "Agent type"
+      - "Model ID"
+      - "Workspace path"
+    risk_level: "high"
+
+  jarvis_create_agent_context:
+    permission: "read"  # Creates context package, but doesn't modify system
+    requires_approval: false
+    requires_evidence: true
+    scope_restrictions: []
+    evidence_required:
+      - "Context package path"
+      - "Agent ID"
+      - "Task description"
+    risk_level: "low"
+
+  jarvis_read_file:
+    permission: "read"
+    requires_approval: false
+    requires_evidence: false
+    scope_restrictions:
+      - "Protected files may require approval"
+    risk_level: "none"
+
+  jarvis_list_directory:
+    permission: "read"
+    requires_approval: false
+    requires_evidence: false
+    scope_restrictions: []
+    risk_level: "none"
+
+  jarvis_web_search:
+    permission: "read"
+    requires_approval: false
+    requires_evidence: false
+    scope_restrictions: []
+    risk_level: "none"
+
+  jarvis_get_current_time:
+    permission: "read"
+    requires_approval: false
+    requires_evidence: false
+    scope_restrictions: []
+    risk_level: "none"
+
+  # ---------------------------------------------------------------------------
+  # GitHub MCP Server Tools
+  # ---------------------------------------------------------------------------
+  # GitHub tools are generally write operations and require approval
+  github_*:
+    permission: "write"
+    requires_approval: true
+    requires_evidence: true
+    scope_restrictions:
+      - "Work account: IT-Infrastructure-and-InfoSec organization only"
+      - "Personal account: AI-Business-Consulting organization only"
+    approval_triggers:
+      - "Creating/updating issues or pull requests"
+      - "Modifying repository settings"
+      - "Creating/updating security advisories"
+    evidence_required:
+      - "Repository name"
+      - "Operation type"
+      - "Account type (work/personal)"
+    risk_level: "high"
+
+  # ---------------------------------------------------------------------------
+  # Slack MCP Server Tools
+  # ---------------------------------------------------------------------------
+  slack_*:
+    permission: "write"
+    requires_approval: true
+    requires_evidence: true
+    scope_restrictions:
+      - "No direct messages to users without approval"
+      - "No channel creation without approval"
+    approval_triggers:
+      - "Sending messages to channels"
+      - "Creating canvases"
+      - "User management operations"
+    evidence_required:
+      - "Channel/recipient"
+      - "Message content hash"
+    risk_level: "medium"
+
+  # ---------------------------------------------------------------------------
+  # Atlassian MCP Server Tools
+  # ---------------------------------------------------------------------------
+  atlassian_*:
+    permission: "write"
+    requires_approval: true
+    requires_evidence: true
+    scope_restrictions:
+      - "Work account only"
+    approval_triggers:
+      - "Creating/updating Jira issues"
+      - "Creating/updating Confluence pages"
+    evidence_required:
+      - "Issue/page ID"
+      - "Operation type"
+    risk_level: "medium"
+
+  # ---------------------------------------------------------------------------
+  # Contrast Security MCP Server Tools
+  # ---------------------------------------------------------------------------
+  contrast_*:
+    permission: "read"  # Contrast is primarily read-only for security analysis
+    requires_approval: false
+    requires_evidence: true
+    scope_restrictions: []
+    evidence_required:
+      - "Application ID"
+      - "Vulnerability ID (if applicable)"
+    risk_level: "low"
+
+  # ---------------------------------------------------------------------------
+  # Browser Automation Tools
+  # ---------------------------------------------------------------------------
+  browser_*:
+    permission: "execute"
+    requires_approval: true
+    requires_evidence: true
+    scope_restrictions:
+      - "No navigation to untrusted domains without approval"
+    approval_triggers:
+      - "Form submission"
+      - "File download"
+      - "Navigation to external sites"
+    evidence_required:
+      - "URL"
+      - "Action type"
+      - "Screenshot (for form submissions)"
+    risk_level: "medium"
+
+  playwright_*:
+    permission: "execute"
+    requires_approval: true
+    requires_evidence: true
+    scope_restrictions:
+      - "No navigation to untrusted domains without approval"
+    approval_triggers:
+      - "Form submission"
+      - "File download"
+      - "Navigation to external sites"
+    evidence_required:
+      - "URL"
+      - "Action type"
+      - "Screenshot (for form submissions)"
+    risk_level: "medium"
+
+# Capability-level policies (applied when capability aliases are used)
+capabilities:
+  cap.git.read:
+    permission: "read"
+    requires_approval: false
+    requires_evidence: false
+    risk_level: "none"
+
+  cap.git.write:
+    permission: "write"
+    requires_approval: true
+    requires_evidence: true
+    risk_level: "high"
+
+  cap.docs.write:
+    permission: "write"
+    requires_approval: false
+    requires_evidence: true
+    risk_level: "low"
+
+  cap.security.analyze:
+    permission: "read"
+    requires_approval: false
+    requires_evidence: true
+    risk_level: "low"
+
+  cap.agent.create:
+    permission: "write"
+    requires_approval: true
+    requires_evidence: true
+    risk_level: "high"
+
+# Profile-level overrides (can relax or tighten policy per profile)
+profile_overrides:
+  minimal:
+    # Minimal profile: very restrictive
+    default_requires_approval: true
+    tools:
+      jarvis_write_file:
+        requires_approval: true
+
+  documentation:
+    # Documentation profile: relaxed for docs, strict for other writes
+    default_requires_approval: false
+    tools:
+      jarvis_write_documentation:
+        requires_approval: false
+      jarvis_create_compliant_documentation:
+        requires_approval: false
+
+  security:
+    # Security profile: strict for all operations
+    default_requires_approval: true
+    tools:
+      contrast_*:
+        requires_approval: false  # Security analysis is read-only
+
+# Protected file patterns (always require approval)
+protected_files:
+  patterns:
+    - "**/.cursorrules"
+    - "**/mcp.json"
+    - "**/mcp-master.json"
+    - "**/policy.yaml"
+    - "**/risk-register.yaml"
+    - "**/project-classification.yaml"
+    - "**/.git/config"
+    - "**/package.json"
+    - "**/requirements.txt"
+    - "**/Pipfile"
+    - "**/pyproject.toml"
+
+# Evidence retention policy
+evidence_retention:
+  default_days: 90
+  high_risk_days: 365
+  critical_risk_days: 2555  # 7 years for compliance

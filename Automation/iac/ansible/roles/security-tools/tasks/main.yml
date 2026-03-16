@@ -1,0 +1,75 @@
+---
+- name: Create temp download directory
+  file:
+    path: /tmp/jarvis-tools
+    state: directory
+    mode: "0755"
+
+- name: Download Go binary tools
+  get_url:
+    url: "{{ item.url }}"
+    dest: "/tmp/jarvis-tools/{{ item.name }}.archive"
+    mode: "0644"
+    timeout: 120
+  loop: "{{ go_binary_tools }}"
+  loop_control:
+    label: "{{ item.name }}"
+  ignore_errors: true
+
+- name: Extract tar.gz tools
+  unarchive:
+    src: "/tmp/jarvis-tools/{{ item.name }}.archive"
+    dest: /tmp/jarvis-tools/
+    remote_src: true
+  loop: "{{ go_binary_tools | selectattr('url', 'search', '.tar.gz') | list }}"
+  loop_control:
+    label: "{{ item.name }}"
+  ignore_errors: true
+
+- name: Extract zip tools
+  unarchive:
+    src: "/tmp/jarvis-tools/{{ item.name }}.archive"
+    dest: /tmp/jarvis-tools/
+    remote_src: true
+  loop: "{{ go_binary_tools | selectattr('url', 'search', '.zip') | list }}"
+  loop_control:
+    label: "{{ item.name }}"
+  ignore_errors: true
+
+- name: Install Go binary tools
+  copy:
+    src: "/tmp/jarvis-tools/{{ item.binary }}"
+    dest: "{{ install_dir }}/{{ item.binary }}"
+    mode: "0755"
+    remote_src: true
+  loop: "{{ go_binary_tools }}"
+  loop_control:
+    label: "{{ item.name }}"
+  become: "{{ has_sudo | default(true) }}"
+  ignore_errors: true
+
+- name: Download static binary tools
+  get_url:
+    url: "{{ item.url }}"
+    dest: "{{ install_dir }}/{{ item.name }}"
+    mode: "0755"
+    timeout: 120
+  loop: "{{ static_binary_tools }}"
+  loop_control:
+    label: "{{ item.name }}"
+  become: "{{ has_sudo | default(true) }}"
+  ignore_errors: true
+
+- name: Install Python security tools (with DNS)
+  pip:
+    name: "{{ item }}"
+    state: latest
+    extra_args: "--user --break-system-packages"
+  loop: "{{ python_tools }}"
+  when: has_dns | default(true)
+  ignore_errors: true
+
+- name: Clean up temp directory
+  file:
+    path: /tmp/jarvis-tools
+    state: absent

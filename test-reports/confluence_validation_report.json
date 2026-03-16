@@ -1,0 +1,465 @@
+{
+  "timestamp": "2026-01-16T08:48:40.802883Z",
+  "total_tests": 6,
+  "passed": 6,
+  "failed": 0,
+  "success_rate": 100.0,
+  "results": [
+    {
+      "test": "space_exists",
+      "passed": true,
+      "message": "Space key: APPSEC",
+      "details": {
+        "id": 546668658,
+        "ari": "ari:cloud:confluence:585d17c0-ba2c-45b0-a52e-ded5f15edc33:space/546668658",
+        "key": "APPSEC",
+        "alias": "APPSEC",
+        "name": "Application Security Program",
+        "type": "global",
+        "status": "current",
+        "_expandable": {
+          "settings": "/rest/api/space/APPSEC/settings",
+          "metadata": "",
+          "identifiers": "",
+          "roles": "",
+          "icon": "",
+          "typeSettings": "",
+          "description": "",
+          "history": "",
+          "operations": "",
+          "lookAndFeel": "/rest/api/settings/lookandfeel?spaceKey=APPSEC",
+          "permissions": "",
+          "theme": "/rest/api/space/APPSEC/theme",
+          "homepage": "/rest/api/content/546439360"
+        },
+        "_links": {
+          "context": "/wiki",
+          "self": "https://candescentco.atlassian.net/wiki/rest/api/space/APPSEC",
+          "collection": "/rest/api/space",
+          "webui": "/spaces/APPSEC",
+          "base": "https://candescentco.atlassian.net/wiki"
+        }
+      }
+    },
+    {
+      "test": "all_pages_exist",
+      "passed": true,
+      "message": "Found: 11/11",
+      "details": {
+        "found": [
+          "Application Security Program",
+          "Security Framework & Compliance",
+          "Secure Development Lifecycle (SDLC)",
+          "Development Platforms & Tools",
+          "Security Tools & Integration",
+          "Development Team Checklists",
+          "AI Coding & DevSecOps Practices",
+          "Key Players & Responsibilities",
+          "Technologies & Architecture",
+          "Audit & Compliance Tracking",
+          "Governance, Risk, and AI Control"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "test": "pages_have_content",
+      "passed": true,
+      "message": "With content: 11/11",
+      "details": {
+        "with_content": [
+          {
+            "title": "Application Security Program",
+            "content_length": 6082
+          },
+          {
+            "title": "Security Framework & Compliance",
+            "content_length": 8375
+          },
+          {
+            "title": "Secure Development Lifecycle (SDLC)",
+            "content_length": 7143
+          },
+          {
+            "title": "Development Platforms & Tools",
+            "content_length": 8643
+          },
+          {
+            "title": "Security Tools & Integration",
+            "content_length": 7284
+          },
+          {
+            "title": "Development Team Checklists",
+            "content_length": 9834
+          },
+          {
+            "title": "AI Coding & DevSecOps Practices",
+            "content_length": 8465
+          },
+          {
+            "title": "Key Players & Responsibilities",
+            "content_length": 10410
+          },
+          {
+            "title": "Technologies & Architecture",
+            "content_length": 9414
+          },
+          {
+            "title": "Audit & Compliance Tracking",
+            "content_length": 9987
+          },
+          {
+            "title": "Governance, Risk, and AI Control",
+            "content_length": 7486
+          }
+        ],
+        "without_content": []
+      }
+    },
+    {
+      "test": "system_of_record_declaration",
+      "passed": true,
+      "message": "With declaration: 11/11",
+      "details": {
+        "with_declaration": [
+          "Application Security Program",
+          "Security Framework & Compliance",
+          "Secure Development Lifecycle (SDLC)",
+          "Development Platforms & Tools",
+          "Security Tools & Integration",
+          "Development Team Checklists",
+          "AI Coding & DevSecOps Practices",
+          "Key Players & Responsibilities",
+          "Technologies & Architecture",
+          "Audit & Compliance Tracking",
+          "Governance, Risk, and AI Control"
+        ],
+        "without_declaration": []
+      }
+    },
+    {
+      "test": "hyperlinks_present",
+      "passed": true,
+      "message": "Pages with links: 10/11",
+      "details": {
+        "with_links": [
+          {
+            "title": "Application Security Program",
+            "links_found": [
+              "github.com",
+              "gitlab.com",
+              "contrastsecurity.com",
+              "mend.io",
+              "blackduck.com",
+              "nist.gov"
+            ]
+          },
+          {
+            "title": "Security Framework & Compliance",
+            "links_found": [
+              "nist.gov"
+            ]
+          },
+          {
+            "title": "Secure Development Lifecycle (SDLC)",
+            "links_found": [
+              "github.com",
+              "gitlab.com",
+              "contrastsecurity.com",
+              "mend.io",
+              "blackduck.com",
+              "nist.gov"
+            ]
+          },
+          {
+            "title": "Development Platforms & Tools",
+            "links_found": [
+              "github.com",
+              "gitlab.com",
+              "nist.gov"
+            ]
+          },
+          {
+            "title": "Security Tools & Integration",
+            "links_found": [
+              "contrastsecurity.com",
+              "mend.io",
+              "blackduck.com",
+              "nist.gov"
+            ]
+          },
+          {
+            "title": "Development Team Checklists",
+            "links_found": [
+              "contrastsecurity.com",
+              "mend.io",
+              "blackduck.com",
+              "nist.gov"
+            ]
+          },
+          {
+            "title": "AI Coding & DevSecOps Practices",
+            "links_found": [
+              "github.com",
+              "contrastsecurity.com",
+              "mend.io",
+              "blackduck.com",
+              "nist.gov"
+            ]
+          },
+          {
+            "title": "Technologies & Architecture",
+            "links_found": [
+              "contrastsecurity.com",
+              "mend.io",
+              "blackduck.com"
+            ]
+          },
+          {
+            "title": "Audit & Compliance Tracking",
+            "links_found": [
+              "nist.gov"
+            ]
+          },
+          {
+            "title": "Governance, Risk, and AI Control",
+            "links_found": [
+              "github.com",
+              "contrastsecurity.com",
+              "mend.io",
+              "nist.gov"
+            ]
+          }
+        ],
+        "without_links": [
+          "Key Players & Responsibilities"
+        ]
+      }
+    },
+    {
+      "test": "audit_log_exists",
+      "passed": true,
+      "message": "Success: 11, Failures: 0",
+      "details": {
+        "timestamp": "2026-01-15T17:38:23.385285Z",
+        "mode": "live",
+        "host": "candescentco.atlassian.net",
+        "total_pages": 11,
+        "success": 11,
+        "failures": 0,
+        "skipped": 0,
+        "published_pages": {
+          "Application Security Program": {
+            "page_id": "546439360",
+            "action": "updated",
+            "content_hash": "2bd4537012bd4bc634721873566c1b0e7ff8312d432ad945f93b1c66ceb63f55",
+            "timestamp": "2026-01-15T17:38:09.793204Z"
+          },
+          "Security Framework & Compliance": {
+            "page_id": "546439373",
+            "action": "updated",
+            "content_hash": "93a7edd8ef0abb6763b4e7a0aa0140271cd781bf99c6c103da091aa95fa41de3",
+            "timestamp": "2026-01-15T17:38:11.360317Z"
+          },
+          "Secure Development Lifecycle (SDLC)": {
+            "page_id": "546340986",
+            "action": "updated",
+            "content_hash": "de718e8e8057e578853fdcd6a7e94d580bb805f105b63a57a7f904858c20a92b",
+            "timestamp": "2026-01-15T17:38:12.608209Z"
+          },
+          "Development Platforms & Tools": {
+            "page_id": "546472219",
+            "action": "updated",
+            "content_hash": "994acd4484892805284bbc4a15a257511a0f375dda53881d73a94219309b2c0c",
+            "timestamp": "2026-01-15T17:38:13.970706Z"
+          },
+          "Security Tools & Integration": {
+            "page_id": "546341005",
+            "action": "updated",
+            "content_hash": "31f3ffdcca7a5ab40b678e26fa4281eeda240d05b2a52485937ca29a243efaa8",
+            "timestamp": "2026-01-15T17:38:14.951435Z"
+          },
+          "Development Team Checklists": {
+            "page_id": "546275470",
+            "action": "updated",
+            "content_hash": "f068c0c7f96643be66433c89269408ee594c3c40f2bff0836da7001d6b04af7f",
+            "timestamp": "2026-01-15T17:38:16.464229Z"
+          },
+          "AI Coding & DevSecOps Practices": {
+            "page_id": "546635885",
+            "action": "updated",
+            "content_hash": "3552907e0e99441e9f55eff2eac2475f5130800ab6f357edadc04f7ac42bf985",
+            "timestamp": "2026-01-15T17:38:17.655964Z"
+          },
+          "Key Players & Responsibilities": {
+            "page_id": "546832391",
+            "action": "updated",
+            "content_hash": "c63f9c938e57b0e2759c67dcfa270c772e67f39c2dc359794d8f96d7da987d61",
+            "timestamp": "2026-01-15T17:38:18.941542Z"
+          },
+          "Technologies & Architecture": {
+            "page_id": "546275483",
+            "action": "updated",
+            "content_hash": "fc57051ac9d01aaa375dbd9919d2fabc3059854801884f1e74e82c983aa9bd59",
+            "timestamp": "2026-01-15T17:38:20.421027Z"
+          },
+          "Audit & Compliance Tracking": {
+            "page_id": "546209944",
+            "action": "updated",
+            "content_hash": "1ecddb34f6e21ecd3fff259a847475b0091c0c95ddfca08497215b864350458a",
+            "timestamp": "2026-01-15T17:38:21.918368Z"
+          },
+          "Governance, Risk, and AI Control": {
+            "page_id": "546799643",
+            "action": "updated",
+            "content_hash": "48474306a65ca0abb980ac682b49d5909f7bf95ace01ea9914a4b9fa9b5b8791",
+            "timestamp": "2026-01-15T17:38:23.384676Z"
+          }
+        },
+        "audit_log": [
+          {
+            "timestamp": "2026-01-15T17:38:08.187800Z",
+            "action": "INIT",
+            "message": "Publisher initialized",
+            "details": {
+              "dry_run": false,
+              "host": "candescentco.atlassian.net",
+              "timestamp": "2026-01-15T17:38:08.187786Z"
+            }
+          },
+          {
+            "timestamp": "2026-01-15T17:38:09.793098Z",
+            "action": "UPDATE_PAGE",
+            "message": "Updated page: Application Security Program",
+            "details": {
+              "page_id": "546439360",
+              "title": "Application Security Program",
+              "old_version": 6,
+              "new_version": 7
+            }
+          },
+          {
+            "timestamp": "2026-01-15T17:38:11.360195Z",
+            "action": "UPDATE_PAGE",
+            "message": "Updated page: Security Framework & Compliance",
+            "details": {
+              "page_id": "546439373",
+              "title": "Security Framework & Compliance",
+              "old_version": 5,
+              "new_version": 6
+            }
+          },
+          {
+            "timestamp": "2026-01-15T17:38:12.608083Z",
+            "action": "UPDATE_PAGE",
+            "message": "Updated page: Secure Development Lifecycle (SDLC)",
+            "details": {
+              "page_id": "546340986",
+              "title": "Secure Development Lifecycle (SDLC)",
+              "old_version": 5,
+              "new_version": 6
+            }
+          },
+          {
+            "timestamp": "2026-01-15T17:38:13.970589Z",
+            "action": "UPDATE_PAGE",
+            "message": "Updated page: Development Platforms & Tools",
+            "details": {
+              "page_id": "546472219",
+              "title": "Development Platforms & Tools",
+              "old_version": 6,
+              "new_version": 7
+            }
+          },
+          {
+            "timestamp": "2026-01-15T17:38:14.951328Z",
+            "action": "UPDATE_PAGE",
+            "message": "Updated page: Security Tools & Integration",
+            "details": {
+              "page_id": "546341005",
+              "title": "Security Tools & Integration",
+              "old_version": 5,
+              "new_version": 6
+            }
+          },
+          {
+            "timestamp": "2026-01-15T17:38:16.464103Z",
+            "action": "UPDATE_PAGE",
+            "message": "Updated page: Development Team Checklists",
+            "details": {
+              "page_id": "546275470",
+              "title": "Development Team Checklists",
+              "old_version": 5,
+              "new_version": 6
+            }
+          },
+          {
+            "timestamp": "2026-01-15T17:38:17.655850Z",
+            "action": "UPDATE_PAGE",
+            "message": "Updated page: AI Coding & DevSecOps Practices",
+            "details": {
+              "page_id": "546635885",
+              "title": "AI Coding & DevSecOps Practices",
+              "old_version": 5,
+              "new_version": 6
+            }
+          },
+          {
+            "timestamp": "2026-01-15T17:38:18.941450Z",
+            "action": "UPDATE_PAGE",
+            "message": "Updated page: Key Players & Responsibilities",
+            "details": {
+              "page_id": "546832391",
+              "title": "Key Players & Responsibilities",
+              "old_version": 5,
+              "new_version": 6
+            }
+          },
+          {
+            "timestamp": "2026-01-15T17:38:20.420882Z",
+            "action": "UPDATE_PAGE",
+            "message": "Updated page: Technologies & Architecture",
+            "details": {
+              "page_id": "546275483",
+              "title": "Technologies & Architecture",
+              "old_version": 6,
+              "new_version": 7
+            }
+          },
+          {
+            "timestamp": "2026-01-15T17:38:21.918194Z",
+            "action": "UPDATE_PAGE",
+            "message": "Updated page: Audit & Compliance Tracking",
+            "details": {
+              "page_id": "546209944",
+              "title": "Audit & Compliance Tracking",
+              "old_version": 6,
+              "new_version": 7
+            }
+          },
+          {
+            "timestamp": "2026-01-15T17:38:23.384515Z",
+            "action": "UPDATE_PAGE",
+            "message": "Updated page: Governance, Risk, and AI Control",
+            "details": {
+              "page_id": "546799643",
+              "title": "Governance, Risk, and AI Control",
+              "old_version": 5,
+              "new_version": 6
+            }
+          },
+          {
+            "timestamp": "2026-01-15T17:38:23.385185Z",
+            "action": "STATE_SAVE",
+            "message": "Publication state saved",
+            "details": {
+              "file": "/home/augustine/Cursor_Projects/JARVIS/data/confluence_publication_state.json",
+              "pages_count": 11
+            }
+          }
+        ],
+        "errors": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+---
+- name: reboot for nvidia
+  reboot:
+    reboot_timeout: 300
+    msg: "Rebooting for NVIDIA driver installation"
+
+- name: restart vllm
+  systemd:
+    name: vllm
+    state: restarted
+    daemon_reload: true

@@ -1,0 +1,88 @@
+---
+all:
+  vars:
+    ansible_user: augustine
+    ansible_ssh_private_key_file: ~/.ssh/id_ed25519_jarvis_cluster
+    ansible_python_interpreter: /usr/bin/python3
+    jarvis_home: /home/augustine/Cursor_Projects/JARVIS
+    projects_home: /home/augustine/Cursor_Projects/Projects
+
+  children:
+    sigil_cluster:
+      children:
+        orchestrator:
+          hosts:
+            commandcenter:
+              ansible_host: 10.20.30.207
+              node_role: orchestrator
+              has_sudo: true
+              has_dns: true
+              deskflow_exec: "flatpak run org.deskflow.deskflow"
+              services:
+                - jarvis-web
+                - pocketbase
+                - caddy
+
+        compute:
+          hosts:
+            purpleteam:
+              ansible_host: 10.20.30.100
+              node_role: worker
+              has_sudo: false
+              has_dns: false
+              needs_user_space_install: true
+              gpu: "RTX 4060 (ShieldsUp VM)"
+              services:
+                - jarvis-worker
+
+        gpu:
+          hosts:
+            xanan:
+              ansible_host: 10.20.30.104
+              node_role: inference
+              has_sudo: true
+              has_dns: true
+              gpu: "2x RTX 3060 (VFIO passthrough)"
+              services:
+                - vllm
+
+        application:
+          hosts:
+            envy:
+              ansible_host: 10.20.30.101
+              node_role: services
+              has_sudo: true
+              has_dns: true
+              services:
+                - compass
+                - sage
+                - email
+
+            thinkblack:
+              ansible_host: 10.20.30.102
+              node_role: knowledge
+              has_sudo: false
+              has_dns: true
+              needs_user_space_install: true
+              services:
+                - pocketbase-replica
+                - fabric
+
+        storage:
+          hosts:
+            silver:
+              ansible_host: 10.20.30.103
+              node_role: archive
+              has_sudo: true
+              has_dns: true
+              services:
+                - nfs
+                - rsync
+
+            backups:
+              ansible_host: 10.20.30.200
+              node_role: backup
+              has_sudo: true
+              has_dns: true
+              services:
+                - pbs

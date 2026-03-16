@@ -1,0 +1,136 @@
+{
+  "aggregation_time": "2026-01-09T05:17:51.962833",
+  "total_runs": 2,
+  "runs": [
+    {
+      "timestamp": null,
+      "execution_time": null,
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "partial": 0
+      },
+      "pass_rate": 0.0
+    },
+    {
+      "timestamp": null,
+      "execution_time": null,
+      "summary": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "partial": 0
+      },
+      "pass_rate": 100.0
+    }
+  ],
+  "summary": {
+    "total_tests": 5,
+    "total_passed": 5,
+    "total_failed": 0,
+    "total_skipped": 0,
+    "total_partial": 0,
+    "average_pass_rate": 50.0,
+    "average_execution_time": 0.0
+  },
+  "phases": {
+    "1": {
+      "phase_name": "Foundation Tests",
+      "runs": 1,
+      "total_tests": 5,
+      "total_passed": 5,
+      "total_failed": 0,
+      "total_skipped": 0,
+      "total_partial": 0,
+      "average_pass_rate": 100.0,
+      "average_execution_time": 0.5
+    }
+  },
+  "tests": {
+    "1.1": {
+      "test_id": "1.1",
+      "test_name": "Test 1.1",
+      "runs": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "partial": 0,
+      "average_execution_time": 0.1,
+      "last_status": "PASS",
+      "last_run": "2026-01-09T05:17:36.040881"
+    },
+    "1.2": {
+      "test_id": "1.2",
+      "test_name": "Test 1.2",
+      "runs": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "partial": 0,
+      "average_execution_time": 0.1,
+      "last_status": "PASS",
+      "last_run": "2026-01-09T05:17:36.141039"
+    },
+    "1.3": {
+      "test_id": "1.3",
+      "test_name": "Test 1.3",
+      "runs": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "partial": 0,
+      "average_execution_time": 0.1,
+      "last_status": "PASS",
+      "last_run": "2026-01-09T05:17:36.241157"
+    },
+    "1.4": {
+      "test_id": "1.4",
+      "test_name": "Test 1.4",
+      "runs": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "partial": 0,
+      "average_execution_time": 0.1,
+      "last_status": "PASS",
+      "last_run": "2026-01-09T05:17:36.341286"
+    },
+    "5.1": {
+      "test_id": "5.1",
+      "test_name": "Test 5.1",
+      "runs": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "partial": 0,
+      "average_execution_time": 0.1,
+      "last_status": "PASS",
+      "last_run": "2026-01-09T05:17:36.441424"
+    }
+  },
+  "trends": {
+    "pass_rate_over_time": [
+      {
+        "timestamp": null,
+        "pass_rate": 0.0
+      },
+      {
+        "timestamp": null,
+        "pass_rate": 100.0
+      }
+    ],
+    "execution_time_over_time": [
+      {
+        "timestamp": null,
+        "execution_time": null
+      },
+      {
+        "timestamp": null,
+        "execution_time": null
+      }
+    ]
+  }
+}

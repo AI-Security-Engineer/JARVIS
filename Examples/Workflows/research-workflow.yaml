@@ -1,0 +1,70 @@
+# Research Paper Analysis Workflow
+# Comprehensive research paper analysis and summarization
+
+name: research-paper-analysis
+version: 1.0
+author: augustine
+created: 2026-01-06
+description: Analyze research papers and extract key insights
+
+inputs:
+  - name: paper_content
+    type: text
+    required: true
+    description: Full research paper text
+
+steps:
+  - name: load_context
+    action: load_pai_context
+    context_files:
+      - Work/domains/research/ai-ml-context.md
+
+  - name: load_agent
+    action: load_pai_agent
+    agent: researcher
+
+  - name: analyze_paper
+    action: execute_fabric_pattern
+    pattern: analyze_paper
+    input: ${inputs.paper_content}
+    agent: researcher
+    context: ${steps.load_context.context}
+    tool: jarvis_fabric_pai_cursor_workflow
+
+  - name: extract_wisdom
+    action: execute_fabric_pattern
+    pattern: extract_wisdom
+    input: ${inputs.paper_content}
+    tool: jarvis_execute_fabric_pattern_cursor
+
+  - name: extract_references
+    action: execute_fabric_pattern
+    pattern: extract_references
+    input: ${inputs.paper_content}
+    tool: jarvis_execute_fabric_pattern_cursor
+
+  - name: create_summary
+    action: execute_fabric_pattern
+    pattern: create_summary
+    input: ${steps.analyze_paper.output} + ${steps.extract_wisdom.output}
+    tool: jarvis_execute_fabric_pattern_cursor
+
+outputs:
+  - name: full_analysis
+    source: ${steps.analyze_paper.output}
+
+  - name: key_insights
+    source: ${steps.extract_wisdom.output}
+
+  - name: references
+    source: ${steps.extract_references.output}
+
+  - name: executive_summary
+    source: ${steps.create_summary.output}
+
+metadata:
+  tags:
+    - research
+    - academic
+    - analysis
+  estimated_time: 5-10 minutes

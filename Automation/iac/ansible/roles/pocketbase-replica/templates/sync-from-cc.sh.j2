@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Sync PocketBase data from CommandCenter to local replica
+set -euo pipefail
+
+rsync -az --delete \
+  -e "ssh -i ~/.ssh/id_ed25519_jarvis_cluster -o StrictHostKeyChecking=no" \
+  augustine@{{ cc_host }}:{{ cc_pocketbase_data }} \
+  {{ pocketbase_replica_data }}/
+
+systemctl --user restart pocketbase 2>/dev/null || true
+echo "[$(date -Iseconds)] PocketBase replica synced from CommandCenter"

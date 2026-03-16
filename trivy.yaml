@@ -1,0 +1,11 @@
+timeout: 10m
+format: table
+exit-code: 1
+severity:
+  - CRITICAL
+  - HIGH
+scan:
+  scanners:
+    - vuln
+    - secret
+    - misconfig

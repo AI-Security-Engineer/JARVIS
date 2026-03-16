@@ -1,0 +1,62 @@
+# MCP Model Management Configuration
+# Defines model preferences for different task categories within Jarvis
+# Following Anthropic guidance for effective model usage
+
+version: "1.0"
+last_updated: "2025-12-03"
+
+default_model: "claude-3-5-sonnet"
+
+task_categories:
+  complex_reasoning:
+    description: "High-level planning, architectural design, and synthesis of large contexts"
+    preferred_models:
+      - "claude-3-opus"
+      - "gpt-4o"
+    fallback: "claude-3-5-sonnet"
+    cost_sensitivity: "low"  # Prioritize quality over cost
+
+  code_generation:
+    description: "Writing, refactoring, and reviewing code"
+    preferred_models:
+      - "claude-3-5-sonnet"  # Best current balance for coding
+      - "gpt-4o"
+    fallback: "gpt-4o-mini"
+    cost_sensitivity: "medium"
+
+  quick_tasks:
+    description: "Simple lookups, formatting, and status checks"
+    preferred_models:
+      - "gpt-4o-mini"
+      - "claude-3-haiku"
+    fallback: "gpt-3.5-turbo"
+    cost_sensitivity: "high"
+
+  creative_writing:
+    description: "Drafting emails, blog posts, and marketing copy"
+    preferred_models:
+      - "claude-3-opus"
+      - "gpt-4o"
+    fallback: "claude-3-5-sonnet"
+    cost_sensitivity: "medium"
+
+  research_retrieval:
+    description: "Extracting information from documentation, MS Learn, or Confluence"
+    preferred_models:
+      - "claude-3-5-sonnet"
+      - "gpt-4o"
+    fallback: "gpt-4o-mini"
+    cost_sensitivity: "medium"
+
+  web_browsing:
+    description: "Navigating web pages, extracting content, or automating browser tasks"
+    preferred_models:
+      - "claude-3-5-sonnet"
+      - "gpt-4o"
+    fallback: "gpt-4o-mini"
+    cost_sensitivity: "medium"
+
+overrides:
+  # Specific overrides for critical projects or users
+  project_security_audit: "claude-3-opus"
+  user_augustine: "gpt-4o"  # User preference override

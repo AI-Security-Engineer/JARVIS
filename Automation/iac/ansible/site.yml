@@ -1,0 +1,78 @@
+---
+# SIGIL Cluster Master Playbook
+# Usage: ../run-ansible.sh [--tags TAG] [--limit HOST]
+
+- name: Common setup (all nodes)
+  hosts: sigil_cluster
+  gather_facts: true
+  roles:
+    - role: common
+      tags: [common, setup]
+    - role: deskflow
+      tags: [deskflow, autostart]
+
+- name: Security tools (CommandCenter + PurpleTeam)
+  hosts: orchestrator:compute
+  gather_facts: true
+  roles:
+    - role: security-tools
+      tags: [security, tools]
+
+- name: Fabric CLI (CommandCenter + PurpleTeam + ThinkBlack)
+  hosts: orchestrator:compute:thinkblack
+  gather_facts: true
+  roles:
+    - role: fabric
+      tags: [fabric]
+
+- name: PocketBase primary (CommandCenter)
+  hosts: orchestrator
+  gather_facts: true
+  become: true
+  roles:
+    - role: pocketbase
+      tags: [pocketbase, database]
+
+- name: PocketBase replica (ThinkBlack)
+  hosts: thinkblack
+  gather_facts: true
+  roles:
+    - role: pocketbase-replica
+      tags: [pocketbase, replica]
+
+- name: JARVIS Worker (PurpleTeam)
+  hosts: compute
+  gather_facts: true
+  roles:
+    - role: jarvis-worker
+      tags: [worker, scans]
+
+- name: Application services (Envy)
+  hosts: envy
+  gather_facts: true
+  roles:
+    - role: envy-services
+      tags: [services, compass, sage, email]
+
+- name: JARVIS Web Platform (CommandCenter)
+  hosts: orchestrator
+  gather_facts: true
+  become: true
+  roles:
+    - role: jarvis-web
+      tags: [web, frontend]
+
+- name: Backup configuration (CommandCenter -> Silver)
+  hosts: orchestrator
+  gather_facts: true
+  roles:
+    - role: backup
+      tags: [backup, archive]
+
+- name: vLLM setup (Xanan VMs -- post-provision)
+  hosts: gpu
+  gather_facts: true
+  become: true
+  roles:
+    - role: vllm
+      tags: [vllm, gpu, inference]

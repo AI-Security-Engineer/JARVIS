@@ -1,0 +1,46 @@
+{
+  "name": "Jarvis_MCP",
+  "version": "1.1.0",
+  "description": "Jarvis_MCP Server - Intelligent Project Manager AI Agent as MCP Server (J.A.R.V.I.S.)",
+  "type": "module",
+  "main": "index.ts",
+  "bin": {
+    "jarvis-mcp": "./index.ts"
+  },
+  "scripts": {
+    "start": "tsx index.ts",
+    "dev": "tsx watch index.ts",
+    "build": "tsc",
+    "test": "npx @modelcontextprotocol/inspector tsx index.ts"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "axios": "^1.6.0",
+    "cheerio": "1.0.0-rc.12",
+    "js-yaml": "^4.1.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  },
+  "keywords": [
+    "mcp",
+    "jarvis",
+    "project-management",
+    "ai-agent",
+    "cursor",
+    "model-context-protocol"
+  ],
+  "author": "Augustine Jolliffe",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/augustine-jolliffe/jarvis"
+  }
+}

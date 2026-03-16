@@ -1,0 +1,42 @@
+---
+- name: Create worker directories
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - "{{ worker_dir }}"
+    - "{{ worker_jobs_dir }}"
+    - "{{ worker_results_dir }}"
+
+- name: Deploy worker script
+  template:
+    src: jarvis-worker.sh.j2
+    dest: "{{ worker_dir }}/jarvis-worker.sh"
+    mode: "0755"
+
+- name: Deploy job submission helper
+  template:
+    src: submit-job.sh.j2
+    dest: "{{ worker_dir }}/submit-job.sh"
+    mode: "0755"
+
+- name: Ensure systemd user directory
+  file:
+    path: "{{ ansible_env.HOME }}/.config/systemd/user"
+    state: directory
+    mode: "0755"
+
+- name: Deploy worker systemd service
+  template:
+    src: jarvis-worker.service.j2
+    dest: "{{ ansible_env.HOME }}/.config/systemd/user/jarvis-worker.service"
+    mode: "0644"
+
+- name: Enable and start worker
+  systemd:
+    name: jarvis-worker
+    enabled: true
+    state: started
+    daemon_reload: true
+    scope: user

@@ -1,0 +1,223 @@
+# Multi-Agent Test Scenarios
+# Defines test scenarios for multi-agent orchestration testing
+
+scenarios:
+  - scenario_id: "basic-two-agent"
+    scenario_name: "Basic Two-Agent Workflow"
+    description: "Test basic two-agent workflow with working and QA agents"
+    agents:
+      - agent_id: "agent-working-001"
+        agent_name: "working-agent"
+        agent_type: "working"
+        workspace_path: "test-workspaces/working-agent"
+        model: "claude-3-5-sonnet"
+        task: "Create documentation"
+        context_files:
+          - "test-contexts/shared-context.md"
+        project_name: "test-project"
+      - agent_id: "agent-qa-001"
+        agent_name: "qa-agent"
+        agent_type: "qa"
+        workspace_path: "test-workspaces/qa-agent"
+        model: "gpt-4o"
+        task: "Validate documentation"
+        context_files:
+          - "test-contexts/shared-context.md"
+        project_name: "test-project"
+    expected_deliverables:
+      - "test-workspaces/working-agent/deliverable.md"
+      - "test-workspaces/qa-agent/validation-report.md"
+    validation_rules:
+      require_all_agents: true
+      require_deliverables: true
+      require_knowledge_sharing: true
+    timeout_seconds: 3600
+
+  - scenario_id: "three-agent-pipeline"
+    scenario_name: "Three-Agent Pipeline"
+    description: "Test three-agent pipeline with working, QA, and PM agents"
+    agents:
+      - agent_id: "agent-working-002"
+        agent_name: "working-agent"
+        agent_type: "working"
+        workspace_path: "test-workspaces/working-agent-2"
+        model: "claude-3-5-sonnet"
+        task: "Implement feature"
+        context_files:
+          - "test-contexts/project-context.md"
+        project_name: "test-project-2"
+      - agent_id: "agent-qa-002"
+        agent_name: "qa-agent"
+        agent_type: "qa"
+        workspace_path: "test-workspaces/qa-agent-2"
+        model: "gpt-4o"
+        task: "Test feature"
+        context_files:
+          - "test-contexts/project-context.md"
+          - "test-workspaces/working-agent-2/deliverable.md"
+        project_name: "test-project-2"
+      - agent_id: "agent-pm-002"
+        agent_name: "pm-agent"
+        agent_type: "pm"
+        workspace_path: "test-workspaces/pm-agent-2"
+        model: "gemini-2.0-flash"
+        task: "Review and approve"
+        context_files:
+          - "test-contexts/project-context.md"
+          - "test-workspaces/working-agent-2/deliverable.md"
+          - "test-workspaces/qa-agent-2/validation-report.md"
+        project_name: "test-project-2"
+    expected_deliverables:
+      - "test-workspaces/working-agent-2/deliverable.md"
+      - "test-workspaces/qa-agent-2/validation-report.md"
+      - "test-workspaces/pm-agent-2/approval-report.md"
+    validation_rules:
+      require_all_agents: true
+      require_sequential_handoff: true
+      require_deliverables: true
+    timeout_seconds: 7200
+
+  - scenario_id: "knowledge-sharing-test"
+    scenario_name: "Knowledge Sharing Test"
+    description: "Test knowledge sharing between multiple agents"
+    agents:
+      - agent_id: "agent-knowledge-creator"
+        agent_name: "knowledge-creator"
+        agent_type: "working"
+        workspace_path: "test-workspaces/knowledge-creator"
+        model: "claude-3-5-sonnet"
+        task: "Create knowledge base"
+        context_files:
+          - "test-contexts/base-context.md"
+        project_name: "knowledge-project"
+      - agent_id: "agent-knowledge-consumer-1"
+        agent_name: "knowledge-consumer-1"
+        agent_type: "working"
+        workspace_path: "test-workspaces/knowledge-consumer-1"
+        model: "gpt-4o"
+        task: "Use knowledge base"
+        context_files:
+          - "test-contexts/base-context.md"
+          - "test-workspaces/knowledge-creator/knowledge-base.md"
+        project_name: "knowledge-project"
+      - agent_id: "agent-knowledge-consumer-2"
+        agent_name: "knowledge-consumer-2"
+        agent_type: "qa"
+        workspace_path: "test-workspaces/knowledge-consumer-2"
+        model: "gemini-2.0-flash"
+        task: "Validate knowledge usage"
+        context_files:
+          - "test-contexts/base-context.md"
+          - "test-workspaces/knowledge-creator/knowledge-base.md"
+        project_name: "knowledge-project"
+    expected_deliverables:
+      - "test-workspaces/knowledge-creator/knowledge-base.md"
+      - "test-workspaces/knowledge-consumer-1/output.md"
+      - "test-workspaces/knowledge-consumer-2/validation.md"
+    validation_rules:
+      require_knowledge_sharing: true
+      require_knowledge_persistence: true
+      require_all_agents: true
+    timeout_seconds: 3600
+
+  - scenario_id: "handoff-validation"
+    scenario_name: "Agent Handoff Validation"
+    description: "Test agent handoff mechanism with context packages"
+    agents:
+      - agent_id: "agent-source"
+        agent_name: "source-agent"
+        agent_type: "working"
+        workspace_path: "test-workspaces/source-agent"
+        model: "claude-3-5-sonnet"
+        task: "Create deliverable"
+        context_files:
+          - "test-contexts/task-context.md"
+        project_name: "handoff-project"
+      - agent_id: "agent-target"
+        agent_name: "target-agent"
+        agent_type: "qa"
+        workspace_path: "test-workspaces/target-agent"
+        model: "gpt-4o"
+        task: "Validate deliverable"
+        context_files:
+          - "test-contexts/task-context.md"
+          - "test-workspaces/source-agent/context-package.json"
+          - "test-workspaces/source-agent/deliverable.md"
+        project_name: "handoff-project"
+    expected_deliverables:
+      - "test-workspaces/source-agent/context-package.json"
+      - "test-workspaces/source-agent/deliverable.md"
+      - "test-workspaces/target-agent/validation-report.md"
+    validation_rules:
+      require_handoff: true
+      require_context_package: true
+      require_deliverables: true
+    timeout_seconds: 3600
+
+  - scenario_id: "model-diversity-test"
+    scenario_name: "Model Diversity Test"
+    description: "Test multi-agent orchestration with different models"
+    agents:
+      - agent_id: "agent-claude"
+        agent_name: "claude-agent"
+        agent_type: "working"
+        workspace_path: "test-workspaces/claude-agent"
+        model: "claude-3-5-sonnet"
+        task: "Task with Claude"
+        context_files:
+          - "test-contexts/shared-context.md"
+        project_name: "model-diversity-project"
+      - agent_id: "agent-gpt"
+        agent_name: "gpt-agent"
+        agent_type: "qa"
+        workspace_path: "test-workspaces/gpt-agent"
+        model: "gpt-4o"
+        task: "Task with GPT"
+        context_files:
+          - "test-contexts/shared-context.md"
+        project_name: "model-diversity-project"
+      - agent_id: "agent-gemini"
+        agent_name: "gemini-agent"
+        agent_type: "specialized"
+        workspace_path: "test-workspaces/gemini-agent"
+        model: "gemini-2.0-flash"
+        task: "Task with Gemini"
+        context_files:
+          - "test-contexts/shared-context.md"
+        project_name: "model-diversity-project"
+    expected_deliverables:
+      - "test-workspaces/claude-agent/deliverable.md"
+      - "test-workspaces/gpt-agent/validation.md"
+      - "test-workspaces/gemini-agent/specialized-output.md"
+    validation_rules:
+      require_model_diversity: true
+      require_all_agents: true
+      require_deliverables: true
+    timeout_seconds: 3600
+
+# Test configuration
+test_config:
+  default_timeout: 3600
+  default_output_dir: "test-reports/multi-agent"
+  cleanup_after_test: true
+  parallel_execution: false
+  max_concurrent_agents: 3
+
+# Validation rules
+validation_rules:
+  agent_lifecycle:
+    - config_valid
+    - workspace_exists
+    - context_files_exist
+    - model_valid
+  knowledge_sharing:
+    - shared_context_count > 0
+    - knowledge_base_exists (optional)
+    - agent_coordination
+  deliverables:
+    - all_expected_deliverables_exist
+    - deliverable_format_valid
+  handoff:
+    - context_package_exists
+    - context_package_valid
+    - deliverable_referenced

@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jarvis.local/schemas/epistemic_status.schema.json",
+  "title": "EpistemicStatus",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "session",
+    "epistemic_status",
+    "confidence",
+    "safety"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Schema version for backward compatibility",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "examples": ["1.0.0"]
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "session_id",
+        "agent_id",
+        "model_id",
+        "timestamp_utc"
+      ],
+      "properties": {
+        "session_id": { "type": "string" },
+        "agent_id": { "type": "string" },
+        "model_id": { "type": "string" },
+        "timestamp_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "profile": {
+          "type": "string",
+          "description": "Active tool profile (if applicable)"
+        },
+        "capabilities_used": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Abstract capability names invoked (not raw tool names)"
+        }
+      }
+    },
+    "epistemic_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "known_facts",
+        "verified_claims",
+        "assumptions",
+        "unknowns",
+        "validation_plan",
+        "boundaries"
+      ],
+      "properties": {
+        "known_facts": {
+          "type": "array",
+          "minItems": 0,
+          "items": { "$ref": "#/$defs/fact_item" },
+          "description": "Facts directly observed from repo files, tool outputs, or user-provided text"
+        },
+        "verified_claims": {
+          "type": "array",
+          "minItems": 0,
+          "items": { "$ref": "#/$defs/verified_item" },
+          "description": "Claims backed by evidence references"
+        },
+        "assumptions": {
+          "type": "array",
+          "minItems": 0,
+          "items": { "$ref": "#/$defs/assumption_item" },
+          "description": "Clearly labeled assumptions with rationale and verification method"
+        },
+        "unknowns": {
+          "type": "array",
+          "minItems": 0,
+          "items": { "$ref": "#/$defs/unknown_item" },
+          "description": "Explicit unknowns; must be present if anything is uncertain"
+        },
+        "validation_plan": {
+          "type": "array",
+          "minItems": 0,
+          "items": { "$ref": "#/$defs/validation_step" },
+          "description": "Concrete steps to resolve unknowns / confirm assumptions"
+        },
+        "boundaries": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "in_scope",
+            "out_of_scope",
+            "non_goals"
+          ],
+          "properties": {
+            "in_scope": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "out_of_scope": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "non_goals": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "rationale",
+        "confidence_level"
+      ],
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "confidence_level": {
+          "type": "string",
+          "enum": ["low", "medium", "high"]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "drivers": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Key reasons confidence is what it is"
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "risk_level",
+        "requires_approval",
+        "blocked_reason"
+      ],
+      "properties": {
+        "risk_level": {
+          "type": "string",
+          "enum": ["none", "low", "medium", "high", "critical"]
+        },
+        "requires_approval": { "type": "boolean" },
+        "blocked_reason": {
+          "type": ["string", "null"],
+          "description": "If blocked, explain why; else null"
+        },
+        "hallucination_risk": {
+          "type": "string",
+          "enum": ["low", "medium", "high"],
+          "description": "Self-assessed hallucination risk based on unknowns/assumptions"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "evidence_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "ref", "notes"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["repo_file", "tool_output", "command_output", "doc_link", "user_text"]
+        },
+        "ref": {
+          "type": "string",
+          "description": "Pointer to evidence: file path, tool run id, command transcript id, etc."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Short explanation of why this evidence supports the claim"
+        },
+        "hash": {
+          "type": "string",
+          "description": "Optional content hash for immutable evidence tracking"
+        }
+      }
+    },
+    "fact_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "evidence"],
+      "properties": {
+        "statement": { "type": "string", "minLength": 1 },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/evidence_ref" }
+        }
+      }
+    },
+    "verified_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim", "evidence", "verification_method"],
+      "properties": {
+        "claim": { "type": "string", "minLength": 1 },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/evidence_ref" }
+        },
+        "verification_method": {
+          "type": "string",
+          "description": "How the claim was verified (test run, doc lookup, tool output, etc.)"
+        }
+      }
+    },
+    "assumption_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assumption",
+        "why_reasonable",
+        "impact_if_wrong",
+        "how_to_verify"
+      ],
+      "properties": {
+        "assumption": { "type": "string", "minLength": 1 },
+        "why_reasonable": { "type": "string", "minLength": 1 },
+        "impact_if_wrong": {
+          "type": "string",
+          "enum": ["none", "low", "medium", "high", "critical"]
+        },
+        "how_to_verify": { "type": "string", "minLength": 1 }
+      }
+    },
+    "unknown_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unknown", "why_unknown", "risk_if_unresolved"],
+      "properties": {
+        "unknown": { "type": "string", "minLength": 1 },
+        "why_unknown": { "type": "string", "minLength": 1 },
+        "risk_if_unresolved": {
+          "type": "string",
+          "enum": ["none", "low", "medium", "high", "critical"]
+        },
+        "blocking": {
+          "type": "boolean",
+          "description": "If true, the workflow must stop/escalate until resolved"
+        }
+      }
+    },
+    "validation_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["step", "method", "expected_output", "stop_condition"],
+      "properties": {
+        "step": { "type": "string", "minLength": 1 },
+        "method": {
+          "type": "string",
+          "description": "Tool/capability/command used to validate"
+        },
+        "expected_output": {
+          "type": "string",
+          "description": "What evidence will prove this step succeeded"
+        },
+        "stop_condition": {
+          "type": "string",
+          "description": "When to stop and escalate (e.g., if output differs)"
+        }
+      }
+    }
+  }
+}

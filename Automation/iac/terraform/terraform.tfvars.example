@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars and fill in values
+# NEVER commit terraform.tfvars (it's in .gitignore)
+
+proxmox_endpoint  = "https://10.20.30.207:8006"
+proxmox_api_token = "augustine@pam!jarvis-web=YOUR_TOKEN_HERE"
+
+ssh_public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOuGu/MMFwo78zyFUkmLvfXLX06RTlPQRuu8K+XbRj/5 jarvis-cluster@SIGIL"
+
+default_storage = "local-lvm"
+iso_storage     = "local"
+ubuntu_iso      = "ubuntu-24.04.2-live-server-amd64.iso"
+
+vm_user     = "augustine"
+vm_password = "CHANGE_ME_AFTER_FIRST_BOOT"

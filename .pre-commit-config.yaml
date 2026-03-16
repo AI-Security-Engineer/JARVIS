@@ -1,0 +1,48 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.4.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: check-merge-conflict
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.0
+    hooks:
+      - id: gitleaks
+        name: 🔒 Check for Secrets (Gitleaks)
+        stages: [commit, push]
+
+  - repo: https://github.com/charliermarsh/ruff-pre-commit
+    rev: 'v0.0.260'
+    hooks:
+      - id: ruff
+        name: 🐍 Python Linting (Ruff)
+        args: [--fix, --exit-non-zero-on-fix]
+
+  # JARVIS Backup Check - Ensures backup-first workflow
+  - repo: local
+    hooks:
+      - id: check-backup-before-commit
+        name: 📦 Check Backup Before Commit (JARVIS)
+        entry: python3 Automation/check-backup-before-commit.py
+        language: system
+        stages: [commit]
+        pass_filenames: false
+        always_run: true
+      - id: validate-git-remote
+        name: 🔍 Validate Git Remote (Personal GitHub)
+        entry: python3 Automation/validate-git-remote.py
+        language: system
+        stages: [push]
+        pass_filenames: false
+        always_run: true
+      - id: audit-candescent-push-work
+        name: 🚫 Block work push if personal content (Candescent)
+        entry: python3 Automation/audit-before-push-work.py
+        language: system
+        stages: [push]
+        pass_filenames: false
+        always_run: true

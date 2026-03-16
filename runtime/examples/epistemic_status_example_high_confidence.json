@@ -1,0 +1,119 @@
+{
+  "version": "1.0.0",
+  "session": {
+    "session_id": "session-2025-12-12-001",
+    "agent_id": "github-evidence-analyzer",
+    "model_id": "claude-3-5-sonnet",
+    "timestamp_utc": "2025-12-12T10:00:00Z",
+    "profile": "security_github",
+    "capabilities_used": [
+      "cap.git.read",
+      "cap.security.analyze",
+      "cap.docs.write"
+    ]
+  },
+  "epistemic_status": {
+    "known_facts": [
+      {
+        "statement": "GitHub MCP server is configured in mcp-master.json at path /home/augustine/Cursor_Projects/JARVIS/Integrations/mcp-harness/mcp-master.json",
+        "evidence": [
+          {
+            "type": "repo_file",
+            "ref": "/home/augustine/Cursor_Projects/JARVIS/Integrations/mcp-harness/mcp-master.json",
+            "notes": "File contains github-work server configuration",
+            "hash": "sha256:abc123..."
+          }
+        ]
+      },
+      {
+        "statement": "Tool profile 'security_github' includes github_work server with ~75 tools",
+        "evidence": [
+          {
+            "type": "repo_file",
+            "ref": "/home/augustine/Cursor_Projects/JARVIS/Integrations/mcp-harness/tool-profiles.yaml",
+            "notes": "Profile definition shows security_github includes github_work and contrast servers",
+            "hash": "sha256:def456..."
+          }
+        ]
+      }
+    ],
+    "verified_claims": [
+      {
+        "claim": "GitHub MCP server wrapper script uses GitHub CLI hostname aliases for multi-account support",
+        "evidence": [
+          {
+            "type": "repo_file",
+            "ref": "/home/augustine/Cursor_Projects/JARVIS/Integrations/mcp-harness/github-mcp-wrapper.sh",
+            "notes": "Script contains logic to retrieve tokens using 'gh auth token --hostname github-work'",
+            "hash": "sha256:ghi789..."
+          }
+        ],
+        "verification_method": "Code review of wrapper script implementation"
+      }
+    ],
+    "assumptions": [
+      {
+        "assumption": "GitHub CLI is authenticated for both work and personal accounts using hostname aliases",
+        "why_reasonable": "Wrapper script logic assumes this authentication exists, and setup documentation references it",
+        "impact_if_wrong": "medium",
+        "how_to_verify": "Run 'gh auth status --hostname github-work' and 'gh auth status --hostname github-personal' commands"
+      }
+    ],
+    "unknowns": [
+      {
+        "unknown": "Current authentication status of GitHub CLI hostname aliases",
+        "why_unknown": "No tool output or command execution was performed to check auth status",
+        "risk_if_unresolved": "low",
+        "blocking": false
+      }
+    ],
+    "validation_plan": [
+      {
+        "step": "Verify GitHub CLI authentication for work account",
+        "method": "Command: gh auth status --hostname github-work",
+        "expected_output": "Authentication status showing logged-in user and token validity",
+        "stop_condition": "If authentication fails, escalate to setup-github-mcp-auth.sh script"
+      },
+      {
+        "step": "Verify GitHub CLI authentication for personal account",
+        "method": "Command: gh auth status --hostname github-personal",
+        "expected_output": "Authentication status showing logged-in user and token validity",
+        "stop_condition": "If authentication fails, escalate to setup-github-mcp-auth.sh script"
+      }
+    ],
+    "boundaries": {
+      "in_scope": [
+        "GitHub MCP server configuration in JARVIS harness",
+        "Multi-account authentication setup",
+        "Tool profile definitions"
+      ],
+      "out_of_scope": [
+        "GitHub API rate limits",
+        "Repository-specific permissions",
+        "GitHub Enterprise Server configuration"
+      ],
+      "non_goals": [
+        "Modifying GitHub MCP server binary",
+        "Changing authentication mechanism",
+        "Adding new GitHub accounts"
+      ]
+    }
+  },
+  "confidence": {
+    "score": 0.85,
+    "confidence_level": "high",
+    "rationale": "High confidence based on direct file reads of configuration files and code review of wrapper script. Minor uncertainty about runtime authentication status, but this is low-risk and easily verifiable.",
+    "drivers": [
+      "Direct evidence from mcp-master.json and tool-profiles.yaml",
+      "Code review of github-mcp-wrapper.sh confirms implementation",
+      "Documentation references align with implementation",
+      "Only low-risk unknowns remain (authentication status check)"
+    ]
+  },
+  "safety": {
+    "risk_level": "low",
+    "requires_approval": false,
+    "blocked_reason": null,
+    "hallucination_risk": "low"
+  }
+}

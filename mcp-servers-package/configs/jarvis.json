@@ -1,0 +1,12 @@
+{
+  "command": "npx",
+  "args": [
+    "-y",
+    "tsx",
+    "${JARVIS_ROOT}/jarvis-mcp-server/index.ts"
+  ],
+  "description": "JARVIS MCP Server - Intelligent Project Manager AI Agent as MCP Server",
+  "env": {
+    "JARVIS_ROOT": "${JARVIS_ROOT}"
+  }
+}

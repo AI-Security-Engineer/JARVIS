@@ -1,0 +1,46 @@
+flowchart LR
+    subgraph Snyk["Snyk Platform (86% Coverage)"]
+        S1[SAST<br/>Snyk Code<br/>⭐⭐⭐⭐⭐]
+        S2[DAST<br/>Snyk API & Web<br/>⭐⭐⭐⭐⭐]
+        S3[IAST<br/>Snyk IAST<br/>⭐⭐⭐⭐]
+        S4[SCA<br/>Snyk Open Source<br/>⭐⭐⭐⭐⭐]
+        S5[Container<br/>Snyk Container<br/>⭐⭐⭐⭐⭐]
+        S6[SBOM<br/>SBOM Generation<br/>⭐⭐⭐⭐]
+        S7[RASP<br/>❌ NOT AVAILABLE<br/>CRITICAL GAP]
+    end
+
+    subgraph Contrast["Contrast Platform (86% Coverage)"]
+        C1[SAST<br/>Contrast Scan<br/>⭐⭐⭐⭐]
+        C2[DAST<br/>❌ NOT AVAILABLE<br/>CRITICAL GAP]
+        C3[IAST<br/>Contrast Assess<br/>⭐⭐⭐⭐⭐]
+        C4[SCA<br/>Contrast OSS<br/>⭐⭐⭐⭐]
+        C5[Container<br/>Container Scanning<br/>⭐⭐⭐]
+        C6[SBOM<br/>SBOM Generation<br/>⭐⭐⭐⭐]
+        C7[RASP<br/>Contrast Protect<br/>⭐⭐⭐⭐⭐<br/>ONLY OPTION]
+    end
+
+    subgraph Option1["Option 1: Snyk Primary"]
+        O1A[Snyk: 86%<br/>SAST, DAST, IAST,<br/>SCA, Container, SBOM]
+        O1B[Contrast: 14%<br/>RASP Only]
+        O1A --> O1B
+    end
+
+    subgraph Option2["Option 2: Contrast Primary"]
+        O2A[Contrast: 86%<br/>IAST, RASP, SCA,<br/>SAST, Container, SBOM]
+        O2B[Snyk: 14%<br/>DAST Only]
+        O2A --> O2B
+    end
+
+    Snyk --> Option1
+    Contrast --> Option2
+
+    S7 -.Gap Filler.-> O1B
+    C2 -.Gap Filler.-> O2B
+
+    style S7 fill:#ffcdd2,stroke:#d32f2f,stroke-width:3px
+    style C2 fill:#ffcdd2,stroke:#d32f2f,stroke-width:3px
+    style O1A fill:#c8e6c9
+    style O1B fill:#fff9c4
+    style O2A fill:#c8e6c9
+    style O2B fill:#fff9c4
+    style C7 fill:#4caf50,stroke:#2e7d32,stroke-width:3px

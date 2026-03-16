@@ -1,0 +1,19 @@
+[Unit]
+Description=vLLM Inference Server
+After=network.target nvidia-persistenced.service
+
+[Service]
+Type=simple
+User=root
+ExecStart=/opt/vllm-env/bin/python -m vllm.entrypoints.openai.api_server \
+  --model {{ vllm_model }} \
+  --host 0.0.0.0 \
+  --port {{ vllm_port }} \
+  --max-model-len {{ vllm_max_model_len }} \
+  --gpu-memory-utilization {{ vllm_gpu_memory_utilization }}
+Restart=on-failure
+RestartSec=15
+Environment=CUDA_VISIBLE_DEVICES=0
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,41 @@
+---
+- name: Ensure fabric config directory
+  file:
+    path: "{{ ansible_env.HOME }}/.config/fabric"
+    state: directory
+    mode: "0755"
+
+- name: Copy Fabric binary from CommandCenter
+  synchronize:
+    src: "{{ fabric_source_binary }}"
+    dest: "{{ ansible_env.HOME }}/bin/fabric"
+    mode: push
+  delegate_to: commandcenter
+  when: inventory_hostname != 'commandcenter'
+  ignore_errors: true
+
+- name: Set Fabric binary executable
+  file:
+    path: "{{ ansible_env.HOME }}/bin/fabric"
+    mode: "0755"
+  when: inventory_hostname != 'commandcenter'
+  ignore_errors: true
+
+- name: Sync Fabric patterns from CommandCenter
+  synchronize:
+    src: "{{ fabric_patterns_dir }}/"
+    dest: "{{ fabric_patterns_dir }}/"
+    mode: push
+    recursive: true
+  delegate_to: commandcenter
+  when: inventory_hostname != 'commandcenter'
+  ignore_errors: true
+
+- name: Sync Fabric .env from CommandCenter
+  synchronize:
+    src: "{{ fabric_env_file }}"
+    dest: "{{ fabric_env_file }}"
+    mode: push
+  delegate_to: commandcenter
+  when: inventory_hostname != 'commandcenter'
+  ignore_errors: true

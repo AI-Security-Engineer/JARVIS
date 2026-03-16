@@ -1,0 +1,10 @@
+{
+  "command": "npx",
+  "args": [
+    "-y",
+    "tsx",
+    "${JARVIS_ROOT}/cursor-docs-mcp-server/index.ts"
+  ],
+  "description": "MCP server for accessing Cursor documentation",
+  "env": {}
+}

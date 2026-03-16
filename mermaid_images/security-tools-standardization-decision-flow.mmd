@@ -1,0 +1,63 @@
+flowchart TD
+    Start([Security Tools Standardization Decision]) --> Assess[Assess Platform Capabilities]
+
+    Assess --> SnykEval{Snyk Evaluation}
+    Assess --> ContrastEval{Contrast Evaluation}
+
+    SnykEval --> SnykCoverage[Snyk Coverage: 6/7 methodologies<br/>SAST, DAST, IAST, SCA, Container, SBOM<br/>86% Coverage]
+    SnykEval --> SnykGap[Snyk Gap: RASP Missing<br/>14% - Critical for Production]
+
+    ContrastEval --> ContrastCoverage[Contrast Coverage: 6/7 methodologies<br/>IAST, RASP, SCA, SAST, Container, SBOM<br/>86% Coverage]
+    ContrastEval --> ContrastGap[Contrast Gap: DAST Missing<br/>14% - Critical for Testing]
+
+    SnykCoverage --> OptionA{Option A: Snyk Primary?}
+    ContrastCoverage --> OptionB{Option B: Contrast Primary?}
+
+    OptionA --> SnykPrimary[Snyk Primary: 86%<br/>SAST, DAST, IAST, SCA, Container, SBOM]
+    OptionA --> ContrastRASP[Contrast Secondary: 14%<br/>RASP Only - Gap Filler]
+
+    OptionB --> ContrastPrimary[Contrast Primary: 86%<br/>IAST, RASP, SCA, SAST, Container, SBOM]
+    OptionB --> SnykDAST[Snyk Secondary: 14%<br/>DAST Only - Gap Filler]
+
+    SnykPrimary --> SnykPros[Pros:<br/>✅ Better Developer Experience<br/>✅ Lower Cost<br/>✅ Latest AI-Driven DAST<br/>✅ Advanced Container Security]
+    SnykPrimary --> SnykCons[Cons:<br/>❌ Must Add Contrast for RASP<br/>❌ Lose Runtime-Aware Prioritization<br/>❌ Two Platforms to Manage]
+
+    ContrastRASP --> ResultA[Result: 100% Coverage<br/>Snyk 86% + Contrast 14%]
+
+    ContrastPrimary --> ContrastPros[Pros:<br/>✅ Runtime-Aware Prioritization<br/>✅ Unified Platform<br/>✅ RASP Included<br/>✅ Higher Market Score]
+    ContrastPrimary --> ContrastCons[Cons:<br/>❌ Must Add Snyk for DAST<br/>❌ Less Developer-Friendly<br/>❌ Higher Cost]
+
+    SnykDAST --> ResultB[Result: 100% Coverage<br/>Contrast 86% + Snyk 14%]
+
+    SnykPros --> Decision{Decision Criteria}
+    SnykCons --> Decision
+    ContrastPros --> Decision
+    ContrastCons --> Decision
+
+    Decision --> DevExp{Developer Experience Priority?}
+    Decision --> Cost{Cost Priority?}
+    Decision --> Unified{Unified Platform Priority?}
+    Decision --> Runtime{Runtime-Aware Priority?}
+
+    DevExp -->|Yes| RecommendSnyk[Recommend: Snyk Primary 86%<br/>+ Contrast RASP 14%]
+    Cost -->|Yes| RecommendSnyk
+    Unified -->|Yes| RecommendContrast[Recommend: Contrast Primary 86%<br/>+ Snyk DAST 14%]
+    Runtime -->|Yes| RecommendContrast
+
+    RecommendSnyk --> FinalA[Final: Snyk Primary + Contrast RASP]
+    RecommendContrast --> FinalB[Final: Contrast Primary + Snyk DAST]
+
+    ResultA --> FinalA
+    ResultB --> FinalB
+
+    FinalA --> End([Standardization Complete])
+    FinalB --> End
+
+    style Start fill:#e1f5ff
+    style End fill:#c8e6c9
+    style SnykPrimary fill:#fff9c4
+    style ContrastPrimary fill:#fff9c4
+    style RecommendSnyk fill:#c8e6c9
+    style RecommendContrast fill:#c8e6c9
+    style SnykGap fill:#ffcdd2
+    style ContrastGap fill:#ffcdd2

@@ -1,0 +1,266 @@
+{
+  "timestamp": "2026-02-06T03:15:19.563070Z",
+  "source": "QuickBase table bfd7g2jar, field 14 = 'In Progress'",
+  "total_from_qb": 67,
+  "unique_names": 64,
+  "created": [],
+  "failed": [
+    {
+      "record_id": 70,
+      "name": "Web Center Admin v4.1.1.1"
+    },
+    {
+      "record_id": 87,
+      "name": "Example Security Evaluation"
+    },
+    {
+      "record_id": 105,
+      "name": "Causata Real Time Pilot"
+    },
+    {
+      "record_id": 107,
+      "name": "USP Server"
+    },
+    {
+      "record_id": 120,
+      "name": "SDP 1.2.0.1"
+    },
+    {
+      "record_id": 254,
+      "name": "USPAdmin"
+    },
+    {
+      "record_id": 327,
+      "name": "IN2passslave"
+    },
+    {
+      "record_id": 1024,
+      "name": "Admin Platform"
+    },
+    {
+      "record_id": 1052,
+      "name": "USP"
+    },
+    {
+      "record_id": 1056,
+      "name": "Cross-Sell"
+    },
+    {
+      "record_id": 1070,
+      "name": "Campaign Manager"
+    },
+    {
+      "record_id": 1078,
+      "name": "Purchase Rewards v3.1"
+    },
+    {
+      "record_id": 1111,
+      "name": "BPUI 3.3.0"
+    },
+    {
+      "record_id": 1115,
+      "name": "BPS 3.4.0"
+    },
+    {
+      "record_id": 1159,
+      "name": "IN2PhoenixXM v2.9.0"
+    },
+    {
+      "record_id": 1407,
+      "name": "IN2OSICoreAPI 1.1.0"
+    },
+    {
+      "record_id": 1437,
+      "name": "IN2OSICoreAPI v1.0.1"
+    },
+    {
+      "record_id": 1441,
+      "name": "Apigee Dev Portal"
+    },
+    {
+      "record_id": 1537,
+      "name": "Online Forms"
+    },
+    {
+      "record_id": 1651,
+      "name": "LeapFrog"
+    },
+    {
+      "record_id": 1687,
+      "name": "FISScoreCard"
+    },
+    {
+      "record_id": 1819,
+      "name": "PFM"
+    },
+    {
+      "record_id": 1886,
+      "name": "GoGreen Rewards"
+    },
+    {
+      "record_id": 1926,
+      "name": "ONB Mortage SSO"
+    },
+    {
+      "record_id": 2091,
+      "name": "Business Banking Payments"
+    },
+    {
+      "record_id": 2211,
+      "name": "Custom Batch Importer"
+    },
+    {
+      "record_id": 2464,
+      "name": "Online Statement Broker"
+    },
+    {
+      "record_id": 2502,
+      "name": "IN2XPapex"
+    },
+    {
+      "record_id": 2576,
+      "name": "Custom Offers"
+    },
+    {
+      "record_id": 2684,
+      "name": "FMIS"
+    },
+    {
+      "record_id": 3463,
+      "name": "Epoxy-GCP"
+    },
+    {
+      "record_id": 3583,
+      "name": "PS Skip Pay"
+    },
+    {
+      "record_id": 3647,
+      "name": "PMC-PaymentCenter"
+    },
+    {
+      "record_id": 3683,
+      "name": "APX-authentication-service"
+    },
+    {
+      "record_id": 3684,
+      "name": "APX-users-service"
+    },
+    {
+      "record_id": 3685,
+      "name": "APX-client-registration-service"
+    },
+    {
+      "record_id": 3686,
+      "name": "APX-authorization-service"
+    },
+    {
+      "record_id": 3695,
+      "name": "COOP Card Management"
+    },
+    {
+      "record_id": 3866,
+      "name": "Admin Platform On-prem"
+    },
+    {
+      "record_id": 3907,
+      "name": "IN2symitar"
+    },
+    {
+      "record_id": 4199,
+      "name": "Rank Updater - platform upgrade & make methodName configurable"
+    },
+    {
+      "record_id": 4391,
+      "name": "Crypto Currency Shared Services"
+    },
+    {
+      "record_id": 5153,
+      "name": "CRD-cards-web 3.9.1"
+    },
+    {
+      "record_id": 5219,
+      "name": "Financial Wellness"
+    },
+    {
+      "record_id": 5451,
+      "name": "COMM-fis-codeconnect-events-listener 1.1.0"
+    },
+    {
+      "record_id": 6061,
+      "name": "FES"
+    },
+    {
+      "record_id": 6155,
+      "name": "CentOS to RockyOS Migration - Multiple Services"
+    },
+    {
+      "record_id": 6576,
+      "name": "APXB-Disclosures Service"
+    },
+    {
+      "record_id": 6633,
+      "name": "BPS 7.5.0-x March 2025"
+    },
+    {
+      "record_id": 6962,
+      "name": "dbk-ts-pipeline-nacha-transfers-extract"
+    },
+    {
+      "record_id": 7055,
+      "name": "ApplicationAlerts"
+    },
+    {
+      "record_id": 7056,
+      "name": "AccountBalance"
+    },
+    {
+      "record_id": 7057,
+      "name": "Mobilecard Mgmt"
+    },
+    {
+      "record_id": 7058,
+      "name": "DynamicMiddleware"
+    },
+    {
+      "record_id": 7059,
+      "name": "CustomWires"
+    },
+    {
+      "record_id": 7191,
+      "name": "TEMPLATE"
+    },
+    {
+      "record_id": 7225,
+      "name": "IN2keystone"
+    },
+    {
+      "record_id": 7291,
+      "name": "PS RealTimeDepositsService"
+    },
+    {
+      "record_id": 7311,
+      "name": "Dynamic Forms Automation_Redis changes"
+    },
+    {
+      "record_id": 7405,
+      "name": "SSO-API"
+    },
+    {
+      "record_id": 7410,
+      "name": "First Time Login"
+    },
+    {
+      "record_id": 7487,
+      "name": "test"
+    },
+    {
+      "record_id": 7489,
+      "name": "Document Mager"
+    },
+    {
+      "record_id": 7531,
+      "name": "Minervaci - Backend release"
+    }
+  ],
+  "skipped": []
+}

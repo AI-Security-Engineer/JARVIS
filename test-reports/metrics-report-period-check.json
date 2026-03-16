@@ -1,0 +1,91 @@
+{
+  "organization_name": "DFH",
+  "assessment_date": "2026-02-01T00:00:00Z",
+  "total_repos": 47,
+  "repo_metrics": [],
+  "aggregate_dora": {
+    "deployment_pass_rate": {
+      "min": 100.0,
+      "max": 100.0,
+      "avg": 100.0,
+      "median": 100.0,
+      "p90": 100.0
+    },
+    "critical_mttr_days": {
+      "min": 0,
+      "max": 0,
+      "avg": 0,
+      "median": 0,
+      "p90": 0
+    },
+    "security_regression_rate": {
+      "min": 0.0,
+      "max": 0.0,
+      "avg": 0.0,
+      "median": 0.0,
+      "p90": 0.0
+    },
+    "incident_response_hours": {
+      "min": 0,
+      "max": 0,
+      "avg": 0,
+      "median": 0,
+      "p90": 0
+    },
+    "repos_analyzed": 10,
+    "overall_maturity": "unknown"
+  },
+  "aggregate_security": {
+    "vulnerabilities": {
+      "critical": 37,
+      "high": 278,
+      "medium": 269,
+      "low": 2,
+      "total": 586
+    },
+    "overall_score": {
+      "avg": 40.9,
+      "min": 15.999999999999998,
+      "max": 63.0,
+      "median": 42.0
+    },
+    "repos_analyzed": 10
+  },
+  "aggregate_compliance": null,
+  "high_risk_repos": [
+    "semgrep",
+    "dfh-digital-insight/dbk-ts-pipeline-batch-importer",
+    "trivy",
+    "dfh-digital-insight/dbk-cbs2",
+    "dfh-digital-insight/dbk-niis-c-jha-symitar-symxchange",
+    "dfh-digital-insight-digital-banking"
+  ],
+  "top_vulnerabilities": [
+    {
+      "type": "CWE-79",
+      "name": "Cross-Site Scripting (XSS)",
+      "count": 0,
+      "severity": "HIGH"
+    },
+    {
+      "type": "CWE-89",
+      "name": "SQL Injection",
+      "count": 0,
+      "severity": "CRITICAL"
+    },
+    {
+      "type": "CVE-2024-*",
+      "name": "Dependency Vulnerabilities",
+      "count": 0,
+      "severity": "HIGH"
+    }
+  ],
+  "portfolio_dashboard": {
+    "total_projects": 47,
+    "projects_with_metrics": 10,
+    "coverage_percentage": 21.27659574468085,
+    "high_risk_count": 6,
+    "assessment_date": "2026-02-13T12:37:32.318538Z",
+    "dora_maturity": "unknown"
+  }
+}

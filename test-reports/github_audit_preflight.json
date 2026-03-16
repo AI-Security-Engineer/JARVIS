@@ -1,0 +1,92 @@
+{
+  "timestamp": "2026-02-12T06:03:59.386504Z",
+  "component": "github_audit_preflight",
+  "status": "fail",
+  "required_failed": [
+    "credentials"
+  ],
+  "recommended_gaps": [],
+  "checks": [
+    {
+      "name": "credentials",
+      "required": true,
+      "passed": false,
+      "details": {
+        "github_token_present": false,
+        "atlassian_publish_ready": false
+      }
+    },
+    {
+      "name": "tool_dependencies",
+      "required": true,
+      "passed": true,
+      "details": {
+        "required_tools": [
+          "semgrep",
+          "trivy",
+          "osv-scanner",
+          "syft"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "recommended_tools",
+      "required": false,
+      "passed": true,
+      "details": {
+        "recommended_tools": [
+          "grype",
+          "gitleaks",
+          "checkov",
+          "hadolint"
+        ],
+        "missing": [],
+        "needs_sudo": [],
+        "note": "Not required but enables extended scanning and correlation"
+      }
+    },
+    {
+      "name": "sudo_environment",
+      "required": false,
+      "passed": true,
+      "details": {
+        "sudo_available": true,
+        "passwordless_sudo": false,
+        "sudo_mode": "auto"
+      }
+    },
+    {
+      "name": "ecr_database",
+      "required": true,
+      "passed": true,
+      "details": {
+        "path": "/home/jarvis/Cursor_Projects/JARVIS/data/ecr.db",
+        "exists": true,
+        "parent_writable": true
+      }
+    },
+    {
+      "name": "schema_file",
+      "required": true,
+      "passed": true,
+      "details": {
+        "path": "/home/jarvis/Cursor_Projects/JARVIS/schemas/github_audit_evidence.schema.json",
+        "exists": true
+      }
+    },
+    {
+      "name": "log_directories",
+      "required": true,
+      "passed": true,
+      "details": {
+        "dirs": [
+          "/home/jarvis/Cursor_Projects/JARVIS/Shared-Outputs/logs/operations",
+          "/home/jarvis/Cursor_Projects/JARVIS/Shared-Outputs/logs/errors",
+          "/home/jarvis/Cursor_Projects/JARVIS/Shared-Outputs/logs/audit"
+        ],
+        "writable": true
+      }
+    }
+  ]
+}

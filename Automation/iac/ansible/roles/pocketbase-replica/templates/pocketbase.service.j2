@@ -1,0 +1,12 @@
+[Unit]
+Description=PocketBase Replica (JARVIS Knowledge)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart={{ pocketbase_replica_dir }}/pocketbase serve --http {{ pocketbase_replica_bind }} --dir {{ pocketbase_replica_data }}
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

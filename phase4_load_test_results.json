@@ -1,0 +1,16 @@
+{
+  "scenario": "Scenario F: Cross-Server Workflow",
+  "total_requests": 39,
+  "successful_requests": 38,
+  "failed_requests": 1,
+  "avg_response_ms": 1358.8166299619172,
+  "p50_response_ms": 1409.3265533447266,
+  "p95_response_ms": 2116.126537322998,
+  "p99_response_ms": 2304.504156112671,
+  "cache_hits": 30,
+  "cache_misses": 102,
+  "rate_limit_rejections": 1,
+  "circuit_breaker_trips": 0,
+  "duration_seconds": 16.937108039855957,
+  "timestamp": "2025-12-03T22:00:25.515123"
+}

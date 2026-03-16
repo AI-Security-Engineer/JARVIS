@@ -1,0 +1,268 @@
+{
+  "version": "1.0.0",
+  "created": "2026-01-15",
+  "description": "JARVIS Tool Taxonomy for Tool Search Integration",
+  "always_loaded_tools": [
+    "jarvis_read_file",
+    "jarvis_write_file",
+    "jarvis_get_current_time",
+    "jarvis_list_directory",
+    "jarvis_web_search"
+  ],
+  "tool_categories": {
+    "core": {
+      "description": "Essential tools loaded at startup for basic operations",
+      "defer_loading": false,
+      "tools": [
+        "jarvis_read_file",
+        "jarvis_write_file",
+        "jarvis_get_current_time",
+        "jarvis_list_directory",
+        "jarvis_web_search"
+      ],
+      "plane": "control"
+    },
+    "documentation": {
+      "description": "Documentation creation, conversion, and analysis tools",
+      "defer_loading": true,
+      "priority": "high",
+      "keywords": ["document", "documentation", "report", "generate", "create", "write", "markdown", "word", "mermaid", "diagram"],
+      "tools": [
+        "jarvis_create_compliant_documentation",
+        "jarvis_generate_mermaid_diagram",
+        "jarvis_convert_to_word",
+        "jarvis_analyze_documentation",
+        "jarvis_write_documentation"
+      ],
+      "plane": "knowledge"
+    },
+    "security": {
+      "description": "Security scanning, vulnerability detection, and security review tools",
+      "defer_loading": true,
+      "priority": "high",
+      "keywords": ["security", "vulnerability", "scan", "audit", "compliance", "contrast", "bigquery", "security events"],
+      "tools": [
+        "jarvis_contrast_route_coverage_by_name_latest",
+        "jarvis_contrast_route_coverage_by_name_metadata",
+        "jarvis_contrast_route_coverage_by_id_latest",
+        "jarvis_contrast_route_coverage_by_id_metadata",
+        "jarvis_contrast_vulns_by_app_latest",
+        "jarvis_contrast_vulns_by_app_metadata",
+        "jarvis_query_bigquery_security_events",
+        "jarvis_correlate_security_data",
+        "jarvis_generate_enhanced_security_report",
+        "jarvis_unified_security_review",
+        "jarvis_correlate_security_findings",
+        "jarvis_generate_multi_tool_report",
+        "jarvis_assess_github_repos_from_emails",
+        "jarvis_github_audit_remediation"
+      ],
+      "plane": "execution"
+    },
+    "compliance": {
+      "description": "Compliance validation, evidence management, and control tracking tools",
+      "defer_loading": true,
+      "priority": "high",
+      "keywords": ["compliance", "evidence", "control", "nist", "ffiec", "pci", "ecr", "validation", "score", "drift"],
+      "tools": [
+        "jarvis_ecr_register_evidence",
+        "jarvis_ecr_query_evidence",
+        "jarvis_control_validate",
+        "jarvis_control_get_state",
+        "jarvis_compliance_score",
+        "jarvis_drift_detect",
+        "jarvis_evidence_trace"
+      ],
+      "plane": "control"
+    },
+    "integration_jira": {
+      "description": "Jira issue management and tracking tools",
+      "defer_loading": true,
+      "priority": "medium",
+      "keywords": ["jira", "issue", "ticket", "bug", "task", "story", "create", "search", "update"],
+      "tools": [
+        "jarvis_jira_create_issue",
+        "jarvis_jira_search_issues",
+        "jarvis_jira_update_issue",
+        "jarvis_gen_jira_security_report"
+      ],
+      "plane": "remediation"
+    },
+    "integration_confluence": {
+      "description": "Confluence page management and content tools",
+      "defer_loading": true,
+      "priority": "medium",
+      "keywords": ["confluence", "page", "wiki", "documentation", "create", "search", "comment"],
+      "tools": [
+        "jarvis_confluence_create_page",
+        "jarvis_confluence_search_pages",
+        "jarvis_confluence_add_comment",
+        "jarvis_extract_confluence_page"
+      ],
+      "plane": "knowledge"
+    },
+    "integration_github": {
+      "description": "GitHub repository and code management tools",
+      "defer_loading": true,
+      "priority": "medium",
+      "keywords": ["github", "repository", "repo", "code", "pull request", "issue", "security", "advisory"],
+      "tools": [
+        "jarvis_github_list_repositories",
+        "jarvis_github_create_issue",
+        "jarvis_github_search_code",
+        "jarvis_github_security_advisories",
+        "jarvis_github_create_pull_request"
+      ],
+      "plane": "execution"
+    },
+    "integration_slack": {
+      "description": "Slack messaging and channel management tools",
+      "defer_loading": true,
+      "priority": "low",
+      "keywords": ["slack", "message", "channel", "send", "search", "user"],
+      "tools": [
+        "jarvis_slack_search_messages",
+        "jarvis_slack_send_message",
+        "jarvis_slack_list_channels",
+        "jarvis_slack_get_user_info"
+      ],
+      "plane": "knowledge"
+    },
+    "pai_fabric": {
+      "description": "PAI (Personal AI Infrastructure) and Fabric pattern tools",
+      "defer_loading": true,
+      "priority": "medium",
+      "keywords": ["pai", "fabric", "pattern", "agent", "context", "execute", "query", "cursor"],
+      "tools": [
+        "jarvis_pai_query_ai",
+        "jarvis_pai_manage_context",
+        "jarvis_pai_manage_agent",
+        "jarvis_pai_list_hosts",
+        "jarvis_fabric_execute_pattern",
+        "jarvis_fabric_list_patterns",
+        "jarvis_fabric_validate_pattern",
+        "jarvis_execute_fabric_pattern_cursor",
+        "jarvis_query_pai_cursor",
+        "jarvis_fabric_pai_cursor_workflow",
+        "jarvis_search_patterns",
+        "jarvis_list_patterns_by_category"
+      ],
+      "plane": "execution"
+    },
+    "agent_management": {
+      "description": "Agent creation, handoff, and tracking tools",
+      "defer_loading": true,
+      "priority": "medium",
+      "keywords": ["agent", "handoff", "context", "deliverable", "track", "status", "create"],
+      "tools": [
+        "jarvis_create_agent",
+        "jarvis_create_agent_context",
+        "jarvis_handoff_to_agent",
+        "jarvis_receive_agent_deliverable",
+        "jarvis_track_agent_status"
+      ],
+      "plane": "control"
+    },
+    "project_management": {
+      "description": "Project creation, classification, and GitHub repository management",
+      "defer_loading": true,
+      "priority": "low",
+      "keywords": ["project", "create", "classify", "github", "repository", "manage"],
+      "tools": [
+        "jarvis_create_project",
+        "jarvis_classify_projects",
+        "jarvis_classify_new_project",
+        "jarvis_manage_github_repos"
+      ],
+      "plane": "control"
+    },
+    "quickbase": {
+      "description": "QuickBase database query and record management tools",
+      "defer_loading": true,
+      "priority": "low",
+      "keywords": ["quickbase", "database", "query", "record", "create", "update", "schema"],
+      "tools": [
+        "jarvis_quickbase_parse_url",
+        "jarvis_quickbase_query_records",
+        "jarvis_quickbase_get_record",
+        "jarvis_quickbase_create_record",
+        "jarvis_quickbase_update_record",
+        "jarvis_quickbase_get_table_schema"
+      ],
+      "plane": "execution"
+    },
+    "browser_automation": {
+      "description": "Browser automation and web interaction tools",
+      "defer_loading": true,
+      "priority": "low",
+      "keywords": ["browser", "automation", "screenshot", "navigate", "click", "interact", "extract"],
+      "tools": [
+        "jarvis_browse_page",
+        "jarvis_browser_screenshot",
+        "jarvis_browser_interact",
+        "jarvis_browser_automation",
+        "jarvis_extract_confluence_page"
+      ],
+      "plane": "execution"
+    },
+    "tcrei": {
+      "description": "TCREI (Technical Configuration Review and Explanation Interface) tools",
+      "defer_loading": true,
+      "priority": "low",
+      "keywords": ["settings", "configuration", "cursor", "mcp", "analyze", "recommend", "explain"],
+      "tools": [
+        "jarvis_analyze_local_settings",
+        "jarvis_recommend_settings",
+        "jarvis_explain_setting",
+        "jarvis_review_cursor_settings"
+      ],
+      "plane": "control"
+    },
+    "utilities": {
+      "description": "Utility tools for time, search, and system access",
+      "defer_loading": false,
+      "priority": "high",
+      "keywords": ["time", "search", "cursor", "dashboard", "chat", "history", "models"],
+      "tools": [
+        "jarvis_get_current_time",
+        "jarvis_web_search",
+        "jarvis_search_cursor_docs",
+        "jarvis_get_cursor_settings",
+        "jarvis_access_cursor_dashboard",
+        "jarvis_access_chat_history",
+        "jarvis_list_available_models",
+        "jarvis_search_microsoft_docs",
+        "jarvis_search_documentation",
+        "jarvis_suggest_query"
+      ],
+      "plane": "control"
+    },
+    "risk_management": {
+      "description": "Risk register and risk management tools",
+      "defer_loading": true,
+      "priority": "medium",
+      "keywords": ["risk", "register", "update", "severity", "mitigation"],
+      "tools": [
+        "jarvis_update_risk_register"
+      ],
+      "plane": "control"
+    },
+    "packaging": {
+      "description": "MCP server packaging and migration tools",
+      "defer_loading": true,
+      "priority": "low",
+      "keywords": ["package", "mcp", "server", "migration", "export"],
+      "tools": [
+        "jarvis_package_mcp_servers"
+      ],
+      "plane": "control"
+    }
+  },
+  "tool_metadata": {
+    "total_tools": 92,
+    "always_loaded_count": 5,
+    "deferred_count": 87,
+    "categories_count": 16,
+    "last_updated": "2026-01-15"
+  }
+}

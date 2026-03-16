@@ -1,0 +1,23 @@
+# JARVIS Docker Ignore — LEAN BUILD
+# Whitelist only what the Dockerfile COPYs
+
+*
+
+!pyproject.toml
+!uv.lock
+!.cursorrules
+!CLAUDE.md
+
+!Automation/
+!jarvis-common/
+!jarvis-mcp-server/
+!config/
+
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/node_modules/
+**/.ruff_cache/
+**/.mypy_cache/
+**/.pytest_cache/
+**/*.egg-info/

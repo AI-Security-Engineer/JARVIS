@@ -1,0 +1,45 @@
+---
+- name: Ensure ~/.ssh directory exists
+  file:
+    path: "{{ ansible_env.HOME }}/.ssh"
+    state: directory
+    mode: "0700"
+
+- name: Deploy JARVIS cluster SSH key
+  authorized_key:
+    user: "{{ ansible_user }}"
+    key: "{{ jarvis_cluster_key }}"
+    state: present
+
+- name: Create ~/bin directory for user-space tools
+  file:
+    path: "{{ user_bin_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Ensure ~/bin is in PATH via .bashrc
+  lineinfile:
+    path: "{{ ansible_env.HOME }}/.bashrc"
+    line: 'export PATH="$HOME/bin:$HOME/.local/bin:$PATH"'
+    regexp: 'export PATH="\$HOME/bin'
+    state: present
+
+- name: Ensure ~/.local/bin exists
+  file:
+    path: "{{ user_local_bin }}"
+    state: directory
+    mode: "0755"
+
+- name: Set timezone to Pacific/Honolulu
+  become: true
+  timezone:
+    name: Pacific/Honolulu
+  when: has_sudo | default(true)
+  ignore_errors: true
+
+- name: Enable lingering for systemd user services
+  command: loginctl enable-linger {{ ansible_user }}
+  become: true
+  when: has_sudo | default(true)
+  changed_when: false
+  ignore_errors: true

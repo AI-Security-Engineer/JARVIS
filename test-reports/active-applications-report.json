@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-02-03T18:48:49.483603Z",
+  "sources": {
+    "github_audit_evidence": {
+      "total_repositories": 9018,
+      "active_repositories": 4390,
+      "archived_repositories": 4628,
+      "organizations": 26,
+      "assessment_date": "2026-01-05T00:00:00Z"
+    },
+    "contrast": "unavailable (auth or API error)",
+    "quickbase_projects": {
+      "table": "bfd7g2jar",
+      "records_in_sample": 6601,
+      "in_progress": 68
+    }
+  },
+  "summary": {
+    "github_active_repositories": 4390,
+    "github_total_repositories": 9018,
+    "github_archived_repositories": 4628,
+    "contrast_total_applications": null,
+    "quickbase_records_sampled": 6601,
+    "quickbase_in_progress": 68
+  }
+}

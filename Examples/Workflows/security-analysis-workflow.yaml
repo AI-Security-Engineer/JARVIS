@@ -1,0 +1,115 @@
+# Security Analysis Workflow
+# Complete workflow for analyzing security incidents
+
+name: security-incident-analysis
+version: 1.0
+author: augustine
+created: 2026-01-06
+description: Analyze security incidents and create comprehensive findings
+
+# Workflow inputs
+inputs:
+  - name: incident_data
+    type: text
+    required: true
+    description: Security alert or incident details
+
+  - name: severity_override
+    type: string
+    required: false
+    description: Override severity assessment
+
+# Workflow steps
+steps:
+  - name: load_context
+    description: Load security context
+    action: load_pai_context
+    context_files:
+      - Work/domains/security/threat-intel.md
+      - Work/domains/security/procedures.md
+      - Work/projects/current/security-context.md
+
+  - name: load_agent
+    description: Load security analyst agent
+    action: load_pai_agent
+    agent: security-analyst
+
+  - name: triage_incident
+    description: Initial triage and severity assessment
+    action: execute_fabric_pattern
+    pattern: analyze_threat_report
+    input: ${inputs.incident_data}
+    agent: ${steps.load_agent.agent}
+    context: ${steps.load_context.context}
+    tool: jarvis_fabric_pai_cursor_workflow
+
+  - name: extract_iocs
+    description: Extract indicators of compromise
+    action: execute_fabric_pattern
+    pattern: extract_patterns
+    input: ${steps.triage_incident.output}
+    tool: jarvis_execute_fabric_pattern_cursor
+
+  - name: create_finding
+    description: Create formal security finding
+    action: execute_fabric_pattern
+    pattern: create_report_finding
+    input: ${steps.triage_incident.output}
+    agent: security-analyst
+    tool: jarvis_execute_fabric_pattern_cursor
+
+  - name: improve_finding
+    description: Improve finding quality
+    action: execute_fabric_pattern
+    pattern: improve_report_finding
+    input: ${steps.create_finding.output}
+    tool: jarvis_execute_fabric_pattern_cursor
+
+  - name: final_polish
+    description: Final writing polish
+    action: execute_fabric_pattern
+    pattern: improve_writing
+    input: ${steps.improve_finding.output}
+    tool: jarvis_execute_fabric_pattern_cursor
+
+# Workflow outputs
+outputs:
+  - name: triage_result
+    source: ${steps.triage_incident.output}
+    description: Initial triage assessment
+
+  - name: iocs
+    source: ${steps.extract_iocs.output}
+    description: Extracted IOCs
+
+  - name: final_finding
+    source: ${steps.final_polish.output}
+    description: Polished security finding
+
+  - name: severity
+    source: ${inputs.severity_override} || ${steps.triage_incident.output.severity}
+    description: Final severity level
+
+# Error handling
+error_handling:
+  on_failure:
+    - log_error
+    - notify_user
+    - save_partial_results
+
+  retry_policy:
+    max_retries: 3
+    retry_delay: 5s
+
+# Metadata
+metadata:
+  tags:
+    - security
+    - incident-response
+    - threat-analysis
+
+  estimated_time: 5-10 minutes
+
+  success_rate: 95%
+
+  last_updated: 2026-01-06

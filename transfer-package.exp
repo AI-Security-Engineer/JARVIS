@@ -1,0 +1,18 @@
+#!/usr/bin/expect -f
+
+set timeout 30
+set password "This is my TGG password."
+
+spawn scp -o StrictHostKeyChecking=no /home/augustine/Cursor_Projects/JARVIS/mcp-servers-package.tar.gz tgg@192.168.1.248:/home/tgg/AI_Projects/
+
+expect {
+    "password:" {
+        send "$password\r"
+        exp_continue
+    }
+    "yes/no" {
+        send "yes\r"
+        exp_continue
+    }
+    eof
+}

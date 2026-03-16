@@ -1,0 +1,86 @@
+{
+  "timestamp": "2026-01-08T23:35:37.402153",
+  "total_test_cases": 23,
+  "coverage_by_category": {
+    "Process Documentation": {
+      "total": 4,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "coverage_percent": 0.0
+    },
+    "Code Analysis": {
+      "total": 3,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "coverage_percent": 0.0
+    },
+    "MCP Tool Data Ingestion": {
+      "total": 3,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "coverage_percent": 0.0
+    },
+    "Inference Based on Wisdom/Knowledge": {
+      "total": 3,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "coverage_percent": 0.0
+    },
+    "Top 10 Common Use Cases": {
+      "total": 10,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "coverage_percent": 0.0
+    }
+  },
+  "coverage_by_phase": {
+    "Unknown Phase": {
+      "total": 23,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "coverage_percent": 0.0
+    }
+  },
+  "overall_coverage": 0.0,
+  "executed_tests": 0,
+  "passed_tests": 0,
+  "failed_tests": 0,
+  "skipped_tests": 0,
+  "coverage_gaps": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "2.1",
+    "2.2",
+    "2.3",
+    "3.1",
+    "3.2",
+    "3.3",
+    "4.1",
+    "4.2",
+    "4.3",
+    "5.1",
+    "5.10",
+    "5.2",
+    "5.3",
+    "5.4",
+    "5.5",
+    "5.6",
+    "5.7",
+    "5.8",
+    "5.9"
+  ]
+}

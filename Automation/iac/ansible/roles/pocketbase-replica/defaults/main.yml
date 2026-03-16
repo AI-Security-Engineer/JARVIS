@@ -1,0 +1,8 @@
+---
+pocketbase_version: "0.25.9"
+pocketbase_replica_dir: "{{ ansible_env.HOME }}/pocketbase"
+pocketbase_replica_data: "{{ ansible_env.HOME }}/pocketbase/data"
+pocketbase_replica_bind: "0.0.0.0:8090"
+cc_pocketbase_data: /var/lib/pocketbase/
+cc_host: 10.20.30.207
+sync_interval: "*/30 * * * *"

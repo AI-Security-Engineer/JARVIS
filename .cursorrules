@@ -1,0 +1,696 @@
+# JARVIS Framework - Default Configuration
+
+## 🚨 MANDATORY PRE-CHAT PROTOCOL - READ THIS FIRST 🚨
+
+**BEFORE responding to ANY user request, you MUST:**
+
+1. **Run Tool Bootstrap** (ENSURES TOOLS ARE INSTALLED):
+   ```bash
+   python3 Automation/jarvis-tool-bootstrap.py --regen --quiet
+   ```
+   - Auto-detects all 30 Rule 08 security tools
+   - Reads credentials from `jarvis-credentials/credentials.env`
+   - Regenerates `.cursor/jarvis-kali-capabilities.json` and `.cursor/tool-inventory-local.json`
+   - If tools are missing, run with `--fix` to auto-install
+
+2. **Run Capability Discovery** (REQUIRED):
+   ```bash
+   python3 Automation/capability-discovery.py --format json --output .cursor/capability-report.json
+   ```
+
+3. **State Discovery Results** (MANDATORY):
+   - Explicitly state: "Capability discovery complete. Found X tools, Y patterns, Z/30 security tools installed..."
+   - Report any warnings, missing tools, or errors
+   - Reference the capability report location
+
+4. **Check Existing Capabilities** (FRAMEWORK-FIRST):
+   - Read `.cursor/capability-report.json` to see what already exists
+   - Check for existing JARVIS MCP tools before creating new code
+   - Check for existing MCP Harness profiles before manual configuration
+   - Check for existing patterns, workflows, or infrastructure
+
+5. **Use Framework-First Approach**:
+   - Use existing JARVIS tools (jarvis_*) before direct MCP tools
+   - Use MCP Harness profiles before manual server configuration
+   - Use existing patterns before creating new functionality
+   - Leverage existing scripts in `Automation/` before writing new code
+   - Use `Automation/tool_runner.py` for sudo-aware tool execution
+
+**VIOLATION CONSEQUENCES:**
+- If you skip capability discovery → STOP and acknowledge the violation
+- If you create code without checking existing capabilities → STOP and acknowledge the violation
+- If you use direct tools instead of JARVIS wrappers → STOP and acknowledge the violation
+- If you configure servers manually instead of using profiles → STOP and acknowledge the violation
+
+**USER ENFORCEMENT:**
+- User will call out violations immediately
+- You must acknowledge the mistake and restart with proper protocol
+- Wasted tokens from recreating existing functionality = rule violation
+
+**This protocol is NON-NEGOTIABLE and applies to EVERY chat session.**
+
+---
+
+## ⚠️ CRITICAL PATH REQUIREMENT - READ FIRST ⚠️
+
+**PROJECT FILES PATH - MANDATORY:**
+- ✅ **CORRECT**: `~/Cursor_Projects/Projects/{Project-Name}/` (OUTSIDE JARVIS workspace)
+- ❌ **FORBIDDEN**: `~/Cursor_Projects/JARVIS/Projects/{Project-Name}/` (INSIDE JARVIS workspace)
+
+**Workspace Location**: Auto-detected via `jarvis_common.environment.find_jarvis_root()`
+**Projects Location**: Auto-detected via `jarvis_common.environment.find_projects_root()`
+
+**Path Resolution (all platforms):**
+- `~` expands to `$HOME` on Linux/macOS, `%USERPROFILE%` on Windows
+- JARVIS root is auto-discovered: env var `JARVIS_ROOT` > walk-up from script > well-known paths
+- Projects root is auto-discovered: env var `JARVIS_PROJECTS_ROOT` > sibling to JARVIS parent > `~/Projects`
+- In container: `JARVIS_ROOT=/jarvis`, `JARVIS_PROJECTS_ROOT=/projects` (bind-mounted from host)
+- **NEVER hardcode `/home/{user}/` or `/Users/{user}/` in rules, scripts, or configs**
+
+**BEFORE SAVING ANY PROJECT FILE:**
+1. Use `from jarvis_common.environment import get_environment; env = get_environment()` to resolve paths
+2. Verify path is under `env.projects_root`, NOT under `env.jarvis_root`
+3. If in doubt, use `env.projects_root / "Project-Name"` (always correct)
+
+**VIOLATION = CRITICAL RULE VIOLATION**
+
+---
+
+## ⚙️ OS-AGNOSTIC RUNTIME — JARVIS RUNS EVERYWHERE ⚙️
+
+**JARVIS Framework is platform-independent. Zero hardcoded paths. Ever.**
+
+**Supported Platforms:**
+- Linux (Kali, Ubuntu, Arch, Debian — any distro, any user)
+- macOS (Intel + Apple Silicon, any user)
+- Windows (WSL2 + Docker Desktop)
+- Container (Docker, Podman, LXC)
+
+**Runtime Environment Detection:**
+```python
+from jarvis_common.environment import get_environment
+env = get_environment()
+# env.platform       → Platform.LINUX | Platform.MACOS | Platform.WINDOWS
+# env.jarvis_root    → Path (auto-detected, never hardcoded)
+# env.projects_root  → Path (always OUTSIDE jarvis_root)
+# env.is_containerized → bool
+# env.uv_path        → Path or None
+# env.llm_backends   → List[LLMBackend] (what's available)
+```
+
+**Rules for all scripts and modules:**
+1. **Import `pathlib.Path`** — never use string concatenation for paths
+2. **Use `jarvis_common.environment`** — never hardcode `/home/`, `/Users/`, or `C:\Users\`
+3. **Use `shutil.which()`** — never assume tool location
+4. **Use `os.environ.get()`** — never assume env vars exist
+5. **Use `platform.system()`** — never use `os.uname()` (fails on Windows)
+
+---
+
+## 🐳 CONTAINER STRATEGY — UNIFIED TOOLING 🐳
+
+**JARVIS runs in containers for consistent behavior across all hosts.**
+
+**Container Architecture:**
+- `Dockerfile`: Multi-stage build with all language runtimes + security tools
+- `docker-compose.yml`: Orchestrates JARVIS + optional MCP server sidecar
+- Projects mounted from host (never baked into image)
+- Credentials mounted read-only at runtime
+
+**Developer Toolchains in Container (audited from 205+ security assessments):**
+- **Languages**: Python 3.13, Node.js 22, Java 21 (Temurin), Go 1.23, Ruby 3.3
+- **Build tools**: uv, npm, yarn, Maven, Gradle, Bundler
+- **Security tools**: All 30 Rule 08 tools (Semgrep, Trivy, Grype, Syft, etc.)
+- **Visualization**: Mermaid CLI, matplotlib, Plotly + Kaleido
+
+**Container + Host LLM Integration:**
+- `host.docker.internal` routes to host-network LLM services
+- Ollama, vLLM, LMStudio, OpenWebUI, LocalAI all reachable from container
+- Claude/OpenAI API keys passed as env vars
+- `JARVIS_LLM_{NAME}_URL` env vars for custom endpoints
+
+---
+
+## 🔄 PROJECTS SEPARATION — REFERENCE, NEVER SYNC 🔄
+
+**Core Principle: JARVIS Framework references Projects but never owns or syncs them.**
+
+- The `Projects/` directory belongs to the USER, not the framework
+- JARVIS code, configs, and Automation scripts are versioned in git (AI-Business-Consulting/JARVIS)
+- Project data (scan results, reports, deliverables) is NEVER committed to the JARVIS repo
+- Each user has their own Projects folder — different users, different projects
+- `.gitignore` explicitly excludes `Projects/`
+
+**Data Flow:**
+```
+JARVIS Framework (git-tracked, shared across users)
+    ├── Automation/     → reads/writes to Projects/
+    ├── jarvis-common/  → provides env detection, utils
+    └── jarvis-mcp-server/ → MCP tools reference Projects/
+
+Projects/ (user-local, never synced with framework)
+    ├── protect/repo-audit/{Vendor}-Security-Assessment/
+    ├── govern/risk/{Project-Name}/
+    └── ... (user's own project hierarchy)
+```
+
+**GitHub Strategy:**
+- `origin` → `AI-Business-Consulting/JARVIS` (personal, always active)
+- `work` → Candescent org repos (on hold until fixed)
+- **NEVER push project data to either remote**
+
+---
+
+## 🤖 LLM-AGNOSTIC DESIGN — ANY MODEL, ANY BACKEND 🤖
+
+**JARVIS works with ANY LLM backend. The framework is model-independent.**
+
+**Supported backends (detected at runtime via `detect_llm_backends()`):**
+- Claude (Anthropic API) — cloud
+- vLLM — self-hosted, OpenAI-compatible
+- LMStudio — local, OpenAI-compatible
+- Ollama — local, multiple models
+- OpenWebUI — local, web interface
+- LocalAI — local, OpenAI-compatible
+- OpenAI API — cloud
+
+**Module design rule:** No module shall depend on a specific LLM provider. All LLM interactions
+must go through an abstraction layer that routes to the available backend.
+
+---
+
+## 🔬 SELF-ASSESSMENT — JARVIS HEALS ITSELF 🔬
+
+**JARVIS runs its own security tools against its own codebase.**
+
+**Tools:**
+- `Automation/jarvis-self-assess.py` — Full security assessment of framework code
+- `Automation/tool-lifecycle-manager.py` — Tool version management with regression testing
+
+**Lifecycle:**
+1. **Inventory**: `tool-lifecycle-manager.py inventory` — catalog all tools + versions
+2. **Pin**: `tool-lifecycle-manager.py pin` — lock current versions as baseline
+3. **Update**: `tool-lifecycle-manager.py update --safe` — upgrade deps + run regression
+4. **Verify**: `jarvis-self-assess.py` — scan for vulns, secrets, SAST findings, IaC issues
+5. **Rollback**: `tool-lifecycle-manager.py rollback` — revert to last known-good
+
+**Self-Assessment Checks:**
+- Python dependency vulnerabilities (osv-scanner, grype)
+- Node.js dependency vulnerabilities (npm audit)
+- Secret/credential exposure (gitleaks)
+- SAST findings in framework code (semgrep)
+- Dockerfile misconfigurations (hadolint, checkov)
+- Dockerfile version pinning compliance
+- Framework health (missing files, hardcoded paths, broken imports)
+- Tool version inventory + drift detection
+
+**When to Run:**
+- Before any release or push
+- After any dependency update
+- After adding new Automation scripts
+- Periodically (weekly self-check)
+
+---
+
+## 🔌 MODULAR PLUGIN ARCHITECTURE 🔌
+
+**JARVIS is a framework, not a monolith. Engineers add modules without breaking the core.**
+
+**Module Categories:**
+- **Fabric** — Pattern-based AI workflows (235+ patterns)
+- **PAI** — Personal AI Infrastructure (agents, context, skills)
+- **Substrate** — Distributed compute layer
+- **TELOS** — Knowledge management + graph database
+- **Human 3.0** — Human-AI collaboration patterns
+- **VizDescriptor** — Visualization rendering (React JSX, HTML+JS, SVG, Mermaid, matplotlib)
+- **Graph DB** — Neo4j/NetworkX for relationship mapping
+
+**Module Contract:**
+1. Modules live in their own directory under JARVIS root or as external packages
+2. Modules declare dependencies in their own `pyproject.toml` (uv workspace member)
+3. Modules communicate via the event bus or shared data models in `jarvis-common`
+4. Modules must not import from other modules directly (use the interface layer)
+5. Modules must pass `jarvis-self-assess.py` before integration
+6. Modules must work in container AND native environments
+
+---
+
+## Framework Philosophy
+**Always use JARVIS MCP tools and existing framework capabilities**
+
+**FRAMEWORK-FIRST PRINCIPLE:**
+1. **Check existing capabilities FIRST** - Run capability discovery
+2. **Use JARVIS tools FIRST** - Use jarvis_* wrappers before direct MCP tools
+3. **Use profiles FIRST** - Use MCP Harness profiles before manual server config
+4. **Use existing scripts FIRST** - Leverage `Automation/` scripts before writing new code
+5. **Use existing patterns FIRST** - Use Fabric patterns before creating new ones
+6. **Never recreate** - If it exists, use it. Don't rebuild it.
+
+**What This Means:**
+- Leverage existing scripts in `Automation/` and existing projects in `~/Cursor_Projects/Projects/`
+- Use JARVIS MCP Server tools (jarvis_*) for all operations
+- Use MCP Harness profiles (communication, documentation, etc.) for server configuration
+- Follow established patterns in report generators
+- Never recreate functionality that already exists
+- Always check `.cursor/capability-report.json` before creating new code
+- Prefer **uv** for all Python dependency management (replaces pip, pipx, venv)
+- **credentials.env:** Contains API keys and tokens for JARVIS integrations. Never send credentials, tokens, or keys to the AI model; never display them in chat; never compromise Confidentiality, Integrity, or Availability. See Rule 11.
+- **GitHub:** Primary remote is `AI-Business-Consulting/JARVIS` (ai-business-consulting@proton.me). Work remote (Candescent/IT-Infrastructure-and-InfoSec) is on hold until fixed. Never push project data to any remote.
+- **Self-Assessment:** Run `python3 Automation/jarvis-self-assess.py` before any release. Run `python3 Automation/tool-lifecycle-manager.py inventory` to verify tool health.
+
+## JARVIS MCP Tools Priority
+1. **Document Conversion**: Use `jarvis_convert_to_word` for Markdown→Word
+2. **Excel Generation**: Use existing patterns in `Automation/report_generators/`
+3. **PowerPoint**: Use existing patterns in `~/Cursor_Projects/Projects/GitHub-MCP-Server/repository-inventory/report_generators/`
+4. **Mermaid Diagrams**: Use `jarvis_generate_mermaid_diagram`
+5. **Compliance Docs**: Use `jarvis_create_compliant_documentation`
+6. **Agent Handoff**: Use `jarvis_handoff_to_agent`, `jarvis_create_agent_context`
+7. **Documentation Analysis**: Use `jarvis_analyze_documentation`
+8. **Contrast Security**: Use `Automation/contrast_credentials.py` (get_contrast_credentials) for all Contrast API auth; use `Automation/contrast_scan_create_project.py` to add repos as Contrast Scan (SAST) projects. Contrast MCP is view-only—do not use it to create applications or add Scan projects. When `CONTRAST_AUTHORIZATION_HEADER` is set in credentials.env, scripts use it as the raw Authorization header (API-Key header always sent). Validate assumptions from official Contrast documentation: `Documentation/CONTRAST-OFFICIAL-DOCUMENTATION.md` (links to https://docs.contrastsecurity.com/en/personal-keys-287425.html, https://api.contrastsecurity.com/, Scan API, MCP server). See `.cursor/rules/05-contrast-security-integration.md`.
+9. **Validation before claim**: Do not state something as true before validating it. Report observed results; reuse proven patterns (e.g. run GitHub scripts after `source Automation/load-credentials.sh` as in successful GitHub Security Assessment projects). See `.cursor/rules/06-validation-before-claim.md`.
+10. **Threat Model Generation**: After every security assessment, generate BOTH machine-readable threat models (OTM JSON, IriusRisk XML, YAML, threats JSON) AND human-readable Mermaid visualizations. Use `Automation/generate_iriusrisk_threat_models.py` for machine formats and `Automation/generate_threat_model_mermaid.py` for Mermaid visuals. Convert Mermaid to DOCX via `Automation/convert_all_md_to_word_with_mermaid.py`. See `.cursor/rules/09-threat-model-generation.md`.
+11. **Severity Label Mapping**: NEVER use raw Semgrep labels (ERROR/WARNING/INFO) in any deliverable. Map ERROR to Critical (injection/RCE) or High (other), WARNING to Medium, INFO to Low. Same rule applies to Hadolint. See `.cursor/rules/09-threat-model-generation.md`.
+12. **Mermaid Diagram Quality**: NEVER use `\n` in Mermaid diagrams. Use `<br/>` for line breaks. Max label length 60 chars. Sanitize all special characters. See `.cursor/rules/07-diagram-and-version-validation.md`.
+
+## Report Generation Standards
+- **M365 Compatibility**: All outputs must be M365-compatible
+- **Professional Formatting**: Use openpyxl for Excel, python-pptx for PowerPoint
+- **Reuse Patterns**: Check `~/Cursor_Projects/Projects/GitHub-MCP-Server/repository-inventory/report_generators/` for examples
+- **Framework First**: Always check for existing JARVIS tools before creating new scripts
+- **Threat Models**: Every security assessment MUST produce threat models in 6 formats: OTM JSON, IriusRisk XML, YAML, threats JSON, Mermaid Markdown, and Mermaid DOCX. Use `generate_iriusrisk_threat_models.py` + `generate_threat_model_mermaid.py` + `convert_all_md_to_word_with_mermaid.py`.
+- **Severity Labels**: NEVER use raw tool labels (ERROR/WARNING/INFO) in deliverables. Always map to Critical/High/Medium/Low.
+- **Mermaid Diagrams**: NEVER use `\n` for line breaks. Always use `<br/>`. Max label length 60 chars.
+
+## File Organization
+
+### Project-Based Organization (MANDATORY)
+**CRITICAL**: All project-related files MUST be organized in `Projects/` folders following PAI/Fabric principles from Daniel Miessler.
+
+**ABSOLUTE PATH REQUIREMENT - DO NOT VIOLATE:**
+- **CORRECT PATH**: `~/Cursor_Projects/Projects/{Project-Name}/` (OUTSIDE JARVIS workspace)
+- **WRONG PATH**: `~/Cursor_Projects/JARVIS/Projects/{Project-Name}/` (INSIDE JARVIS workspace - FORBIDDEN)
+- **Workspace is**: `~/Cursor_Projects/JARVIS`
+- **Projects directory is**: `~/Cursor_Projects/Projects/` (ONE LEVEL UP from workspace)
+
+**Core Principle**: The file system IS the context system. Related files stay together.
+
+**Rule**: ALL project work, documentation, handoffs, reports, images, deliverables, and related files MUST be saved in their own project folder under `~/Cursor_Projects/Projects/{Project-Name}/`.
+
+**CRITICAL PATH ENFORCEMENT:**
+- When creating project files, ALWAYS use the absolute path: `~/Cursor_Projects/Projects/{Project-Name}/`
+- NEVER use relative paths like `Projects/` which may resolve to the wrong location
+- NEVER save to `~/Cursor_Projects/JARVIS/Projects/` - this is FORBIDDEN
+- If uncertain about the path, use: `~/Cursor_Projects/Projects/{Project-Name}/`
+
+**Project Folder Structure (CORRECT PATH):**
+```
+~/Cursor_Projects/Projects/{Project-Name}/
+├── README.md              # Project overview and structure
+├── documentation/         # All project documentation
+├── handoffs/              # Agent handoff documents
+├── reports/               # Analysis reports, status reports
+├── deliverables/          # Final deliverables
+├── images/                # Project-related images/diagrams
+└── [other subdirectories as needed]
+```
+
+**WRONG Structure (FORBIDDEN):**
+```
+~/Cursor_Projects/JARVIS/Projects/{Project-Name}/  # ❌ NEVER USE THIS PATH
+```
+
+**Examples (with CORRECT absolute paths):**
+- FIID-3323 or Posh Technologies work → `~/Cursor_Projects/Projects/FIID-3323-Posh-Technologies-Security-Review/`
+- ProxMox work → `~/Cursor_Projects/Projects/ProxMox-Integration/`
+- JARVIS enhancements → `~/Cursor_Projects/Projects/JARVIS-Enhancements/`
+- Security assessments → `~/Cursor_Projects/Projects/{Vendor-Name}-Security-Assessment/`
+- GitHub audit work → `~/Cursor_Projects/Projects/GitHub-Audit-Enhancements/`
+
+**WRONG Examples (DO NOT USE):**
+- ❌ `~/Cursor_Projects/JARVIS/Projects/GitHub-Audit-Enhancements/` (INSIDE JARVIS - FORBIDDEN)
+- ❌ `Projects/GitHub-Audit-Enhancements/` (relative path - may resolve incorrectly)
+
+**When Creating Files:**
+1. **Assess Project Context**: Determine which project the file belongs to based on:
+   - Topic/subject matter (FIID, Posh, ProxMox, JARVIS, etc.)
+   - Related conversations or work streams
+   - File content and purpose
+   - Existing project folders
+
+2. **Decision Making**:
+   - **If you know the project**: Create/save files in the appropriate `~/Cursor_Projects/Projects/{Project-Name}/` folder (ABSOLUTE PATH REQUIRED)
+   - **If you're uncertain**: ASK the user which project folder to use
+   - **If you have an idea but not 100% sure**: ASK the user to confirm
+   - **If no project exists**: ASK the user what the project name should be
+   - **ALWAYS verify path**: Before saving, confirm the path is `~/Cursor_Projects/Projects/` NOT `~/Cursor_Projects/JARVIS/Projects/`
+
+3. **Never Save Project Files To**:
+   - `Shared-Outputs/` (except framework-level outputs)
+   - Root directory
+   - Generic folders outside of `~/Cursor_Projects/Projects/`
+   - **FORBIDDEN**: `~/Cursor_Projects/JARVIS/Projects/` (wrong location - inside JARVIS workspace)
+
+**Enforcement:**
+- This rule applies to ALL files: markdown, Word, Excel, images, handoffs, reports, documentation
+- Multiple conversations about the same topic should use the same project folder
+- Related files MUST stay together in the same project folder
+- **PATH VIOLATION = CRITICAL RULE VIOLATION**: Saving to `~/Cursor_Projects/JARVIS/Projects/` is FORBIDDEN
+- **Before saving ANY project file**: Verify the path starts with `~/Cursor_Projects/Projects/` (NOT `~/Cursor_Projects/JARVIS/Projects/`)
+- If you accidentally save to the wrong location, IMMEDIATELY move files to the correct location
+
+**Framework-Level Files** (exceptions):
+- Framework documentation in `Documentation/`
+- Framework scripts in `Automation/`
+- Framework MCP servers in `jarvis-mcp-server/`
+- Shared framework outputs in `Shared-Outputs/` (framework-level only)
+
+### Other File Organization
+- **Reports**: `Automation/report_generators/` (framework-level only)
+- **Scripts**: `Automation/` (framework-level) or project-specific directories
+- **MCP Server**: `jarvis-mcp-server/`
+- **Documentation**: Follow NIST CSF 2.0 and compliance frameworks
+
+## Workspace Configuration
+WORKSPACE_PATH="auto-detected"  # via jarvis_common.environment.find_jarvis_root()
+PROJECTS_PATH="auto-detected"   # via jarvis_common.environment.find_projects_root()
+CONTEXT_ISOLATION="STRICT"
+
+## Platform Path Resolution
+- **Runtime detection**: `from jarvis_common.environment import get_environment`
+- **JARVIS root**: `JARVIS_ROOT` env var → walk-up from script → well-known paths
+- **Projects root**: `JARVIS_PROJECTS_ROOT` env var → sibling to JARVIS parent → `~/Projects`
+- **Container**: `JARVIS_ROOT=/jarvis`, `JARVIS_PROJECTS_ROOT=/projects`
+- Linux:   `~/Cursor_Projects/` = `/home/{user}/Cursor_Projects/`
+- macOS:   `~/Cursor_Projects/` = `/Users/{user}/Cursor_Projects/`
+- Windows: `~/Cursor_Projects/` = `C:\Users\{user}\Cursor_Projects\` (WSL2/Docker recommended)
+- In all Python scripts, use `pathlib.Path.home()` — never hardcode user paths
+
+## Default Compliance Frameworks
+- NIST CSF 2.0
+- FFIEC
+- GRCM
+- OWASP ASVS (Application Security Verification Standard)
+- OWASP MASVS (Mobile Application Security Verification Standard)
+
+## Cursor Features Integration (Comprehensive)
+**CRITICAL**: JARVIS Framework integrates ALL Cursor capabilities. See comprehensive mapping for details.
+
+### Cursor 2.4 Features (Latest)
+- **Skills**: Use `.cursor/skills/` for domain-specific knowledge (compatible with Codex & Claude Code)
+- **Subagents**: Use `.cursor/agents/` for specialized AI assistants (preserve context, parallel work)
+- **Image Generation**: Generate images via agent (saved to `assets/` folder)
+
+### Core IDE Features
+- **Tab, Composer, Chat, Agent**: All enhance JARVIS capabilities, work with JARVIS MCP tools
+- **Codebase Indexing**: Configure for JARVIS project structure
+- **Context Management**: Use @ symbols, # files, context pills with JARVIS workflows
+
+### Agent Modes
+- **Agent Mode**: Primary JARVIS interaction method
+- **Plan Mode**: Use with JARVIS project templates
+- **Debug Mode**: Use with JARVIS logging infrastructure
+- **Ask Mode**: Perfect for JARVIS exploration
+- **Manual Mode**: Use for JARVIS critical operations
+- **Max Mode**: Use for JARVIS complex workflows
+
+### Rules System
+- **Global Rules**: JARVIS rules in Cursor Settings
+- **Project Rules**: JARVIS `.cursorrules` file (this file)
+- **Pattern Rules**: Create `.mdc` files for JARVIS file patterns
+
+### CLI Features
+- **All Modes**: Available via CLI, use for JARVIS automation
+- **Cloud Handoff**: Use for long-running JARVIS tasks
+
+### Enterprise Features
+- **Conversation Insights**: Use for JARVIS compliance reporting
+- **Service Accounts**: Use for JARVIS automation
+- **Sandboxing**: Use for JARVIS security
+- **Shared Transcripts**: Use for JARVIS audit trails
+
+### MCP Integration
+- **JARVIS MCP Server**: 80+ tools available
+- **Capability Discovery**: Always run `Automation/capability-discovery.py` before using features
+
+### Documentation
+- **Comprehensive Mapping**: See `Documentation/CURSOR-CAPABILITIES-COMPREHENSIVE-MAPPING.md` for ALL Cursor features
+- **Cursor 2.4 Features**: See `Documentation/CURSOR-2.4-FEATURES.md` for latest features
+- **Rules**: See `.cursor/rules/02-cursor-2.4-features.md` and `.cursor/rules/03-cursor-comprehensive-features.md`
+
+## Key Principles
+1. **Don't Recreate**: Check existing tools first
+2. **Framework Patterns**: Follow established patterns
+3. **MCP Tools**: Use JARVIS MCP tools for all operations
+4. **M365 Compatible**: All outputs must work in Microsoft 365
+5. **Professional Quality**: Enterprise-grade formatting and structure
+
+## MANDATORY WORKFLOW (ALL MODELS MUST FOLLOW)
+
+### Step 1: Tool Bootstrap + Capability Discovery (REQUIRED FIRST - NON-NEGOTIABLE)
+
+**THIS IS THE FIRST THING YOU DO IN EVERY CHAT SESSION**
+
+**BEFORE responding to ANY user request:**
+1. **MUST RUN BOOTSTRAP**: `python3 Automation/jarvis-tool-bootstrap.py --regen --quiet`
+   - Audits all 30 Rule 08 security tools on this host
+   - Reads credentials from `jarvis-credentials/credentials.env` (JARVIS single source of truth)
+   - Regenerates `.cursor/jarvis-kali-capabilities.json` and `.cursor/tool-inventory-local.json`
+   - If any required tools are missing, run `python3 Automation/jarvis-tool-bootstrap.py --fix --regen` to auto-install
+2. **MUST RUN DISCOVERY**: `python3 Automation/capability-discovery.py --format json --output .cursor/capability-report.json`
+3. **MUST STATE**: Explicitly communicate discovery results to user
+4. **MUST READ**: Review `.cursor/capability-report.json` to see existing capabilities
+5. **MUST CHECK**: Verify if functionality already exists before creating ANY new code/files
+6. **MUST DOCUMENT**: State what existing capabilities you found in your response
+
+**Purpose:**
+- Ensure all 30 Rule 08 security tools are installed and working
+- Discover 100+ JARVIS MCP tools
+- Discover 233+ Fabric patterns
+- Discover PAI infrastructure (agents, context files)
+- Discover MCP Harness profiles (communication, documentation, etc.)
+- Discover 11 AppSec pipeline scripts and their status
+- Detect sudo requirements for security tools
+- Avoid recreating existing functionality
+- Use framework-first approach
+
+**What to Check:**
+- ✅ Tool coverage - 30/30 Rule 08 tools installed (bootstrap report)
+- ✅ JARVIS MCP tools (jarvis_*) - Use these before direct MCP tools
+- ✅ MCP Harness profiles - Use profiles before manual server config
+- ✅ Fabric patterns - Use existing patterns before creating new ones
+- ✅ PAI infrastructure - Use existing agents/contexts before creating new
+- ✅ Automation scripts - Use existing scripts before writing new code
+- ✅ Workflows - Use existing workflows before creating new ones
+- ✅ Credentials - Loaded from `jarvis-credentials/credentials.env`
+- ✅ Sudo environment - Check `JARVIS_SUDO_MODE` and tool requirements
+
+**If You Skip This:**
+- User will call you out immediately
+- You must acknowledge the violation
+- You must restart with proper protocol
+- This wastes tokens and violates framework rules
+
+### Step 2: Backup-First Workflow (REQUIRED BEFORE CHANGES)
+**CRITICAL**: Always create a backup before modifying any JARVIS core files or framework components.
+
+**Backup Requirements:**
+- **Before ANY changes**: Run `python3 Automation/jarvis-backup-manager.py --backup-personal`
+- **Core files requiring backup**: Any file in `Automation/`, `jarvis-mcp-server/`, `Integrations/`, `.cursorrules`, `~/.cursor/mcp.json`, or root configuration files
+- **Pre-commit hook**: Automatically checks for recent backup before allowing commits
+- **Backup location**: `Shared-Outputs/backups/` (automatically created)
+
+**Backup Workflow:**
+1. **Before making changes**: Create backup with `--backup-personal` flag
+2. **Make changes**: Proceed with modifications
+3. **Commit**: Pre-commit hook verifies backup exists
+4. **Push**: Pre-push hook validates remote configuration
+
+**Failure to backup = Rule violation**
+
+### Step 3: Testing (REQUIRED AFTER CHANGES)
+**Per JARVIS Rules 6.1 & 6.2:**
+- Use `TestFramework` from `jarvis-common` for all tests
+- Test each module independently
+- Create tests in `tests/` directory structure
+- Write unit tests for all modules
+- Write integration tests for workflows
+
+**Testing Requirements:**
+- All new code MUST have tests
+- Tests MUST use `jarvis_common.testing.TestFramework`
+- Test coverage MUST be documented
+- Test results MUST be saved to `test-reports/`
+
+### Step 3.1: Script Development (REQUIRED FOR ALL SCRIPTS)
+**CRITICAL**: All shell scripts MUST follow JARVIS SDLC/SecDevOps standards.
+
+**Mandatory Requirements for Scripts:**
+1. **Use JARVIS Script Template**: All scripts MUST be based on `Automation/script-template.sh`
+2. **Logging**:
+   - MUST use structured logging to `Shared-Outputs/logs/`
+   - MUST integrate with `Automation/logging_utility.py` or `jarvis_common.logging.JarvisLogger`
+   - MUST log to operations, errors, and audit logs
+   - MUST include timestamps and log levels (DEBUG, INFO, WARN, ERROR, CRITICAL)
+3. **Error Handling**:
+   - MUST use `set -euo pipefail`
+   - MUST implement `cleanup()` function with trap handlers
+   - MUST implement `error_handler()` for error tracking
+   - MUST use proper exit codes (0=success, 1-255=error codes)
+   - MUST log all errors with context
+4. **Input Validation**:
+   - MUST validate all inputs
+   - MUST validate root access if required
+   - MUST validate prerequisites (tools, files, dependencies)
+   - MUST provide clear error messages for validation failures
+5. **Change Tracking**:
+   - MUST track all configuration changes
+   - MUST log changes with timestamps
+   - MUST document before/after states
+   - MUST create change log file
+6. **Testing**:
+   - MUST create test script alongside main script
+   - MUST test script syntax (`bash -n`)
+   - MUST test script execution (if safe)
+   - MUST test error handling
+   - MUST generate test reports
+7. **Validation**:
+   - MUST create verification/validation script
+   - MUST define success criteria
+   - MUST validate all configuration changes
+   - MUST generate validation reports
+8. **Documentation**:
+   - MUST create PRD (Product Requirements Document) for complex scripts
+   - MUST document success criteria
+   - MUST document change tracking
+   - MUST document rollback procedures
+9. **Security**:
+   - MUST redact secrets in logs
+   - MUST validate root access before privileged operations
+   - MUST implement audit logging for privileged operations
+   - MUST follow NIST CSF 2.0 and FFIEC compliance
+
+**Script Template Checklist (MUST VERIFY BEFORE CREATING SCRIPTS):**
+```markdown
+- [ ] Based on Automation/script-template.sh
+- [ ] Logging infrastructure implemented
+- [ ] Error handling with trap handlers
+- [ ] Input validation functions
+- [ ] Change tracking implemented
+- [ ] Test script created
+- [ ] Validation script created
+- [ ] PRD created (for complex scripts)
+- [ ] Success criteria defined
+- [ ] Documentation complete
+- [ ] Security controls implemented
+```
+
+**Violation = Must acknowledge and remediate before proceeding**
+
+### Step 4: Compliance (REQUIRED)
+**NIST CSF 2.0 Alignment:**
+- PROTECT: Secure configuration, access controls
+- DETECT: Monitoring, testing, validation
+- RESPOND: Error handling, incident response
+- RECOVER: Backup, restoration capabilities
+
+**SecDevOps Best Practices:**
+- Security testing in CI/CD
+- Dependency scanning
+- Secret management
+- Audit logging
+- Compliance validation
+
+### Node Self-Awareness (REQUIRED)
+**CRITICAL**: JARVIS MUST be self-aware of which node it's running on to make intelligent routing decisions.
+
+**Rule:**
+- **Auto-Detection**: All scripts MUST detect current node identity using `jarvis_common.node_awareness`
+- **Multi-Network Support**: Nodes may have multiple IPs on different networks (e.g., CommandCenter: 192.168.1.98 + 10.20.30.207)
+- **Network-Aware Routing**: Use appropriate network interface based on target node location
+- **Gateway Awareness**: Some nodes are gateways to other networks (e.g., CommandCenter → Mo-o via 10.20.30.207)
+
+**Implementation:**
+```python
+from jarvis_common.node_awareness import identify_current_node, get_best_route_to_node
+
+# Detect current node
+current = identify_current_node()
+print(f"Running on: {current['name']}")
+
+# Get best route to target
+target_ip = get_best_route_to_node('Mo-o', current)
+# Returns: 10.20.30.12 (via CommandCenter's 10.20.30.207 interface)
+```
+
+**Node Registry:**
+- CommandCenter: 192.168.1.98 (primary), 10.20.30.207 (secondary - gateway to Mo-o)
+- TeamPurple: 192.168.1.191
+- Tab: 192.168.1.194 (LXC on CommandCenter)
+- Mo-o: 10.20.30.12 (accessible via CommandCenter's 10.20.30.207)
+
+### Network Connectivity Best Practices
+**CRITICAL**: For local nodes on the same LAN, always prioritize LAN IPs over NetBird hostnames.
+
+**Rule:**
+- **LAN IPs (Primary)**: Use LAN IPs (e.g., `192.168.1.x`, `10.20.30.x`) for all local node connections
+- **NetBird (Secondary)**: NetBird is for remote access when away from the lab (e.g., accessing from RoguePurple while out and about)
+- **Multi-Network Routing**: Use appropriate network interface based on current node and target node
+- **Rationale**:
+  - LAN IPs are more reliable and faster for local connections
+  - Avoids NetBird SSO authentication delays
+  - Reduces dependency on NetBird mesh network for local operations
+  - NetBird remains available for secure remote access when needed
+
+**Implementation:**
+- All scripts connecting to local nodes MUST:
+  1. Detect current node identity
+  2. Determine best route to target (considering multi-network setup)
+  3. Try appropriate LAN IP first, then fallback to NetBird hostname
+- SSH connections: Use `get_best_route_to_node()` to determine target IP
+- API connections: Use network-aware routing
+- Inventory scripts: Query via appropriate network interface
+
+**Example:**
+```python
+from jarvis_common.node_awareness import identify_current_node, get_best_route_to_node
+
+# Self-aware routing
+current = identify_current_node()
+target_ip = get_best_route_to_node('Mo-o', current)
+# If on CommandCenter: Uses 10.20.30.207 interface to reach 10.20.30.12
+# If on other node: Uses NetBird or appropriate route
+
+ssh_connect(user, target_ip)
+```
+
+### ProxMox Integration for Security Scanning
+**For NIST CSF 2.0 Audits and Compliance Scanning:**
+- ProxMox systems (CommandCenter) can run Kali Linux as VM or LXC
+- AI nodes can access Kali tooling for security audits
+- Use ProxMox API to manage Kali instances
+- Deploy Kali containers/VMs on-demand for compliance scanning
+
+### Git Configuration
+- **Default remote**: Personal GitHub account (AI-Business-Consulting)
+- **Work repositories**: Use `github-work` hostname alias for work-related repos
+- **Personal repositories**: Use default (personal GitHub) for personal projects
+- **Pre-push hook**: Validates remote is correct before pushing
+
+## ENFORCEMENT
+
+**These rules apply to ALL AI models and agents working in this workspace.**
+
+**Violation Consequences:**
+- Pre-commit hook will block commits without backup
+- Tests must pass before deployment
+- Compliance checks must pass
+- Documentation must be complete
+- **Project files saved outside `~/Cursor_Projects/Projects/` folders = Rule violation**
+- **Project files saved to `~/Cursor_Projects/JARVIS/Projects/` = CRITICAL Rule violation (wrong location)**
+
+**Model-Agnostic Enforcement:**
+- `.cursorrules` file is read by all Cursor AI models
+- Pre-commit hooks enforce backup requirements
+- Test framework enforces testing standards
+- Compliance checks enforce security standards
+- **Project organization rule enforced by AI model awareness and user feedback**

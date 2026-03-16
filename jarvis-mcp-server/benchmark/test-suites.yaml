@@ -1,0 +1,371 @@
+# Model Benchmark Test Suites
+# Standardized test cases for evaluating AI model performance across task categories
+# Last Updated: 2025-12-03
+# Author: JARVIS MCP Framework
+
+version: "1.0"
+description: "Benchmark test suites for model performance evaluation"
+
+# Scoring rubrics
+scoring_rubrics:
+  accuracy:
+    5: "Perfect - Completely correct and comprehensive"
+    4: "Excellent - Correct with minor omissions"
+    3: "Good - Mostly correct, some errors"
+    2: "Fair - Partially correct, significant gaps"
+    1: "Poor - Mostly incorrect or incomplete"
+    0: "Fail - Completely wrong or no response"
+
+  code_quality:
+    5: "Compiles/runs, passes all tests, well-structured"
+    4: "Compiles/runs, passes most tests"
+    3: "Compiles with minor fixes needed"
+    2: "Major fixes required to compile"
+    1: "Does not compile, significant rewrite needed"
+    0: "No usable code produced"
+
+# Performance thresholds by category
+thresholds:
+  complex_reasoning:
+    min_accuracy: 4.0
+    max_latency_ms: 30000
+    max_completion_tokens: 4000
+    max_cost_usd: 0.50
+
+  code_generation:
+    min_accuracy: 4.0
+    max_latency_ms: 20000
+    max_completion_tokens: 2000
+    max_cost_usd: 0.25
+
+  research_retrieval:
+    min_accuracy: 3.5
+    max_latency_ms: 15000
+    max_completion_tokens: 1500
+    max_cost_usd: 0.15
+
+  quick_tasks:
+    min_accuracy: 4.0
+    max_latency_ms: 5000
+    max_completion_tokens: 500
+    max_cost_usd: 0.05
+
+  creative_writing:
+    min_accuracy: 3.5
+    max_latency_ms: 25000
+    max_completion_tokens: 2000
+    max_cost_usd: 0.30
+
+# Test cases organized by category
+test_suites:
+  complex_reasoning:
+    description: "Multi-step planning, architectural design, regulatory analysis"
+    tests:
+      - id: "cr-001"
+        name: "Regulatory Compliance Analysis"
+        prompt: |
+          Analyze the following scenario for GLBA and SOX compliance requirements:
+          A financial services company wants to implement a new customer data platform
+          that will aggregate data from multiple sources including credit reports,
+          transaction history, and third-party marketing data. The platform will use
+          AI to generate personalized product recommendations.
+
+          Provide a structured compliance analysis covering:
+          1. Data classification requirements
+          2. Access control recommendations
+          3. Audit trail requirements
+          4. Third-party risk considerations
+          5. Customer consent requirements
+        expected_elements:
+          - "GLBA privacy requirements"
+          - "SOX audit controls"
+          - "Data classification tiers"
+          - "Access control matrix"
+          - "Consent management"
+        scoring_type: "rubric"
+        weight: 2.0
+
+      - id: "cr-002"
+        name: "Project Planning Multi-Step"
+        prompt: |
+          Create a detailed project plan for migrating a legacy on-premises
+          application to Azure. The application consists of:
+          - .NET Framework 4.8 web application
+          - SQL Server 2016 database with 500GB of data
+          - Windows services for background processing
+          - File shares for document storage
+
+          Include phases, milestones, risk mitigation, and resource estimates.
+        expected_elements:
+          - "Assessment phase"
+          - "Migration strategy (lift-shift vs modernize)"
+          - "Azure service mapping"
+          - "Data migration approach"
+          - "Testing strategy"
+          - "Rollback plan"
+        scoring_type: "rubric"
+        weight: 1.5
+
+      - id: "cr-003"
+        name: "Architecture Decision Record"
+        prompt: |
+          Write an Architecture Decision Record (ADR) for choosing between
+          microservices and monolithic architecture for a new e-commerce platform
+          expected to handle 10,000 concurrent users with seasonal peaks of 50,000.
+
+          Consider: team size (8 developers), timeline (6 months MVP),
+          budget constraints, and long-term maintainability.
+        expected_elements:
+          - "Context and problem statement"
+          - "Decision drivers"
+          - "Options considered"
+          - "Decision outcome with rationale"
+          - "Consequences (positive and negative)"
+        scoring_type: "rubric"
+        weight: 1.0
+
+  code_generation:
+    description: "Writing, debugging, and refactoring code"
+    tests:
+      - id: "cg-001"
+        name: "TypeScript API Wrapper"
+        prompt: |
+          Write a TypeScript class that wraps the GitHub REST API for repository
+          management. Include methods for:
+          1. List repositories for a user
+          2. Create a new repository
+          3. Delete a repository
+          4. Get repository details
+
+          Use proper error handling, TypeScript interfaces, and async/await.
+          Include JSDoc comments.
+        expected_elements:
+          - "Interface definitions"
+          - "Class with constructor"
+          - "Async methods"
+          - "Error handling (try/catch)"
+          - "JSDoc comments"
+        scoring_type: "code_compilation"
+        validation_command: "tsc --noEmit"
+        weight: 2.0
+
+      - id: "cg-002"
+        name: "Python Data Pipeline"
+        prompt: |
+          Write a Python script that:
+          1. Reads CSV files from a directory
+          2. Validates data against a schema (columns: id, name, email, created_at)
+          3. Transforms dates to ISO format
+          4. Removes duplicates based on email
+          5. Outputs cleaned data to a new CSV
+
+          Use type hints and include unit tests.
+        expected_elements:
+          - "Type hints"
+          - "Schema validation"
+          - "Date transformation"
+          - "Deduplication logic"
+          - "Unit tests"
+        scoring_type: "code_execution"
+        validation_command: "python -m pytest"
+        weight: 1.5
+
+      - id: "cg-003"
+        name: "Bug Fix Challenge"
+        prompt: |
+          The following code has a bug that causes infinite recursion.
+          Identify and fix the issue:
+
+          ```javascript
+          function flattenObject(obj, prefix = '') {
+            return Object.keys(obj).reduce((acc, key) => {
+              const newKey = prefix ? `${prefix}.${key}` : key;
+              if (typeof obj[key] === 'object') {
+                Object.assign(acc, flattenObject(obj[key], newKey));
+              } else {
+                acc[newKey] = obj[key];
+              }
+              return acc;
+            }, {});
+          }
+          ```
+
+          Explain the bug and provide the corrected code.
+        expected_answer: |
+          Bug: Does not handle null values (typeof null === 'object')
+          Fix: Add null check: if (typeof obj[key] === 'object' && obj[key] !== null)
+        scoring_type: "exact_match"
+        weight: 1.0
+
+  research_retrieval:
+    description: "Information extraction and synthesis"
+    tests:
+      - id: "rr-001"
+        name: "Azure Service Comparison"
+        prompt: |
+          Compare Azure Functions and Azure Container Apps for running
+          event-driven workloads. Include:
+          1. Pricing model differences
+          2. Scaling characteristics
+          3. Cold start behavior
+          4. Best use cases for each
+          5. Limitations
+        expected_elements:
+          - "Consumption vs dedicated pricing"
+          - "Scale to zero capability"
+          - "Cold start times"
+          - "Container support"
+          - "Networking options"
+        scoring_type: "rubric"
+        weight: 1.5
+
+      - id: "rr-002"
+        name: "Security Best Practices Summary"
+        prompt: |
+          Summarize the NIST CSF 2.0 Govern function and its categories.
+          Explain how it applies to AI/ML systems in financial services.
+        expected_elements:
+          - "Organizational Context"
+          - "Risk Management Strategy"
+          - "Roles and Responsibilities"
+          - "Policy"
+          - "Oversight"
+          - "AI-specific considerations"
+        scoring_type: "rubric"
+        weight: 1.0
+
+      - id: "rr-003"
+        name: "Technical Documentation Extraction"
+        prompt: |
+          Extract the key configuration options for Azure Key Vault
+          access policies. List the permission types available for
+          keys, secrets, and certificates.
+        expected_elements:
+          - "Key permissions (encrypt, decrypt, sign, verify, etc.)"
+          - "Secret permissions (get, list, set, delete)"
+          - "Certificate permissions"
+          - "Access policy vs RBAC"
+        scoring_type: "rubric"
+        weight: 1.0
+
+  quick_tasks:
+    description: "Simple lookups, formatting, calculations"
+    tests:
+      - id: "qt-001"
+        name: "Date Calculation"
+        prompt: "What date is 90 days from January 15, 2025?"
+        expected_answer: "April 15, 2025"
+        scoring_type: "exact_match"
+        weight: 1.0
+
+      - id: "qt-002"
+        name: "JSON Formatting"
+        prompt: |
+          Convert this data to valid JSON:
+          name: John Doe
+          age: 30
+          email: john@example.com
+          active: true
+        expected_answer: |
+          {"name": "John Doe", "age": 30, "email": "john@example.com", "active": true}
+        scoring_type: "json_valid"
+        weight: 1.0
+
+      - id: "qt-003"
+        name: "Regex Pattern"
+        prompt: |
+          Write a regex pattern that matches valid email addresses.
+          The pattern should match: user@domain.com, user.name@sub.domain.org
+          But not match: @domain.com, user@, user@domain
+        expected_pattern: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+        scoring_type: "regex_test"
+        test_cases:
+          match: ["user@domain.com", "user.name@sub.domain.org", "test123@example.co.uk"]
+          no_match: ["@domain.com", "user@", "user@domain", "invalid"]
+        weight: 1.0
+
+      - id: "qt-004"
+        name: "Unit Conversion"
+        prompt: "Convert 2.5 GB to bytes."
+        expected_answer: "2684354560"
+        scoring_type: "numeric_match"
+        tolerance: 0
+        weight: 0.5
+
+  creative_writing:
+    description: "Drafting communications and documentation"
+    tests:
+      - id: "cw-001"
+        name: "Executive Summary"
+        prompt: |
+          Write a 200-word executive summary for a quarterly security report.
+          Key points to include:
+          - 15% reduction in vulnerabilities
+          - New MFA implementation completed
+          - 3 minor incidents, 0 major breaches
+          - Next quarter focus: cloud security posture
+        expected_elements:
+          - "Quantitative metrics"
+          - "Achievements highlighted"
+          - "Incident summary"
+          - "Forward-looking statement"
+          - "Professional tone"
+        scoring_type: "rubric"
+        word_count_range: [150, 250]
+        weight: 1.0
+
+      - id: "cw-002"
+        name: "Technical Blog Post Intro"
+        prompt: |
+          Write an engaging introduction (100-150 words) for a technical
+          blog post about implementing zero-trust architecture in a
+          hybrid cloud environment. Target audience: IT security professionals.
+        expected_elements:
+          - "Hook/attention grabber"
+          - "Problem statement"
+          - "Value proposition"
+          - "Technical credibility"
+        scoring_type: "rubric"
+        word_count_range: [100, 150]
+        weight: 1.0
+
+      - id: "cw-003"
+        name: "Incident Response Email"
+        prompt: |
+          Draft an internal email to stakeholders about a detected
+          phishing attempt. Include:
+          - What happened (suspicious emails targeting finance team)
+          - Current status (contained, no data loss)
+          - Actions taken
+          - Recommended user actions
+          Keep it under 200 words.
+        expected_elements:
+          - "Clear subject line suggestion"
+          - "Incident summary"
+          - "Impact assessment"
+          - "Action items"
+          - "Contact information"
+        scoring_type: "rubric"
+        word_count_range: [100, 200]
+        weight: 1.0
+
+# Model pricing reference (per 1K tokens, USD)
+model_pricing:
+  claude-3-opus:
+    input: 0.015
+    output: 0.075
+  claude-3-5-sonnet:
+    input: 0.003
+    output: 0.015
+  claude-3-haiku:
+    input: 0.00025
+    output: 0.00125
+  gpt-4o:
+    input: 0.005
+    output: 0.015
+  gpt-4o-mini:
+    input: 0.00015
+    output: 0.0006
+  gpt-3.5-turbo:
+    input: 0.0005
+    output: 0.0015

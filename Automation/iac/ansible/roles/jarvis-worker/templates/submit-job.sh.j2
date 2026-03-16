@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Submit a scan job to the JARVIS worker queue
+set -euo pipefail
+
+if [ $# -lt 1 ]; then
+  echo "Usage: $0 <owner/repo> [branch]"
+  exit 1
+fi
+
+REPO="$1"
+BRANCH="${2:-main}"
+JOB_ID="$(date +%Y%m%d%H%M%S)-$(echo "$REPO" | tr '/' '-')"
+
+echo "$REPO" > "{{ worker_jobs_dir }}/${JOB_ID}.job"
+echo "$BRANCH" >> "{{ worker_jobs_dir }}/${JOB_ID}.job"
+
+echo "Job submitted: ${JOB_ID}"
+echo "Monitor: ls {{ worker_results_dir }}/${JOB_ID}/"

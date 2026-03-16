@@ -1,0 +1,367 @@
+{
+  "audit_metadata": {
+    "timestamp": "2026-03-16T10:38:09.602910+00:00",
+    "hostname": "Reginas-iMac.local",
+    "os": "Darwin 25.3.0",
+    "arch": "x86_64",
+    "jarvis_root": "/Users/GoodAI/Cursor_Projects/JARVIS-v2",
+    "python": "3.14.3",
+    "tool_runner_available": true
+  },
+  "summary": {
+    "total_tools": 32,
+    "installed": 29,
+    "missing": 3,
+    "missing_required": 0,
+    "missing_recommended": 0,
+    "compliance_pct": 100.0
+  },
+  "sudo_environment": {
+    "sudo_available": true,
+    "passwordless_sudo": false,
+    "sudo_mode": "auto"
+  },
+  "tools": [
+    {
+      "tool": "semgrep",
+      "category": "SAST",
+      "rule08_requirement": "required",
+      "installed": true,
+      "path": "/usr/local/bin/semgrep",
+      "version": "1.155.0",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "trivy",
+      "category": "SCA",
+      "rule08_requirement": "required",
+      "installed": true,
+      "path": "/usr/local/bin/trivy",
+      "version": "Version: 0.69.3",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "grype",
+      "category": "SCA",
+      "rule08_requirement": "recommended",
+      "installed": true,
+      "path": "/Users/GoodAI/go/bin/grype",
+      "version": "grype [not provided]",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "osv-scanner",
+      "category": "SCA",
+      "rule08_requirement": "required",
+      "installed": true,
+      "path": "/Users/GoodAI/go/bin/osv-scanner",
+      "version": "osv-scanner version: 1.9.2",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "dependency-check",
+      "category": "SCA",
+      "rule08_requirement": "recommended",
+      "installed": true,
+      "path": "/Users/GoodAI/.local/bin/dependency-check",
+      "version": "The operation couldn\u2019t be completed. Unable to locate a Java Runtime.",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "snyk",
+      "category": "SCA",
+      "rule08_requirement": "recommended",
+      "installed": true,
+      "path": "/Users/GoodAI/.local/bin/snyk",
+      "version": "1.1303.1",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "syft",
+      "category": "SBOM",
+      "rule08_requirement": "required",
+      "installed": true,
+      "path": "/Users/GoodAI/go/bin/syft",
+      "version": "syft [not provided]",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "nuclei",
+      "category": "DAST",
+      "rule08_requirement": "optional_dast",
+      "installed": true,
+      "path": "/usr/local/bin/nuclei",
+      "version": "[\u001b[34mINF\u001b[0m] Nuclei Engine Version: v3.7.1",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "nikto",
+      "category": "DAST",
+      "rule08_requirement": "optional_dast",
+      "installed": true,
+      "path": "/usr/local/bin/nikto",
+      "version": "Nikto 2.6.0 (LW 2.5)",
+      "needs_sudo": true,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "zap-baseline.py",
+      "category": "DAST",
+      "rule08_requirement": "optional_dast",
+      "installed": false,
+      "path": null,
+      "version": null,
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "hadolint",
+      "category": "Container",
+      "rule08_requirement": "recommended",
+      "installed": true,
+      "path": "/usr/local/bin/hadolint",
+      "version": "Haskell Dockerfile Linter 2.14.0",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "docker",
+      "category": "Container",
+      "rule08_requirement": "recommended",
+      "installed": true,
+      "path": "/usr/local/bin/docker",
+      "version": "Docker version 29.3.0, build 5927d80c76",
+      "needs_sudo": true,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "docker-scout",
+      "category": "Container",
+      "rule08_requirement": "recommended",
+      "installed": true,
+      "path": "/Users/GoodAI/.local/bin/docker-scout",
+      "version": "\u001b[31mERROR  \u001b[0m unknown flag: --version",
+      "needs_sudo": true,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "gitleaks",
+      "category": "Secrets",
+      "rule08_requirement": "recommended",
+      "installed": true,
+      "path": "/usr/local/bin/gitleaks",
+      "version": "gitleaks version 8.30.0",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "trufflehog",
+      "category": "Secrets",
+      "rule08_requirement": "recommended",
+      "installed": true,
+      "path": "/usr/local/bin/trufflehog",
+      "version": "trufflehog 3.93.8",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "checkov",
+      "category": "IaC",
+      "rule08_requirement": "recommended",
+      "installed": true,
+      "path": "/Users/GoodAI/.local/bin/checkov",
+      "version": "3.2.508",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "tfsec",
+      "category": "IaC",
+      "rule08_requirement": "recommended",
+      "installed": true,
+      "path": "/usr/local/bin/tfsec",
+      "version": "v1.28.14",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "gh",
+      "category": "Posture",
+      "rule08_requirement": "required",
+      "installed": true,
+      "path": "/usr/local/bin/gh",
+      "version": "gh version 2.88.1 (2026-03-12)",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "nmap",
+      "category": "RECON",
+      "rule08_requirement": "optional_dast",
+      "installed": true,
+      "path": "/usr/local/bin/nmap",
+      "version": "Nmap version 7.98 ( https://nmap.org )",
+      "needs_sudo": true,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "masscan",
+      "category": "RECON",
+      "rule08_requirement": "optional_dast",
+      "installed": true,
+      "path": "/usr/local/bin/masscan",
+      "version": "Masscan version 1.3.2 ( https://github.com/robertdavidgraham/masscan )",
+      "needs_sudo": true,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "naabu",
+      "category": "RECON",
+      "rule08_requirement": "optional_dast",
+      "installed": true,
+      "path": "/usr/local/bin/naabu",
+      "version": "___  ___  ___ _/ /  __ __",
+      "needs_sudo": true,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "subfinder",
+      "category": "RECON",
+      "rule08_requirement": "optional_dast",
+      "installed": true,
+      "path": "/usr/local/bin/subfinder",
+      "version": "[\u001b[34mINF\u001b[0m] Current Version: v2.13.0",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "sqlmap",
+      "category": "DAST_supplementary",
+      "rule08_requirement": "optional_dast",
+      "installed": true,
+      "path": "/usr/local/bin/sqlmap",
+      "version": "1.10.3#stable",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "ffuf",
+      "category": "DAST_supplementary",
+      "rule08_requirement": "optional_dast",
+      "installed": true,
+      "path": "/usr/local/bin/ffuf",
+      "version": "ffuf version: 2.1.0-dev",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "gobuster",
+      "category": "DAST_supplementary",
+      "rule08_requirement": "optional_dast",
+      "installed": true,
+      "path": "/usr/local/bin/gobuster",
+      "version": "No help topic for 'version'",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "whatweb",
+      "category": "DAST_supplementary",
+      "rule08_requirement": "optional_dast",
+      "installed": false,
+      "path": null,
+      "version": null,
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "wpscan",
+      "category": "DAST_supplementary",
+      "rule08_requirement": "optional_dast",
+      "installed": false,
+      "path": null,
+      "version": null,
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "httpx",
+      "category": "DAST_supplementary",
+      "rule08_requirement": "optional_dast",
+      "installed": true,
+      "path": "/usr/local/bin/httpx",
+      "version": "__    __  __       _  __",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "mmdc",
+      "category": "DocPipeline",
+      "rule08_requirement": "recommended",
+      "installed": true,
+      "path": "/usr/local/bin/mmdc",
+      "version": "11.12.0",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "pandoc",
+      "category": "DocPipeline",
+      "rule08_requirement": "recommended",
+      "installed": true,
+      "path": "/usr/local/bin/pandoc",
+      "version": "pandoc 3.9",
+      "needs_sudo": false,
+      "has_install_strategy": true
+    },
+    {
+      "tool": "github-api",
+      "category": "Posture",
+      "rule08_requirement": "required",
+      "installed": true,
+      "path": "jarvis-credentials/credentials.env",
+      "version": "token present (credentials.env)",
+      "needs_sudo": false,
+      "has_install_strategy": false,
+      "notes": "Read from jarvis-credentials/credentials.env (JARVIS single source of truth)"
+    },
+    {
+      "tool": "osv-api",
+      "category": "VersionMap",
+      "rule08_requirement": "required",
+      "installed": true,
+      "path": "/Users/GoodAI/go/bin/osv-scanner",
+      "version": "via osv-scanner",
+      "needs_sudo": false,
+      "has_install_strategy": false
+    }
+  ],
+  "missing": [
+    {
+      "tool": "zap-baseline.py",
+      "category": "DAST",
+      "requirement": "optional_dast",
+      "auto_installable": true
+    },
+    {
+      "tool": "whatweb",
+      "category": "DAST_supplementary",
+      "requirement": "optional_dast",
+      "auto_installable": true
+    },
+    {
+      "tool": "wpscan",
+      "category": "DAST_supplementary",
+      "requirement": "optional_dast",
+      "auto_installable": true
+    }
+  ]
+}

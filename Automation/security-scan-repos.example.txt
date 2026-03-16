@@ -1,0 +1,6 @@
+# One owner/repo per line. Blank lines and # comments ignored.
+# Use with --project-name so the assessment is a Project under ~/Cursor_Projects/Projects/:
+#   python3 Automation/security-scan-unified-workflow.py --project-name DFH-Payment-Repos-Security-Assessment --repos-file Automation/security-scan-repos.example.txt
+
+dfh-digital-insight/dbk-mm-payment-processor
+dfh-digital-insight/dbk-mm-instant-payments

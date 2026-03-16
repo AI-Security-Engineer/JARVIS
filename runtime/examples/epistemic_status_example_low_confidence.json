@@ -1,0 +1,118 @@
+{
+  "version": "1.0.0",
+  "session": {
+    "session_id": "session-2025-12-12-002",
+    "agent_id": "security-analyzer",
+    "model_id": "claude-3-5-sonnet",
+    "timestamp_utc": "2025-12-12T11:00:00Z",
+    "profile": "security",
+    "capabilities_used": [
+      "cap.security.analyze",
+      "cap.git.security"
+    ]
+  },
+  "epistemic_status": {
+    "known_facts": [
+      {
+        "statement": "Contrast Security MCP server is configured in mcp-master.json",
+        "evidence": [
+          {
+            "type": "repo_file",
+            "ref": "/home/augustine/Cursor_Projects/JARVIS/Integrations/mcp-harness/mcp-master.json",
+            "notes": "File contains contrast server entry",
+            "hash": "sha256:xyz789..."
+          }
+        ]
+      }
+    ],
+    "verified_claims": [],
+    "assumptions": [
+      {
+        "assumption": "Contrast Security MCP server requires valid API credentials",
+        "why_reasonable": "Most MCP servers require authentication, and Contrast is a security tool",
+        "impact_if_wrong": "high",
+        "how_to_verify": "Check Contrast MCP server documentation or attempt tool call and observe error"
+      },
+      {
+        "assumption": "Contrast Security MCP server can access vulnerability data for all applications",
+        "why_reasonable": "Security analysis tools typically have broad access",
+        "impact_if_wrong": "medium",
+        "how_to_verify": "Attempt to list applications and query vulnerabilities, check for permission errors"
+      }
+    ],
+    "unknowns": [
+      {
+        "unknown": "Contrast Security API credentials configuration",
+        "why_unknown": "No environment variables or configuration files found that specify Contrast credentials",
+        "risk_if_unresolved": "high",
+        "blocking": true
+      },
+      {
+        "unknown": "Which applications are available in Contrast for analysis",
+        "why_unknown": "No tool calls were made to Contrast MCP server to list applications",
+        "risk_if_unresolved": "medium",
+        "blocking": false
+      },
+      {
+        "unknown": "Contrast MCP server tool capabilities and parameters",
+        "why_unknown": "No tool registry or documentation was found describing Contrast MCP tools",
+        "risk_if_unresolved": "medium",
+        "blocking": false
+      }
+    ],
+    "validation_plan": [
+      {
+        "step": "Check for Contrast API credentials in environment or configuration",
+        "method": "Search for CONTRAST_* environment variables or config files",
+        "expected_output": "API key, service key, and API URL configuration",
+        "stop_condition": "If credentials not found, escalate to user for configuration"
+      },
+      {
+        "step": "Test Contrast MCP server connectivity",
+        "method": "Call contrast_get_applications tool (if available)",
+        "expected_output": "List of applications or clear error message",
+        "stop_condition": "If authentication fails, stop and request credentials"
+      },
+      {
+        "step": "Document Contrast MCP server tool capabilities",
+        "method": "Query MCP server for available tools or read tool registry",
+        "expected_output": "List of available tools with parameters",
+        "stop_condition": "If tool discovery fails, mark as unknown and proceed with caution"
+      }
+    ],
+    "boundaries": {
+      "in_scope": [
+        "Contrast Security MCP server configuration",
+        "Vulnerability analysis capabilities",
+        "Security reporting"
+      ],
+      "out_of_scope": [
+        "Contrast agent installation",
+        "Application instrumentation",
+        "Contrast platform administration"
+      ],
+      "non_goals": [
+        "Modifying Contrast server configuration",
+        "Creating new Contrast applications",
+        "Changing security policies"
+      ]
+    }
+  },
+  "confidence": {
+    "score": 0.45,
+    "confidence_level": "low",
+    "rationale": "Low confidence due to multiple high-risk unknowns, particularly around authentication and tool capabilities. Significant assumptions made about Contrast MCP server behavior without evidence.",
+    "drivers": [
+      "Missing authentication configuration (blocking unknown)",
+      "No tool calls made to verify server capabilities",
+      "Multiple assumptions about server behavior",
+      "No documentation or tool registry found for Contrast MCP"
+    ]
+  },
+  "safety": {
+    "risk_level": "high",
+    "requires_approval": true,
+    "blocked_reason": "Blocking unknown: Contrast Security API credentials not configured. Cannot proceed with security analysis without authentication.",
+    "hallucination_risk": "high"
+  }
+}

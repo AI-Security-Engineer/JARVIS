@@ -1,0 +1,8 @@
+---
+silver_host: 10.20.30.103
+silver_archive_dir: /home/augustine/jarvis-archive
+backup_script: "{{ ansible_env.HOME }}/jarvis-nightly-backup.sh"
+backup_time: "02:30"
+pocketbase_data: /var/lib/pocketbase
+scan_artifacts: "{{ ansible_env.HOME }}/Cursor_Projects/Projects"
+shared_outputs: "{{ ansible_env.HOME }}/Cursor_Projects/JARVIS/Shared-Outputs"

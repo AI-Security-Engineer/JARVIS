@@ -1,0 +1,25 @@
+# JARVIS Python Dependencies
+# Generated: 2025-11-08
+# Updated: 2025-11-08 (pinned versions for reproducibility)
+#
+# Core dependencies for JARVIS automation and tooling
+#
+# Install: uv pip install -r requirements.txt  (preferred, faster)
+# Or:      pip install -r requirements.txt
+
+# Document conversion
+python-docx==1.1.0
+markdown==3.5.1
+markdown2==2.5.4
+openpyxl==3.1.2
+
+# YAML parsing (for project configs and synchronization engine)
+PyYAML==6.0.2
+
+# Browser automation (for GitHub OAuth and web automation)
+playwright>=1.40.0
+
+# Note: Node.js dependencies are in package.json
+# Install with: npm install (or npm install -g @mermaid-js/mermaid-cli for global)
+#
+# After installing Playwright, run: playwright install chromium

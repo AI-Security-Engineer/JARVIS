@@ -1,0 +1,364 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jarvis.local/schemas/github_audit_evidence.schema.json",
+  "title": "GitHubAuditEvidence",
+  "description": "Schema for GitHub Enterprise audit evidence - comprehensive repository security assessment data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "audit_id",
+    "assessment_date",
+    "total_repositories",
+    "organizations",
+    "compliance_frameworks",
+    "metrics",
+    "findings",
+    "evidence_location"
+  ],
+  "properties": {
+    "audit_id": {
+      "type": "string",
+      "description": "Unique identifier for audit (UUID)",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "assessment_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Assessment completion date (ISO 8601)"
+    },
+    "assessment_period": {
+      "type": "object",
+      "description": "Assessment period",
+      "properties": {
+        "start_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "end_date": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "total_repositories": {
+      "type": "integer",
+      "description": "Total repositories assessed",
+      "minimum": 0
+    },
+    "organizations": {
+      "type": "integer",
+      "description": "Number of GitHub organizations",
+      "minimum": 0
+    },
+    "organization_list": {
+      "type": "array",
+      "description": "Full list of GitHub organization names in audit scope (single source for Snyk contributors count and other tooling)",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "compliance_frameworks": {
+      "type": "array",
+      "description": "Compliance frameworks assessed",
+      "items": {
+        "type": "string",
+        "enum": ["NIST-CSF-2.0", "FFIEC", "PCI-DSS-4.0", "OWASP-2025"]
+      },
+      "minItems": 1
+    },
+    "metrics": {
+      "type": "object",
+      "description": "Key audit metrics",
+      "required": [
+        "active_repositories",
+        "archived_repositories",
+        "control_gaps",
+        "compliance_rate",
+        "high_risk_repositories"
+      ],
+      "properties": {
+        "active_repositories": {
+          "type": "integer",
+          "description": "Number of active repositories",
+          "minimum": 0
+        },
+        "archived_repositories": {
+          "type": "integer",
+          "description": "Number of archived repositories",
+          "minimum": 0
+        },
+        "control_gaps": {
+          "type": "integer",
+          "description": "Total security control gaps identified",
+          "minimum": 0
+        },
+        "compliance_actions": {
+          "type": "integer",
+          "description": "Total compliance actions required",
+          "minimum": 0
+        },
+        "compliance_rate": {
+          "type": "number",
+          "description": "Overall compliance rate (0.00-100.00)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "high_risk_repositories": {
+          "type": "integer",
+          "description": "Number of high-risk repositories",
+          "minimum": 0
+        }
+      }
+    },
+    "organization_breakdown": {
+      "type": "array",
+      "description": "Repository count by organization",
+      "items": {
+        "type": "object",
+        "required": ["organization", "repository_count", "percentage"],
+        "properties": {
+          "organization": {
+            "type": "string",
+            "description": "GitHub organization name"
+          },
+          "repository_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "percentage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "active_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "archived_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "object",
+      "description": "Critical audit findings",
+      "required": ["critical", "high", "medium", "low"],
+      "properties": {
+        "critical": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["finding_id", "title", "description", "impact"],
+            "properties": {
+              "finding_id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "impact": {
+                "type": "string"
+              },
+              "affected_repositories": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "remediation_priority": {
+                "type": "string",
+                "enum": ["immediate", "30-days", "60-days", "90-days"]
+              }
+            }
+          }
+        },
+        "high": {
+          "type": "array",
+          "items": {
+            "$ref": "#/properties/findings/properties/critical/items"
+          }
+        },
+        "medium": {
+          "type": "array",
+          "items": {
+            "$ref": "#/properties/findings/properties/critical/items"
+          }
+        },
+        "low": {
+          "type": "array",
+          "items": {
+            "$ref": "#/properties/findings/properties/critical/items"
+          }
+        }
+      }
+    },
+    "risk_distribution": {
+      "type": "object",
+      "description": "Repository risk distribution",
+      "properties": {
+        "critical": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "high": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "medium": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "low": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "nist_csf_compliance": {
+      "type": "object",
+      "description": "NIST CSF 2.0 compliance by function",
+      "properties": {
+        "identify": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "protect": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "detect": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "respond": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "recover": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "overall": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "ffiec_compliance": {
+      "type": "object",
+      "description": "FFIEC compliance by domain",
+      "properties": {
+        "it_asset_management": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "access_control": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "change_management": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "vulnerability_management": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "incident_response": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "overall": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "evidence_location": {
+      "type": "object",
+      "description": "Locations of audit evidence",
+      "required": ["assessment_files", "organization_reports"],
+      "properties": {
+        "assessment_files": {
+          "type": "string",
+          "description": "Path to assessment YAML files"
+        },
+        "organization_reports": {
+          "type": "string",
+          "description": "Path to organization reports"
+        },
+        "owner_reports": {
+          "type": "string",
+          "description": "Path to owner compliance reports"
+        },
+        "executive_summary": {
+          "type": "string",
+          "description": "Path to executive summary"
+        },
+        "audit_package": {
+          "type": "string",
+          "description": "Path to complete audit package"
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "description": "Audit validation information",
+      "properties": {
+        "validation_date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "validation_status": {
+          "type": "string",
+          "enum": ["pending", "validated", "rejected"]
+        },
+        "validation_checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "check_name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": ["pass", "fail"]
+              },
+              "details": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record creation timestamp (ISO 8601)"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record last update timestamp (ISO 8601)"
+    }
+  }
+}

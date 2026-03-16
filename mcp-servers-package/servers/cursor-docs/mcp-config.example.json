@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "cursor-docs": {
+      "command": "tsx",
+      "args": [
+        "/home/tgg/Cursor_Projects/JARVIS/cursor-docs-mcp-server/index.ts"
+      ],
+      "description": "MCP server for accessing Cursor documentation from cursor.com/docs"
+    }
+  }
+}

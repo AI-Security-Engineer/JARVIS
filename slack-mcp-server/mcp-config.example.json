@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "slack": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "tsx",
+        "/path/to/JARVIS/slack-mcp-server/index.ts"
+      ],
+      "description": "Slack MCP Server - Search, messages, canvases, and user management",
+      "env": {
+        "SLACK_BOT_TOKEN": "xoxb-your-bot-token-here"
+      }
+    }
+  }
+}

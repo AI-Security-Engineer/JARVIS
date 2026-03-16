@@ -1,0 +1,514 @@
+{
+  "source": "jarvis-tool-bootstrap",
+  "generated_at": "2026-03-16T10:38:09.603958+00:00",
+  "host": "Reginas-iMac.local",
+  "user": "GoodAI",
+  "tools_checked": 32,
+  "tools_installed": 29,
+  "rule08_compliance_pct": 100.0,
+  "tools": [
+    {
+      "tool": "semgrep",
+      "category": "SAST",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/semgrep",
+      "version": "1.155.0",
+      "requires_sudo": false,
+      "rule08_requirement": "required"
+    },
+    {
+      "tool": "trivy",
+      "category": "SCA",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/trivy",
+      "version": "Version: 0.69.3",
+      "requires_sudo": false,
+      "rule08_requirement": "required"
+    },
+    {
+      "tool": "grype",
+      "category": "SCA",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/Users/GoodAI/go/bin/grype",
+      "version": "grype [not provided]",
+      "requires_sudo": false,
+      "rule08_requirement": "recommended"
+    },
+    {
+      "tool": "osv-scanner",
+      "category": "SCA",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/Users/GoodAI/go/bin/osv-scanner",
+      "version": "osv-scanner version: 1.9.2",
+      "requires_sudo": false,
+      "rule08_requirement": "required"
+    },
+    {
+      "tool": "dependency-check",
+      "category": "SCA",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/Users/GoodAI/.local/bin/dependency-check",
+      "version": "The operation couldn\u2019t be completed. Unable to locate a Java Runtime.",
+      "requires_sudo": false,
+      "rule08_requirement": "recommended"
+    },
+    {
+      "tool": "snyk",
+      "category": "SCA",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/Users/GoodAI/.local/bin/snyk",
+      "version": "1.1303.1",
+      "requires_sudo": false,
+      "rule08_requirement": "recommended"
+    },
+    {
+      "tool": "syft",
+      "category": "SBOM",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/Users/GoodAI/go/bin/syft",
+      "version": "syft [not provided]",
+      "requires_sudo": false,
+      "rule08_requirement": "required"
+    },
+    {
+      "tool": "nuclei",
+      "category": "DAST",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/nuclei",
+      "version": "[\u001b[34mINF\u001b[0m] Nuclei Engine Version: v3.7.1",
+      "requires_sudo": false,
+      "rule08_requirement": "optional_dast"
+    },
+    {
+      "tool": "nikto",
+      "category": "DAST",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/nikto",
+      "version": "Nikto 2.6.0 (LW 2.5)",
+      "requires_sudo": true,
+      "rule08_requirement": "optional_dast"
+    },
+    {
+      "tool": "hadolint",
+      "category": "Container",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/hadolint",
+      "version": "Haskell Dockerfile Linter 2.14.0",
+      "requires_sudo": false,
+      "rule08_requirement": "recommended"
+    },
+    {
+      "tool": "docker",
+      "category": "Container",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/docker",
+      "version": "Docker version 29.3.0, build 5927d80c76",
+      "requires_sudo": true,
+      "rule08_requirement": "recommended"
+    },
+    {
+      "tool": "docker-scout",
+      "category": "Container",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/Users/GoodAI/.local/bin/docker-scout",
+      "version": "\u001b[31mERROR  \u001b[0m unknown flag: --version",
+      "requires_sudo": true,
+      "rule08_requirement": "recommended"
+    },
+    {
+      "tool": "gitleaks",
+      "category": "Secrets",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/gitleaks",
+      "version": "gitleaks version 8.30.0",
+      "requires_sudo": false,
+      "rule08_requirement": "recommended"
+    },
+    {
+      "tool": "trufflehog",
+      "category": "Secrets",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/trufflehog",
+      "version": "trufflehog 3.93.8",
+      "requires_sudo": false,
+      "rule08_requirement": "recommended"
+    },
+    {
+      "tool": "checkov",
+      "category": "IaC",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/Users/GoodAI/.local/bin/checkov",
+      "version": "3.2.508",
+      "requires_sudo": false,
+      "rule08_requirement": "recommended"
+    },
+    {
+      "tool": "tfsec",
+      "category": "IaC",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/tfsec",
+      "version": "v1.28.14",
+      "requires_sudo": false,
+      "rule08_requirement": "recommended"
+    },
+    {
+      "tool": "gh",
+      "category": "Posture",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/gh",
+      "version": "gh version 2.88.1 (2026-03-12)",
+      "requires_sudo": false,
+      "rule08_requirement": "required"
+    },
+    {
+      "tool": "nmap",
+      "category": "RECON",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/nmap",
+      "version": "Nmap version 7.98 ( https://nmap.org )",
+      "requires_sudo": true,
+      "rule08_requirement": "optional_dast"
+    },
+    {
+      "tool": "masscan",
+      "category": "RECON",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/masscan",
+      "version": "Masscan version 1.3.2 ( https://github.com/robertdavidgraham/masscan )",
+      "requires_sudo": true,
+      "rule08_requirement": "optional_dast"
+    },
+    {
+      "tool": "naabu",
+      "category": "RECON",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/naabu",
+      "version": "___  ___  ___ _/ /  __ __",
+      "requires_sudo": true,
+      "rule08_requirement": "optional_dast"
+    },
+    {
+      "tool": "subfinder",
+      "category": "RECON",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/subfinder",
+      "version": "[\u001b[34mINF\u001b[0m] Current Version: v2.13.0",
+      "requires_sudo": false,
+      "rule08_requirement": "optional_dast"
+    },
+    {
+      "tool": "sqlmap",
+      "category": "DAST_supplementary",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/sqlmap",
+      "version": "1.10.3#stable",
+      "requires_sudo": false,
+      "rule08_requirement": "optional_dast"
+    },
+    {
+      "tool": "ffuf",
+      "category": "DAST_supplementary",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/ffuf",
+      "version": "ffuf version: 2.1.0-dev",
+      "requires_sudo": false,
+      "rule08_requirement": "optional_dast"
+    },
+    {
+      "tool": "gobuster",
+      "category": "DAST_supplementary",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/gobuster",
+      "version": "No help topic for 'version'",
+      "requires_sudo": false,
+      "rule08_requirement": "optional_dast"
+    },
+    {
+      "tool": "httpx",
+      "category": "DAST_supplementary",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/httpx",
+      "version": "__    __  __       _  __",
+      "requires_sudo": false,
+      "rule08_requirement": "optional_dast"
+    },
+    {
+      "tool": "mmdc",
+      "category": "DocPipeline",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/mmdc",
+      "version": "11.12.0",
+      "requires_sudo": false,
+      "rule08_requirement": "recommended"
+    },
+    {
+      "tool": "pandoc",
+      "category": "DocPipeline",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/usr/local/bin/pandoc",
+      "version": "pandoc 3.9",
+      "requires_sudo": false,
+      "rule08_requirement": "recommended"
+    },
+    {
+      "tool": "github-api",
+      "category": "Posture",
+      "interface": "CLI",
+      "installed": true,
+      "path": "jarvis-credentials/credentials.env",
+      "version": "token present (credentials.env)",
+      "requires_sudo": false,
+      "rule08_requirement": "required"
+    },
+    {
+      "tool": "osv-api",
+      "category": "VersionMap",
+      "interface": "CLI",
+      "installed": true,
+      "path": "/Users/GoodAI/go/bin/osv-scanner",
+      "version": "via osv-scanner",
+      "requires_sudo": false,
+      "rule08_requirement": "required"
+    }
+  ],
+  "by_category": {
+    "SAST": [
+      {
+        "tool": "semgrep",
+        "installed": true,
+        "path": "/usr/local/bin/semgrep",
+        "requires_sudo": false
+      }
+    ],
+    "SCA": [
+      {
+        "tool": "trivy",
+        "installed": true,
+        "path": "/usr/local/bin/trivy",
+        "requires_sudo": false
+      },
+      {
+        "tool": "grype",
+        "installed": true,
+        "path": "/Users/GoodAI/go/bin/grype",
+        "requires_sudo": false
+      },
+      {
+        "tool": "osv-scanner",
+        "installed": true,
+        "path": "/Users/GoodAI/go/bin/osv-scanner",
+        "requires_sudo": false
+      },
+      {
+        "tool": "dependency-check",
+        "installed": true,
+        "path": "/Users/GoodAI/.local/bin/dependency-check",
+        "requires_sudo": false
+      },
+      {
+        "tool": "snyk",
+        "installed": true,
+        "path": "/Users/GoodAI/.local/bin/snyk",
+        "requires_sudo": false
+      }
+    ],
+    "SBOM": [
+      {
+        "tool": "syft",
+        "installed": true,
+        "path": "/Users/GoodAI/go/bin/syft",
+        "requires_sudo": false
+      }
+    ],
+    "DAST": [
+      {
+        "tool": "nuclei",
+        "installed": true,
+        "path": "/usr/local/bin/nuclei",
+        "requires_sudo": false
+      },
+      {
+        "tool": "nikto",
+        "installed": true,
+        "path": "/usr/local/bin/nikto",
+        "requires_sudo": true
+      }
+    ],
+    "Container": [
+      {
+        "tool": "hadolint",
+        "installed": true,
+        "path": "/usr/local/bin/hadolint",
+        "requires_sudo": false
+      },
+      {
+        "tool": "docker",
+        "installed": true,
+        "path": "/usr/local/bin/docker",
+        "requires_sudo": true
+      },
+      {
+        "tool": "docker-scout",
+        "installed": true,
+        "path": "/Users/GoodAI/.local/bin/docker-scout",
+        "requires_sudo": true
+      }
+    ],
+    "Secrets": [
+      {
+        "tool": "gitleaks",
+        "installed": true,
+        "path": "/usr/local/bin/gitleaks",
+        "requires_sudo": false
+      },
+      {
+        "tool": "trufflehog",
+        "installed": true,
+        "path": "/usr/local/bin/trufflehog",
+        "requires_sudo": false
+      }
+    ],
+    "IaC": [
+      {
+        "tool": "checkov",
+        "installed": true,
+        "path": "/Users/GoodAI/.local/bin/checkov",
+        "requires_sudo": false
+      },
+      {
+        "tool": "tfsec",
+        "installed": true,
+        "path": "/usr/local/bin/tfsec",
+        "requires_sudo": false
+      }
+    ],
+    "Posture": [
+      {
+        "tool": "gh",
+        "installed": true,
+        "path": "/usr/local/bin/gh",
+        "requires_sudo": false
+      },
+      {
+        "tool": "github-api",
+        "installed": true,
+        "path": "jarvis-credentials/credentials.env",
+        "requires_sudo": false
+      }
+    ],
+    "RECON": [
+      {
+        "tool": "nmap",
+        "installed": true,
+        "path": "/usr/local/bin/nmap",
+        "requires_sudo": true
+      },
+      {
+        "tool": "masscan",
+        "installed": true,
+        "path": "/usr/local/bin/masscan",
+        "requires_sudo": true
+      },
+      {
+        "tool": "naabu",
+        "installed": true,
+        "path": "/usr/local/bin/naabu",
+        "requires_sudo": true
+      },
+      {
+        "tool": "subfinder",
+        "installed": true,
+        "path": "/usr/local/bin/subfinder",
+        "requires_sudo": false
+      }
+    ],
+    "DAST_supplementary": [
+      {
+        "tool": "sqlmap",
+        "installed": true,
+        "path": "/usr/local/bin/sqlmap",
+        "requires_sudo": false
+      },
+      {
+        "tool": "ffuf",
+        "installed": true,
+        "path": "/usr/local/bin/ffuf",
+        "requires_sudo": false
+      },
+      {
+        "tool": "gobuster",
+        "installed": true,
+        "path": "/usr/local/bin/gobuster",
+        "requires_sudo": false
+      },
+      {
+        "tool": "httpx",
+        "installed": true,
+        "path": "/usr/local/bin/httpx",
+        "requires_sudo": false
+      }
+    ],
+    "DocPipeline": [
+      {
+        "tool": "mmdc",
+        "installed": true,
+        "path": "/usr/local/bin/mmdc",
+        "requires_sudo": false
+      },
+      {
+        "tool": "pandoc",
+        "installed": true,
+        "path": "/usr/local/bin/pandoc",
+        "requires_sudo": false
+      }
+    ],
+    "VersionMap": [
+      {
+        "tool": "osv-api",
+        "installed": true,
+        "path": "/Users/GoodAI/go/bin/osv-scanner",
+        "requires_sudo": false
+      }
+    ]
+  },
+  "sudo_environment": {
+    "sudo_available": true,
+    "passwordless_sudo": false,
+    "sudo_mode": "auto"
+  },
+  "preference": "Use CLI tools for Cursor/workflows; prefer non-interactive flags.",
+  "docs": "Documentation/KALI-SECURITY-TOOLING.md",
+  "base_pipeline": "Automation/run-security-scan-pipeline.py",
+  "extended_pipeline": "Automation/extended_scan_tools.py",
+  "dast_runner": "Automation/run-dast-via-kali.py",
+  "github_assessment": "Automation/assess-github-repo.py",
+  "rule": ".cursor/rules/08-appsec-pipeline-and-risk-acceptance.md",
+  "bootstrap": "Automation/jarvis-tool-bootstrap.py"
+}

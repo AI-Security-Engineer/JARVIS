@@ -1,0 +1,17 @@
+[Unit]
+Description=JARVIS Monthly Model Benchmark
+After=network.target
+
+[Service]
+Type=oneshot
+User=augustine
+WorkingDirectory=/home/augustine/Cursor_Projects/JARVIS
+ExecStart=/usr/bin/python3 /home/augustine/Cursor_Projects/JARVIS/Automation/scheduled_benchmark.py
+StandardOutput=journal
+StandardError=journal
+
+# Environment variables for API keys (loaded from file)
+EnvironmentFile=-/home/augustine/.config/jarvis/benchmark.env
+
+[Install]
+WantedBy=multi-user.target

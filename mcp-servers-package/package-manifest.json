@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0",
+  "created": "2025-12-01T19:54:22.040Z",
+  "sourceSystem": {
+    "platform": "linux",
+    "nodeVersion": "v18.20.4",
+    "cursorConfigPath": "/home/augustine/.cursor/mcp.json"
+  },
+  "servers": [
+    {
+      "name": "jarvis",
+      "config": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "tsx",
+          "${JARVIS_ROOT}/jarvis-mcp-server/index.ts"
+        ],
+        "description": "JARVIS MCP Server - Intelligent Project Manager AI Agent as MCP Server",
+        "env": {
+          "JARVIS_ROOT": "${JARVIS_ROOT}"
+        }
+      },
+      "sourcePath": "jarvis-mcp-server",
+      "dependencies": [
+        "@modelcontextprotocol/sdk",
+        "axios",
+        "cheerio",
+        "zod"
+      ]
+    },
+    {
+      "name": "cursor-docs",
+      "config": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "tsx",
+          "${JARVIS_ROOT}/cursor-docs-mcp-server/index.ts"
+        ],
+        "description": "MCP server for accessing Cursor documentation",
+        "env": {}
+      },
+      "sourcePath": "cursor-docs-mcp-server",
+      "dependencies": [
+        "@modelcontextprotocol/sdk",
+        "axios",
+        "cheerio",
+        "zod"
+      ]
+    },
+    {
+      "name": "MS Learn Docs",
+      "config": {
+        "url": "https://learn.microsoft.com/api/mcp",
+        "headers": {}
+      }
+    },
+    {
+      "name": "Browser Use",
+      "config": {
+        "url": "https://docs.browser-use.com/mcp",
+        "headers": {}
+      }
+    },
+    {
+      "name": "Cursor_MCP",
+      "config": {
+        "command": "${PYTHON_PATH}",
+        "args": [
+          "-m",
+          "cursor_mcp_server.server"
+        ],
+        "env": {
+          "PYTHONPATH": "${PYTHON_PROJECT_PATH}"
+        }
+      }
+    },
+    {
+      "name": "Atlassian",
+      "config": {
+        "command": "npx mcp-remote https://mcp.atlassian.com/v1/sse",
+        "env": {},
+        "args": []
+      }
+    }
+  ],
+  "jarvisRoot": "${JARVIS_ROOT}"
+}

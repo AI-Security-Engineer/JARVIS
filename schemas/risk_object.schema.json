@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jarvis.local/schemas/risk_object.schema.json",
+  "title": "RiskObject",
+  "description": "Schema for Risk Object - Risk management and tracking",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "risk_id",
+    "description",
+    "severity",
+    "likelihood",
+    "impact",
+    "risk_score",
+    "owner",
+    "status"
+  ],
+  "properties": {
+    "risk_id": {
+      "type": "string",
+      "description": "Unique risk identifier (UUID)",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "examples": ["550e8400-e29b-41d4-a716-446655440000"]
+    },
+    "title": {
+      "type": "string",
+      "description": "Short risk title",
+      "minLength": 5,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed risk description",
+      "minLength": 10
+    },
+    "related_controls": {
+      "type": "array",
+      "description": "Array of control IDs related to this risk",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z0-9\\-\\.]+$"
+      },
+      "uniqueItems": true
+    },
+    "severity": {
+      "type": "string",
+      "description": "Risk severity level",
+      "enum": ["critical", "high", "medium", "low"]
+    },
+    "likelihood": {
+      "type": "string",
+      "description": "Likelihood of risk occurring",
+      "enum": ["high", "medium", "low"]
+    },
+    "impact": {
+      "type": "string",
+      "description": "Impact if risk occurs",
+      "enum": ["high", "medium", "low"]
+    },
+    "risk_score": {
+      "type": "integer",
+      "description": "Calculated risk score (severity × likelihood × impact)",
+      "minimum": 1,
+      "maximum": 27
+    },
+    "risk_category": {
+      "type": "string",
+      "description": "Risk category",
+      "enum": ["security", "compliance", "operational", "financial", "reputational", "strategic", "technical"]
+    },
+    "mitigation": {
+      "type": "string",
+      "description": "Mitigation strategy or actions"
+    },
+    "mitigation_status": {
+      "type": "string",
+      "description": "Status of mitigation efforts",
+      "enum": ["planned", "in_progress", "implemented", "verified", "not_started"]
+    },
+    "owner": {
+      "type": "string",
+      "description": "Risk owner (person name)",
+      "minLength": 1
+    },
+    "owner_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Risk owner email"
+    },
+    "status": {
+      "type": "string",
+      "description": "Current risk status",
+      "enum": ["open", "accepted", "mitigated", "closed", "monitoring"]
+    },
+    "evidence_links": {
+      "type": "array",
+      "description": "Array of evidence IDs supporting this risk",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "uniqueItems": true
+    },
+    "acceptance": {
+      "type": "object",
+      "description": "Risk acceptance information",
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_reason": {
+          "type": "string",
+          "description": "Reason for accepting risk"
+        },
+        "accepted_by": {
+          "type": "string",
+          "description": "Person who accepted risk"
+        },
+        "accepted_by_email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email of person who accepted risk"
+        },
+        "accepted_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Risk acceptance date (ISO 8601)"
+        },
+        "review_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Next review date for accepted risk"
+        },
+        "compensating_controls": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Compensating controls for accepted risk"
+        }
+      }
+    },
+    "residual_risk": {
+      "type": "object",
+      "description": "Residual risk after mitigation",
+      "additionalProperties": false,
+      "properties": {
+        "severity": {
+          "type": "string",
+          "enum": ["critical", "high", "medium", "low"]
+        },
+        "likelihood": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "impact": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "risk_score": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 27
+        }
+      }
+    },
+    "identified_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When risk was identified (ISO 8601)"
+    },
+    "target_closure_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Target date for risk closure"
+    },
+    "actual_closure_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Actual risk closure date (ISO 8601)"
+    },
+    "jira_ticket": {
+      "type": "string",
+      "description": "JIRA ticket ID for risk tracking"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes about the risk"
+    },
+    "audit_trail": {
+      "type": "array",
+      "description": "Audit trail of risk changes",
+      "items": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "changed_by": {
+            "type": "string"
+          },
+          "change_type": {
+            "type": "string",
+            "enum": ["created", "updated", "status_changed", "accepted", "mitigated", "closed"]
+          },
+          "details": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record creation timestamp (ISO 8601)"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record last update timestamp (ISO 8601)"
+    }
+  }
+}

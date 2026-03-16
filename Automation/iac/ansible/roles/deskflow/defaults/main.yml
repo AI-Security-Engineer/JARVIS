@@ -1,0 +1,4 @@
+---
+# Deskflow — mouse/keyboard sharing. Start at session for all SIGIL nodes.
+# CommandCenter uses Flatpak; other nodes use apt package.
+deskflow_exec: "deskflow"

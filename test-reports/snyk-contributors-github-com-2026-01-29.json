@@ -1,0 +1,10 @@
+Running: snyk-scm-contributors-count github --token *** --orgs <from GitHub audit> --json
+{
+    "privateRepoList": [],
+    "publicRepoList": [],
+    "contributorsCount": 0,
+    "repoCount": 0,
+    "undefinedRepoList": [],
+    "exclusionCount": 0,
+    "contributorsDetails": []
+}

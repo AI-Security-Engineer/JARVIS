@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "agent_id": "github-evidence-analyzer",
+  "model_id": "claude-3-5-sonnet",
+  "capability_used": "cap.git.read",
+  "findings": {
+    "summary": "GitHub MCP server is properly integrated into JARVIS harness with multi-account support",
+    "details": [
+      "GitHub MCP server wrapper script uses GitHub CLI hostname aliases",
+      "Tool profiles include github_work and github_personal servers",
+      "Configuration files are properly structured and documented"
+    ],
+    "evidence_refs": [
+      {
+        "type": "file",
+        "ref": "/home/augustine/Cursor_Projects/JARVIS/Integrations/mcp-harness/mcp-master.json"
+      },
+      {
+        "type": "file",
+        "ref": "/home/augustine/Cursor_Projects/JARVIS/Integrations/mcp-harness/tool-profiles.yaml"
+      },
+      {
+        "type": "file",
+        "ref": "/home/augustine/Cursor_Projects/JARVIS/Integrations/mcp-harness/github-mcp-wrapper.sh"
+      }
+    ]
+  },
+  "risk_flags": [
+    {
+      "flag": "AUTHENTICATION_STATUS_UNKNOWN",
+      "severity": "low",
+      "description": "GitHub CLI authentication status for hostname aliases not verified",
+      "mitigation": "Run 'gh auth status --hostname github-work' and 'gh auth status --hostname github-personal' to verify"
+    }
+  ],
+  "recommendation": {
+    "action": "Verify GitHub CLI authentication for both work and personal accounts",
+    "rationale": "Multi-account support depends on proper GitHub CLI authentication setup",
+    "alternatives": [
+      "Use setup-github-mcp-auth.sh script to configure authentication",
+      "Manually authenticate using 'gh auth login --hostname github.com --hostname-alias github-work --web'"
+    ]
+  },
+  "confidence_score": 0.85,
+  "epistemic_status_ref": "file:///home/augustine/Cursor_Projects/JARVIS/runtime/examples/epistemic_status_example_high_confidence.json",
+  "timestamp_utc": "2025-12-12T10:00:00Z",
+  "execution_context": {
+    "profile": "security_github",
+    "workspace_path": "/home/augustine/Cursor_Projects/JARVIS",
+    "project_name": "GitHub-Organization-Security"
+  }
+}

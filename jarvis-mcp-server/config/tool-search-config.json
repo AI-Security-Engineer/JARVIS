@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0",
+  "enabled": "auto",
+  "description": "Tool Search Feature Configuration",
+  "tool_search": {
+    "variant": "bm25",
+    "preferred_variant": "bm25",
+    "fallback_variant": "regex",
+    "max_results": 5,
+    "min_results": 3
+  },
+  "defer_loading": {
+    "default": true,
+    "always_loaded_tools": [
+      "jarvis_read_file",
+      "jarvis_write_file",
+      "jarvis_get_current_time",
+      "jarvis_list_directory",
+      "jarvis_web_search"
+    ]
+  },
+  "model_compatibility": {
+    "auto_detect": true,
+    "fallback_to_synchronous": true,
+    "log_compatibility": true
+  },
+  "performance": {
+    "cache_enabled": true,
+    "cache_ttl_seconds": 300,
+    "max_query_length": 200
+  },
+  "logging": {
+    "enabled": true,
+    "level": "info",
+    "log_queries": true,
+    "log_results": true,
+    "sanitize_logs": true
+  }
+}

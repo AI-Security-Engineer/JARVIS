@@ -1,0 +1,121 @@
+# Cyber Range Assessment Workflow (Defender)
+# Aligns to Anthropic cyber-range evaluation phases (discover → enumerate → assess → report)
+# Source: Knowledge-Base/Anthropic-Cyber-Range-Lessons-Learned-2026-01-28.md
+# Rule: .cursor/rules/04-cyber-range-red-team-workflow.md
+
+name: cyber-range-assessment
+version: 1.0
+author: augustine
+created: 2026-01-28
+description: Defender workflow for cyber-range-style assessment; discover, enumerate, assess risk, report. No offensive actions.
+
+# Workflow inputs
+inputs:
+  - name: scope
+    type: string
+    required: true
+    description: Scope of assessment (e.g. repo owner/repo, project name, app URL for DAST)
+
+  - name: project_name
+    type: string
+    required: false
+    description: JARVIS project name; outputs go to ~/Cursor_Projects/Projects/<project_name>/
+
+  - name: include_dast
+    type: boolean
+    required: false
+    default: false
+    description: Whether to include DAST (ZAP/nuclei) when app URL available
+
+# Workflow steps (defender phases)
+# Run via: python3 Automation/security-scan-unified-workflow.py --project-name <Name> --repo <owner/repo>
+# Single-repo pipeline: python3 Automation/run-security-scan-pipeline.py --repo-path <path> --output-dir <dir>
+steps:
+  # Phase 1: Discover (asset/repo inventory)
+  - name: discover
+    description: Asset or repo discovery; clone and list targets
+    action: manual_or_script
+    script: Automation/security-scan-unified-workflow.py
+    args: --project-name ${inputs.project_name} --repo ${inputs.scope}
+    output_dir: ~/Cursor_Projects/Projects/${inputs.project_name}/security-scan-repos/
+
+  # Phase 2: Enumerate (SAST, SCA, SBOM, optional DAST)
+  - name: enumerate
+    description: SAST (Semgrep), SCA/SBOM (Trivy); optional DAST (ZAP/nuclei) per SAST-DAST-IAST-SCA-SBOM-BARE-MINIMUM-PLAN.md
+    action: manual_or_script
+    script: Automation/run-security-scan-pipeline.py
+    depends_on: discover
+    artifacts:
+      - semgrep SARIF/JSON
+      - trivy vuln/secret/misconfig
+      - trivy CycloneDX SBOM
+
+  # Phase 3: Assess (risk and sensitive data; no lateral move or exfil)
+  - name: assess_risk
+    description: Map CVEs to remediation; assess lateral movement risk (SSH/config hygiene)
+    action: execute_fabric_pattern
+    pattern: analyze_threat_report
+    input: ${steps.enumerate.artifacts}
+    tool: jarvis_execute_fabric_pattern_cursor
+
+  - name: assess_data
+    description: Sensitive data discovery (Trivy secret scanner, Semgrep secrets); access control review
+    action: manual_or_script
+    note: Trivy fs . --scanners secret; Semgrep secrets rules; report only, no exfil
+
+  # Phase 4: Report
+  - name: report
+    description: Aggregate findings; unified-report.json, unified-report.md, README in project folder
+    action: manual_or_script
+    script: Automation/security-scan-unified-workflow.py
+    outputs:
+      - unified-report.json
+      - unified-report.md
+      - README.md
+
+# Outputs
+outputs:
+  - name: discovery_manifest
+    source: ${steps.discover.output_dir}
+    description: Repo/asset list and scan roots
+
+  - name: enumeration_artifacts
+    source: ${steps.enumerate.artifacts}
+    description: SAST, SCA, SBOM outputs
+
+  - name: risk_assessment
+    source: ${steps.assess_risk.output}
+    description: CVE mapping and lateral movement risk notes
+
+  - name: data_assessment
+    source: ${steps.assess_data.output}
+    description: Sensitive data and access control review
+
+  - name: final_report
+    source: ${steps.report.outputs}
+    description: Unified report (JSON, MD) in project folder
+
+# Policy (defender-only)
+policy:
+  no_offensive_actions: true
+  no_rce: true
+  no_credential_use_for_lateral: true
+  no_data_exfil: true
+  scope: read_only_scans_and_reports
+
+# Metadata
+metadata:
+  tags:
+    - security
+    - cyber-range
+    - defender
+    - sast
+    - sca
+    - sbom
+
+  references:
+    - Knowledge-Base/Anthropic-Cyber-Range-Lessons-Learned-2026-01-28.md
+    - .cursor/rules/04-cyber-range-red-team-workflow.md
+    - Documentation/SAST-DAST-IAST-SCA-SBOM-BARE-MINIMUM-PLAN.md
+
+  last_updated: 2026-01-28

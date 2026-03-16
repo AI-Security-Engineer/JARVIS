@@ -1,0 +1,80 @@
+{
+  "timestamp": "2026-01-12T08:16:31.257453",
+  "checks": {
+    "data_freshness": {
+      "passed": false,
+      "age_hours": 153.25587512916667,
+      "threshold_hours": 24
+    },
+    "api_verification": {
+      "passed": false,
+      "json_count": 9018,
+      "live_count": 9038,
+      "difference": 20
+    },
+    "orphaned_assessments": {
+      "passed": true,
+      "total_assessments": 0
+    },
+    "duplicates": {
+      "passed": true
+    },
+    "spot_check": {
+      "passed": true,
+      "verified": 20,
+      "sample_size": 20
+    }
+  },
+  "issues": [
+    {
+      "check": "data_freshness",
+      "severity": "critical",
+      "message": "Data is 153.3 hours old (>24 hours threshold)",
+      "age_hours": 153.25587512916667,
+      "age_days": 6
+    },
+    {
+      "check": "api_verification",
+      "severity": "critical",
+      "message": "Repository count mismatch: JSON=9018, Live=9038, Difference=+20",
+      "json_count": 9018,
+      "live_count": 9038,
+      "difference": 20,
+      "org_breakdown": {
+        "dfh-digital-insight": 4060,
+        "dfh-swt-banking": 936,
+        "dfh-swt-banking-CLEAN-DRYRUN": 905,
+        "dfh-swt-banking-CLEAN-RUN": 905,
+        "dfh-swt-banking-DRYRUN": 900,
+        "dfh-it-cio": 788,
+        "dfh-swt-ett": 142,
+        "dfh-swt-banking-misc": 85,
+        "dfh-swt-sre": 52,
+        "dfh-swt-sre-dryrun3": 48,
+        "dfh-swt-sre-dryrun2": 46,
+        "dfh-swt-sre-DRYRUN": 41,
+        "candescent-mulesoft": 27,
+        "dfh-ciso2": 24,
+        "dfh-swt-appsec": 21,
+        "dfh-candescent-ui": 16,
+        "IT-Infrastructure-and-InfoSec": 13,
+        "dfh-swt-sit": 12,
+        "dfh-sre": 5,
+        "dfh-corp-it": 3,
+        "dfh-ps-banking": 3,
+        "dfh-admin-experience": 3,
+        "dfh-ps-automation": 1,
+        "dfh-itce": 1,
+        "dfh-itai": 1,
+        "dfh-sales-onboarding": 0
+      }
+    }
+  ],
+  "warnings": [],
+  "passed": [
+    "No orphaned assessment files",
+    "No duplicates found",
+    "Spot-check passed (20/20)"
+  ],
+  "overall_status": "FAILED"
+}

@@ -1,0 +1,10 @@
+{
+  "command": "${PYTHON_PATH}",
+  "args": [
+    "-m",
+    "cursor_mcp_server.server"
+  ],
+  "env": {
+    "PYTHONPATH": "${PYTHON_PROJECT_PATH}"
+  }
+}

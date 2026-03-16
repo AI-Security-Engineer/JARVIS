@@ -1,0 +1,24 @@
+{
+  "agent_id": "github-evidence-analyzer",
+  "task": "Continue GitHub repository security assessment for FFIEC audit. Screenshot recapture is complete (240/240). Next phases: 1) Vision-based analysis of all 381 repository screenshots to extract metadata, 2) NIST CSF 2.0 control assessment, 3) FFIEC compliance scoring, 4) Generate audit-ready reports. Critical finding: Many repositories return 404 errors indicating asset lifecycle management deficiency - must be prominently documented.",
+  "model": "claude-3-5-sonnet",
+  "qa_model": "gpt-4o",
+  "context_files": [
+    "Projects/GitHub-Organization-Security/reports/AGENT-HANDOFF-SCREENSHOT-RECAPTURE-COMPLETE-2025-12-12.md",
+    "Projects/GitHub-Organization-Security/reports/screenshot-recapture-queue.json",
+    "Projects/GitHub-Organization-Security/reports/FFIEC-AUDIT-APPROACH.md",
+    "Projects/GitHub-Organization-Security/scripts/vision-based-screenshot-analysis.py"
+  ],
+  "compliance_frameworks": [
+    "NIST CSF 2.0",
+    "FFIEC"
+  ],
+  "deliverable_spec": "Audit-ready reports for FFIEC auditors including: 1) Executive summary, 2) Detailed compliance assessment with NIST CSF 2.0 mapping, 3) FFIEC compliance scores, 4) Critical findings report (404 errors, asset management), 5) Evidence package with all 381 screenshots and assessment files, 6) Remediation recommendations.",
+  "deadline": "2025-12-15",
+  "project_name": "GitHub-Organization-Security",
+  "handoff_reason": "task_complete",
+  "current_status": "Screenshot recapture phase complete (240/240). All evidence integrity issues resolved. Organization mapping corrected (91 repos). Ready for vision analysis and compliance assessment phases.",
+  "created_at": "2025-12-12T05:21:03.822042",
+  "created_date": "2025-12-12",
+  "version": "1.0"
+}

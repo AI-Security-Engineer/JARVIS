@@ -1,0 +1,167 @@
+# Nmap 7.93 scan initiated Wed Dec 24 08:36:30 2025 as: nmap -vvv -p 8161,61611 -4 -Pn -sV -O -A --script=banner,vuln -vvvvv -oA ActiveMQ 35.184.139.130
+Nmap scan report for 130.139.184.35.bc.googleusercontent.com (35.184.139.130)
+Host is up, received user-set (0.10s latency).
+Scanned at 2025-12-24 08:36:41 HST for 36s
+
+PORT      STATE SERVICE      REASON         VERSION
+8161/tcp  open  patrol-snmp? syn-ack ttl 54
+| fingerprint-strings:
+|   DNSStatusRequestTCP, DNSVersionBindReqTCP:
+|     HTTP/1.1 400 Bad Request
+|     Content-Type: text/html;charset=iso-8859-1
+|     Content-Length: 69
+|     Connection: close
+|     <h1>Bad Message 400</h1><pre>reason: Illegal character CNTL=0x0</pre>
+|   GetRequest:
+|     HTTP/1.1 302 Found
+|     Date: Wed, 24 Dec 2025 18:36:53 GMT
+|     X-FRAME-OPTIONS: SAMEORIGIN
+|     X-XSS-Protection: 1; mode=block
+|     X-Content-Type-Options: nosniff
+|     Location: http://10.129.0.231:8161/index.html
+|     Content-Length: 0
+|   HTTPOptions:
+|     HTTP/1.1 404 Not Found
+|     Date: Wed, 24 Dec 2025 18:36:53 GMT
+|     X-FRAME-OPTIONS: SAMEORIGIN
+|     X-XSS-Protection: 1; mode=block
+|     X-Content-Type-Options: nosniff
+|   Help:
+|     HTTP/1.1 400 Bad Request
+|     Content-Type: text/html;charset=iso-8859-1
+|     Content-Length: 49
+|     Connection: close
+|     <h1>Bad Message 400</h1><pre>reason: No URI</pre>
+|   RPCCheck:
+|     HTTP/1.1 400 Bad Request
+|     Content-Type: text/html;charset=iso-8859-1
+|     Content-Length: 71
+|     Connection: close
+|     <h1>Bad Message 400</h1><pre>reason: Illegal character OTEXT=0x80</pre>
+|   RTSPRequest:
+|     HTTP/1.1 505 HTTP Version Not Supported
+|     Content-Type: text/html;charset=iso-8859-1
+|     Content-Length: 58
+|     Connection: close
+|     <h1>Bad Message 505</h1><pre>reason: Unknown Version</pre>
+|   SSLSessionReq:
+|     HTTP/1.1 400 Bad Request
+|     Content-Type: text/html;charset=iso-8859-1
+|     Content-Length: 70
+|     Connection: close
+|     <h1>Bad Message 400</h1><pre>reason: Illegal character CNTL=0x16</pre>
+|   TerminalServerCookie:
+|     HTTP/1.1 400 Bad Request
+|     Content-Type: text/html;charset=iso-8859-1
+|     Content-Length: 69
+|     Connection: close
+|_    <h1>Bad Message 400</h1><pre>reason: Illegal character CNTL=0x3</pre>
+61611/tcp open  apachemq     syn-ack ttl 53 ActiveMQ OpenWire transport
+| banner: \x00\x00\x01Q\x01ActiveMQ\x00\x00\x00\x0C\x01\x00\x00\x01?\x00\
+| x00\x00\x0D\x00\x11StackTraceEnabled\x01\x01\x00\x0FPlatformDetails\x09
+| \x00\x04Java\x00\x0CCacheEnabled\x01\x01\x00\x11TcpNoDelayEnabled\x01\x
+| 01\x00\x12SizePrefixDisabled\x01\x00\x00\x09CacheSize\x05\x00\x00\x04\x
+| 00\x00\x0CProviderName\x09\x00\x08ActiveMQ\x00\x14TightEncodingEnabled\
+| x01\x01\x00\x0CMaxFrameSize\x06\x00\x00\x00\x00\x06@\x00\x00\x00\x15Max
+| InactivityDuration\x06\x00\x00\x00\x00\x00\x00u0\x00 MaxInactivityDurat
+| ionInitalDelay\x06\x00\x00\x00\x00\x00\x00'\x10\x00\x13MaxFrameSizeEnab
+|_led\x01\x01\x00\x0FProviderVersion\x09\x00\x056.1.0
+| fingerprint-strings:
+|   NULL:
+|     ActiveMQ
+|     StackTraceEnabled
+|     PlatformDetails
+|     Java
+|     CacheEnabled
+|     TcpNoDelayEnabled
+|     SizePrefixDisabled
+|     CacheSize
+|     ProviderName
+|     ActiveMQ
+|     TightEncodingEnabled
+|     MaxFrameSize
+|     MaxInactivityDuration
+|     MaxInactivityDurationInitalDelay
+|     MaxFrameSizeEnabled
+|     ProviderVersion
+|_    6.1.0
+2 services unrecognized despite returning data. If you know the service/version, please submit the following fingerprints at https://nmap.org/cgi-bin/submit.cgi?new-service :
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port8161-TCP:V=7.93%I=7%D=12/24%Time=694C32C5%P=x86_64-pc-linux-gnu%r(G
+SF:etRequest,DC,"HTTP/1\.1\x20302\x20Found\r\nDate:\x20Wed,\x2024\x20Dec\x
+SF:202025\x2018:36:53\x20GMT\r\nX-FRAME-OPTIONS:\x20SAMEORIGIN\r\nX-XSS-Pr
+SF:otection:\x201;\x20mode=block\r\nX-Content-Type-Options:\x20nosniff\r\n
+SF:Location:\x20http://10\.129\.0\.231:8161/index\.html\r\nContent-Length:
+SF:\x200\r\n\r\n")%r(HTTPOptions,9E,"HTTP/1\.1\x20404\x20Not\x20Found\r\nD
+SF:ate:\x20Wed,\x2024\x20Dec\x202025\x2018:36:53\x20GMT\r\nX-FRAME-OPTIONS
+SF::\x20SAMEORIGIN\r\nX-XSS-Protection:\x201;\x20mode=block\r\nX-Content-T
+SF:ype-Options:\x20nosniff\r\n\r\n")%r(RTSPRequest,B8,"HTTP/1\.1\x20505\x2
+SF:0HTTP\x20Version\x20Not\x20Supported\r\nContent-Type:\x20text/html;char
+SF:set=iso-8859-1\r\nContent-Length:\x2058\r\nConnection:\x20close\r\n\r\n
+SF:<h1>Bad\x20Message\x20505</h1><pre>reason:\x20Unknown\x20Version</pre>"
+SF:)%r(RPCCheck,B6,"HTTP/1\.1\x20400\x20Bad\x20Request\r\nContent-Type:\x2
+SF:0text/html;charset=iso-8859-1\r\nContent-Length:\x2071\r\nConnection:\x
+SF:20close\r\n\r\n<h1>Bad\x20Message\x20400</h1><pre>reason:\x20Illegal\x2
+SF:0character\x20OTEXT=0x80</pre>")%r(DNSVersionBindReqTCP,B4,"HTTP/1\.1\x
+SF:20400\x20Bad\x20Request\r\nContent-Type:\x20text/html;charset=iso-8859-
+SF:1\r\nContent-Length:\x2069\r\nConnection:\x20close\r\n\r\n<h1>Bad\x20Me
+SF:ssage\x20400</h1><pre>reason:\x20Illegal\x20character\x20CNTL=0x0</pre>
+SF:")%r(DNSStatusRequestTCP,B4,"HTTP/1\.1\x20400\x20Bad\x20Request\r\nCont
+SF:ent-Type:\x20text/html;charset=iso-8859-1\r\nContent-Length:\x2069\r\nC
+SF:onnection:\x20close\r\n\r\n<h1>Bad\x20Message\x20400</h1><pre>reason:\x
+SF:20Illegal\x20character\x20CNTL=0x0</pre>")%r(Help,A0,"HTTP/1\.1\x20400\
+SF:x20Bad\x20Request\r\nContent-Type:\x20text/html;charset=iso-8859-1\r\nC
+SF:ontent-Length:\x2049\r\nConnection:\x20close\r\n\r\n<h1>Bad\x20Message\
+SF:x20400</h1><pre>reason:\x20No\x20URI</pre>")%r(SSLSessionReq,B5,"HTTP/1
+SF:\.1\x20400\x20Bad\x20Request\r\nContent-Type:\x20text/html;charset=iso-
+SF:8859-1\r\nContent-Length:\x2070\r\nConnection:\x20close\r\n\r\n<h1>Bad\
+SF:x20Message\x20400</h1><pre>reason:\x20Illegal\x20character\x20CNTL=0x16
+SF:</pre>")%r(TerminalServerCookie,B4,"HTTP/1\.1\x20400\x20Bad\x20Request\
+SF:r\nContent-Type:\x20text/html;charset=iso-8859-1\r\nContent-Length:\x20
+SF:69\r\nConnection:\x20close\r\n\r\n<h1>Bad\x20Message\x20400</h1><pre>re
+SF:ason:\x20Illegal\x20character\x20CNTL=0x3</pre>");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port61611-TCP:V=7.93%I=7%D=12/24%Time=694C32BF%P=x86_64-pc-linux-gnu%r(
+SF:NULL,155,"\0\0\x01Q\x01ActiveMQ\0\0\0\x0c\x01\0\0\x01\?\0\0\0\r\0\x11St
+SF:ackTraceEnabled\x01\x01\0\x0fPlatformDetails\t\0\x04Java\0\x0cCacheEnab
+SF:led\x01\x01\0\x11TcpNoDelayEnabled\x01\x01\0\x12SizePrefixDisabled\x01\
+SF:0\0\tCacheSize\x05\0\0\x04\0\0\x0cProviderName\t\0\x08ActiveMQ\0\x14Tig
+SF:htEncodingEnabled\x01\x01\0\x0cMaxFrameSize\x06\0\0\0\0\x06@\0\0\0\x15M
+SF:axInactivityDuration\x06\0\0\0\0\0\0u0\0\x20MaxInactivityDurationInital
+SF:Delay\x06\0\0\0\0\0\0'\x10\0\x13MaxFrameSizeEnabled\x01\x01\0\x0fProvid
+SF:erVersion\t\0\x056\.1\.0");
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+OS fingerprint not ideal because: Missing a closed TCP port so results incomplete
+No OS matches for host
+TCP/IP fingerprint:
+SCAN(V=7.93%E=4%D=12/24%OT=8161%CT=%CU=35484%PV=N%DS=8%DC=T%G=N%TM=694C32DD%P=x86_64-pc-linux-gnu)
+SEQ(SP=108%GCD=1%ISR=10C%TI=Z%II=Z%TS=20)
+OPS(O1=M528ST11NW7%O2=M528ST11NW7%O3=M528NNT11NW7%O4=M528ST11NW7%O5=M528ST11NW7%O6=M528ST11)
+WIN(W1=FF78%W2=FF78%W3=FF78%W4=FF78%W5=FF78%W6=FF78)
+ECN(R=Y%DF=Y%T=3C%W=FCA8%O=M528NNSNW7%CC=Y%Q=)
+T1(R=Y%DF=Y%T=3C%S=O%A=S+%F=AS%RD=0%Q=)
+T2(R=N)
+T3(R=N)
+T4(R=N)
+U1(R=Y%DF=N%T=6C%IPL=38%UN=0%RIPL=G%RID=G%RIPCK=G%RUCK=6780%RUD=G)
+IE(R=Y%DFI=N%T=6C%CD=Z)
+
+Uptime guess: 0.000 days (since Wed Dec 24 08:36:49 2025)
+Network Distance: 8 hops
+TCP Sequence Prediction: Difficulty=260 (Good luck!)
+IP ID Sequence Generation: All zeros
+
+TRACEROUTE (using port 8161/tcp)
+HOP RTT       ADDRESS
+1   0.30 ms   10.20.30.1
+2   10.20 ms  int-1.kanhhiad01m.netops.charter.com (142.254.191.89)
+3   ...
+4   10.35 ms  lag-36.mcr11milnhixd.netops.charter.com (72.129.46.246)
+5   54.25 ms  lag-31.rcr01lsancarc.netops.charter.com (72.129.45.0)
+6   54.38 ms  tge9-1.crlscaij03h.socal.rr.com (72.129.1.105)
+7   ...
+8   107.19 ms 130.139.184.35.bc.googleusercontent.com (35.184.139.130)
+
+Read data files from: /usr/bin/../share/nmap
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Wed Dec 24 08:37:17 2025 -- 1 IP address (1 host up) scanned in 47.34 seconds

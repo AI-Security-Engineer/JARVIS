@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.93 scan initiated Wed Dec 24 08:36:30 2025 as: nmap -vvv -p 8161,61611 -4 -Pn -sV -O -A -&#45;script=banner,vuln -vvvvv -oA ActiveMQ 35.184.139.130 -->
+<nmaprun scanner="nmap" args="nmap -vvv -p 8161,61611 -4 -Pn -sV -O -A -&#45;script=banner,vuln -vvvvv -oA ActiveMQ 35.184.139.130" start="1766601390" startstr="Wed Dec 24 08:36:30 2025" version="7.93" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="2" services="8161,61611"/>
+<verbose level="8"/>
+<debugging level="0"/>
+<taskbegin task="NSE" time="1766601391"/>
+<taskend task="NSE" time="1766601401"/>
+<taskbegin task="NSE" time="1766601401"/>
+<taskend task="NSE" time="1766601401"/>
+<taskbegin task="Parallel DNS resolution of 1 host." time="1766601401"/>
+<taskend task="Parallel DNS resolution of 1 host." time="1766601401"/>
+<taskbegin task="SYN Stealth Scan" time="1766601401"/>
+<taskend task="SYN Stealth Scan" time="1766601401" extrainfo="2 total ports"/>
+<taskbegin task="Service scan" time="1766601401"/>
+<taskend task="Service scan" time="1766601418" extrainfo="2 services on 1 host"/>
+<taskbegin task="Traceroute" time="1766601422"/>
+<taskend task="Traceroute" time="1766601425"/>
+<taskbegin task="Parallel DNS resolution of 5 hosts." time="1766601425"/>
+<taskend task="Parallel DNS resolution of 5 hosts." time="1766601427"/>
+<taskbegin task="NSE" time="1766601427"/>
+<taskend task="NSE" time="1766601437"/>
+<taskbegin task="NSE" time="1766601437"/>
+<taskend task="NSE" time="1766601437"/>
+<host starttime="1766601401" endtime="1766601437"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="35.184.139.130" addrtype="ipv4"/>
+<hostnames>
+<hostname name="130.139.184.35.bc.googleusercontent.com" type="PTR"/>
+</hostnames>
+<ports><port protocol="tcp" portid="8161"><state state="open" reason="syn-ack" reason_ttl="54"/><service name="patrol-snmp" servicefp="SF-Port8161-TCP:V=7.93%I=7%D=12/24%Time=694C32C5%P=x86_64-pc-linux-gnu%r(GetRequest,DC,&quot;HTTP/1\.1\x20302\x20Found\r\nDate:\x20Wed,\x2024\x20Dec\x202025\x2018:36:53\x20GMT\r\nX-FRAME-OPTIONS:\x20SAMEORIGIN\r\nX-XSS-Protection:\x201;\x20mode=block\r\nX-Content-Type-Options:\x20nosniff\r\nLocation:\x20http://10\.129\.0\.231:8161/index\.html\r\nContent-Length:\x200\r\n\r\n&quot;)%r(HTTPOptions,9E,&quot;HTTP/1\.1\x20404\x20Not\x20Found\r\nDate:\x20Wed,\x2024\x20Dec\x202025\x2018:36:53\x20GMT\r\nX-FRAME-OPTIONS:\x20SAMEORIGIN\r\nX-XSS-Protection:\x201;\x20mode=block\r\nX-Content-Type-Options:\x20nosniff\r\n\r\n&quot;)%r(RTSPRequest,B8,&quot;HTTP/1\.1\x20505\x20HTTP\x20Version\x20Not\x20Supported\r\nContent-Type:\x20text/html;charset=iso-8859-1\r\nContent-Length:\x2058\r\nConnection:\x20close\r\n\r\n&lt;h1&gt;Bad\x20Message\x20505&lt;/h1&gt;&lt;pre&gt;reason:\x20Unknown\x20Version&lt;/pre&gt;&quot;)%r(RPCCheck,B6,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nContent-Type:\x20text/html;charset=iso-8859-1\r\nContent-Length:\x2071\r\nConnection:\x20close\r\n\r\n&lt;h1&gt;Bad\x20Message\x20400&lt;/h1&gt;&lt;pre&gt;reason:\x20Illegal\x20character\x20OTEXT=0x80&lt;/pre&gt;&quot;)%r(DNSVersionBindReqTCP,B4,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nContent-Type:\x20text/html;charset=iso-8859-1\r\nContent-Length:\x2069\r\nConnection:\x20close\r\n\r\n&lt;h1&gt;Bad\x20Message\x20400&lt;/h1&gt;&lt;pre&gt;reason:\x20Illegal\x20character\x20CNTL=0x0&lt;/pre&gt;&quot;)%r(DNSStatusRequestTCP,B4,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nContent-Type:\x20text/html;charset=iso-8859-1\r\nContent-Length:\x2069\r\nConnection:\x20close\r\n\r\n&lt;h1&gt;Bad\x20Message\x20400&lt;/h1&gt;&lt;pre&gt;reason:\x20Illegal\x20character\x20CNTL=0x0&lt;/pre&gt;&quot;)%r(Help,A0,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nContent-Type:\x20text/html;charset=iso-8859-1\r\nContent-Length:\x2049\r\nConnection:\x20close\r\n\r\n&lt;h1&gt;Bad\x20Message\x20400&lt;/h1&gt;&lt;pre&gt;reason:\x20No\x20URI&lt;/pre&gt;&quot;)%r(SSLSessionReq,B5,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nContent-Type:\x20text/html;charset=iso-8859-1\r\nContent-Length:\x2070\r\nConnection:\x20close\r\n\r\n&lt;h1&gt;Bad\x20Message\x20400&lt;/h1&gt;&lt;pre&gt;reason:\x20Illegal\x20character\x20CNTL=0x16&lt;/pre&gt;&quot;)%r(TerminalServerCookie,B4,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nContent-Type:\x20text/html;charset=iso-8859-1\r\nContent-Length:\x2069\r\nConnection:\x20close\r\n\r\n&lt;h1&gt;Bad\x20Message\x20400&lt;/h1&gt;&lt;pre&gt;reason:\x20Illegal\x20character\x20CNTL=0x3&lt;/pre&gt;&quot;);" method="table" conf="3"/><script id="fingerprint-strings" output="&#xa;  DNSStatusRequestTCP, DNSVersionBindReqTCP: &#xa;    HTTP/1.1 400 Bad Request&#xa;    Content-Type: text/html;charset=iso-8859-1&#xa;    Content-Length: 69&#xa;    Connection: close&#xa;    &lt;h1&gt;Bad Message 400&lt;/h1&gt;&lt;pre&gt;reason: Illegal character CNTL=0x0&lt;/pre&gt;&#xa;  GetRequest: &#xa;    HTTP/1.1 302 Found&#xa;    Date: Wed, 24 Dec 2025 18:36:53 GMT&#xa;    X-FRAME-OPTIONS: SAMEORIGIN&#xa;    X-XSS-Protection: 1; mode=block&#xa;    X-Content-Type-Options: nosniff&#xa;    Location: http://10.129.0.231:8161/index.html&#xa;    Content-Length: 0&#xa;  HTTPOptions: &#xa;    HTTP/1.1 404 Not Found&#xa;    Date: Wed, 24 Dec 2025 18:36:53 GMT&#xa;    X-FRAME-OPTIONS: SAMEORIGIN&#xa;    X-XSS-Protection: 1; mode=block&#xa;    X-Content-Type-Options: nosniff&#xa;  Help: &#xa;    HTTP/1.1 400 Bad Request&#xa;    Content-Type: text/html;charset=iso-8859-1&#xa;    Content-Length: 49&#xa;    Connection: close&#xa;    &lt;h1&gt;Bad Message 400&lt;/h1&gt;&lt;pre&gt;reason: No URI&lt;/pre&gt;&#xa;  RPCCheck: &#xa;    HTTP/1.1 400 Bad Request&#xa;    Content-Type: text/html;charset=iso-8859-1&#xa;    Content-Length: 71&#xa;    Connection: close&#xa;    &lt;h1&gt;Bad Message 400&lt;/h1&gt;&lt;pre&gt;reason: Illegal character OTEXT=0x80&lt;/pre&gt;&#xa;  RTSPRequest: &#xa;    HTTP/1.1 505 HTTP Version Not Supported&#xa;    Content-Type: text/html;charset=iso-8859-1&#xa;    Content-Length: 58&#xa;    Connection: close&#xa;    &lt;h1&gt;Bad Message 505&lt;/h1&gt;&lt;pre&gt;reason: Unknown Version&lt;/pre&gt;&#xa;  SSLSessionReq: &#xa;    HTTP/1.1 400 Bad Request&#xa;    Content-Type: text/html;charset=iso-8859-1&#xa;    Content-Length: 70&#xa;    Connection: close&#xa;    &lt;h1&gt;Bad Message 400&lt;/h1&gt;&lt;pre&gt;reason: Illegal character CNTL=0x16&lt;/pre&gt;&#xa;  TerminalServerCookie: &#xa;    HTTP/1.1 400 Bad Request&#xa;    Content-Type: text/html;charset=iso-8859-1&#xa;    Content-Length: 69&#xa;    Connection: close&#xa;    &lt;h1&gt;Bad Message 400&lt;/h1&gt;&lt;pre&gt;reason: Illegal character CNTL=0x3&lt;/pre&gt;"><elem key="DNSStatusRequestTCP, DNSVersionBindReqTCP">&#xa;    HTTP/1.1 400 Bad Request&#xa;    Content-Type: text/html;charset=iso-8859-1&#xa;    Content-Length: 69&#xa;    Connection: close&#xa;    &lt;h1&gt;Bad Message 400&lt;/h1&gt;&lt;pre&gt;reason: Illegal character CNTL=0x0&lt;/pre&gt;</elem>
+<elem key="GetRequest">&#xa;    HTTP/1.1 302 Found&#xa;    Date: Wed, 24 Dec 2025 18:36:53 GMT&#xa;    X-FRAME-OPTIONS: SAMEORIGIN&#xa;    X-XSS-Protection: 1; mode=block&#xa;    X-Content-Type-Options: nosniff&#xa;    Location: http://10.129.0.231:8161/index.html&#xa;    Content-Length: 0</elem>
+<elem key="HTTPOptions">&#xa;    HTTP/1.1 404 Not Found&#xa;    Date: Wed, 24 Dec 2025 18:36:53 GMT&#xa;    X-FRAME-OPTIONS: SAMEORIGIN&#xa;    X-XSS-Protection: 1; mode=block&#xa;    X-Content-Type-Options: nosniff</elem>
+<elem key="Help">&#xa;    HTTP/1.1 400 Bad Request&#xa;    Content-Type: text/html;charset=iso-8859-1&#xa;    Content-Length: 49&#xa;    Connection: close&#xa;    &lt;h1&gt;Bad Message 400&lt;/h1&gt;&lt;pre&gt;reason: No URI&lt;/pre&gt;</elem>
+<elem key="RPCCheck">&#xa;    HTTP/1.1 400 Bad Request&#xa;    Content-Type: text/html;charset=iso-8859-1&#xa;    Content-Length: 71&#xa;    Connection: close&#xa;    &lt;h1&gt;Bad Message 400&lt;/h1&gt;&lt;pre&gt;reason: Illegal character OTEXT=0x80&lt;/pre&gt;</elem>
+<elem key="RTSPRequest">&#xa;    HTTP/1.1 505 HTTP Version Not Supported&#xa;    Content-Type: text/html;charset=iso-8859-1&#xa;    Content-Length: 58&#xa;    Connection: close&#xa;    &lt;h1&gt;Bad Message 505&lt;/h1&gt;&lt;pre&gt;reason: Unknown Version&lt;/pre&gt;</elem>
+<elem key="SSLSessionReq">&#xa;    HTTP/1.1 400 Bad Request&#xa;    Content-Type: text/html;charset=iso-8859-1&#xa;    Content-Length: 70&#xa;    Connection: close&#xa;    &lt;h1&gt;Bad Message 400&lt;/h1&gt;&lt;pre&gt;reason: Illegal character CNTL=0x16&lt;/pre&gt;</elem>
+<elem key="TerminalServerCookie">&#xa;    HTTP/1.1 400 Bad Request&#xa;    Content-Type: text/html;charset=iso-8859-1&#xa;    Content-Length: 69&#xa;    Connection: close&#xa;    &lt;h1&gt;Bad Message 400&lt;/h1&gt;&lt;pre&gt;reason: Illegal character CNTL=0x3&lt;/pre&gt;</elem>
+</script></port>
+<port protocol="tcp" portid="61611"><state state="open" reason="syn-ack" reason_ttl="53"/><service name="apachemq" product="ActiveMQ OpenWire transport" servicefp="SF-Port61611-TCP:V=7.93%I=7%D=12/24%Time=694C32BF%P=x86_64-pc-linux-gnu%r(NULL,155,&quot;\0\0\x01Q\x01ActiveMQ\0\0\0\x0c\x01\0\0\x01\?\0\0\0\r\0\x11StackTraceEnabled\x01\x01\0\x0fPlatformDetails\t\0\x04Java\0\x0cCacheEnabled\x01\x01\0\x11TcpNoDelayEnabled\x01\x01\0\x12SizePrefixDisabled\x01\0\0\tCacheSize\x05\0\0\x04\0\0\x0cProviderName\t\0\x08ActiveMQ\0\x14TightEncodingEnabled\x01\x01\0\x0cMaxFrameSize\x06\0\0\0\0\x06@\0\0\0\x15MaxInactivityDuration\x06\0\0\0\0\0\0u0\0\x20MaxInactivityDurationInitalDelay\x06\0\0\0\0\0\0&apos;\x10\0\x13MaxFrameSizeEnabled\x01\x01\0\x0fProviderVersion\t\0\x056\.1\.0&quot;);" method="probed" conf="10"/><script id="banner" output="\x00\x00\x01Q\x01ActiveMQ\x00\x00\x00\x0C\x01\x00\x00\x01?\x00\&#xa;x00\x00\x0D\x00\x11StackTraceEnabled\x01\x01\x00\x0FPlatformDetails\x09&#xa;\x00\x04Java\x00\x0CCacheEnabled\x01\x01\x00\x11TcpNoDelayEnabled\x01\x&#xa;01\x00\x12SizePrefixDisabled\x01\x00\x00\x09CacheSize\x05\x00\x00\x04\x&#xa;00\x00\x0CProviderName\x09\x00\x08ActiveMQ\x00\x14TightEncodingEnabled\&#xa;x01\x01\x00\x0CMaxFrameSize\x06\x00\x00\x00\x00\x06@\x00\x00\x00\x15Max&#xa;InactivityDuration\x06\x00\x00\x00\x00\x00\x00u0\x00 MaxInactivityDurat&#xa;ionInitalDelay\x06\x00\x00\x00\x00\x00\x00&apos;\x10\x00\x13MaxFrameSizeEnab&#xa;led\x01\x01\x00\x0FProviderVersion\x09\x00\x056.1.0"/><script id="fingerprint-strings" output="&#xa;  NULL: &#xa;    ActiveMQ&#xa;    StackTraceEnabled&#xa;    PlatformDetails &#xa;    Java&#xa;    CacheEnabled&#xa;    TcpNoDelayEnabled&#xa;    SizePrefixDisabled&#xa;    CacheSize&#xa;    ProviderName &#xa;    ActiveMQ&#xa;    TightEncodingEnabled&#xa;    MaxFrameSize&#xa;    MaxInactivityDuration&#xa;    MaxInactivityDurationInitalDelay&#xa;    MaxFrameSizeEnabled&#xa;    ProviderVersion &#xa;    6.1.0"><elem key="NULL">&#xa;    ActiveMQ&#xa;    StackTraceEnabled&#xa;    PlatformDetails &#xa;    Java&#xa;    CacheEnabled&#xa;    TcpNoDelayEnabled&#xa;    SizePrefixDisabled&#xa;    CacheSize&#xa;    ProviderName &#xa;    ActiveMQ&#xa;    TightEncodingEnabled&#xa;    MaxFrameSize&#xa;    MaxInactivityDuration&#xa;    MaxInactivityDurationInitalDelay&#xa;    MaxFrameSizeEnabled&#xa;    ProviderVersion &#xa;    6.1.0</elem>
+</script></port>
+</ports>
+<os><portused state="open" proto="tcp" portid="8161"/>
+<portused state="closed" proto="udp" portid="35484"/>
+<osfingerprint fingerprint="SCAN(V=7.93%E=4%D=12/24%OT=8161%CT=%CU=35484%PV=N%DS=8%DC=T%G=N%TM=694C32DD%P=x86_64-pc-linux-gnu)&#xa;SEQ(SP=108%GCD=1%ISR=10C%TI=Z%II=Z%TS=20)&#xa;OPS(O1=M528ST11NW7%O2=M528ST11NW7%O3=M528NNT11NW7%O4=M528ST11NW7%O5=M528ST11NW7%O6=M528ST11)&#xa;WIN(W1=FF78%W2=FF78%W3=FF78%W4=FF78%W5=FF78%W6=FF78)&#xa;ECN(R=Y%DF=Y%T=3C%W=FCA8%O=M528NNSNW7%CC=Y%Q=)&#xa;T1(R=Y%DF=Y%T=3C%S=O%A=S+%F=AS%RD=0%Q=)&#xa;T2(R=N)&#xa;T3(R=N)&#xa;T4(R=N)&#xa;U1(R=Y%DF=N%T=6C%IPL=38%UN=0%RIPL=G%RID=G%RIPCK=G%RUCK=6780%RUD=G)&#xa;IE(R=Y%DFI=N%T=6C%CD=Z)&#xa;"/>
+</os>
+<uptime seconds="28" lastboot="Wed Dec 24 08:36:49 2025"/>
+<distance value="8"/>
+<tcpsequence index="260" difficulty="Good luck!" values="E3E94EC2,481AA187,3E103580,7167064B,8DD5901B,391B4C89"/>
+<ipidsequence class="All zeros" values="0,0,0,0,0,0"/>
+<tcptssequence class="other" values="56F4F7CD,9A908B5D,9A908BBF,7A8492CD,7A849334,9A908CEC"/>
+<trace port="8161" proto="tcp">
+<hop ttl="1" ipaddr="10.20.30.1" rtt="0.30"/>
+<hop ttl="2" ipaddr="142.254.191.89" rtt="10.20" host="int-1.kanhhiad01m.netops.charter.com"/>
+<hop ttl="4" ipaddr="72.129.46.246" rtt="10.35" host="lag-36.mcr11milnhixd.netops.charter.com"/>
+<hop ttl="5" ipaddr="72.129.45.0" rtt="54.25" host="lag-31.rcr01lsancarc.netops.charter.com"/>
+<hop ttl="6" ipaddr="72.129.1.105" rtt="54.38" host="tge9-1.crlscaij03h.socal.rr.com"/>
+<hop ttl="8" ipaddr="35.184.139.130" rtt="107.19" host="130.139.184.35.bc.googleusercontent.com"/>
+</trace>
+<times srtt="104914" rttvar="2656" to="115538"/>
+</host>
+<taskbegin task="NSE" time="1766601437"/>
+<taskend task="NSE" time="1766601437"/>
+<taskbegin task="NSE" time="1766601437"/>
+<taskend task="NSE" time="1766601437"/>
+<runstats><finished time="1766601437" timestr="Wed Dec 24 08:37:17 2025" summary="Nmap done at Wed Dec 24 08:37:17 2025; 1 IP address (1 host up) scanned in 47.34 seconds" elapsed="47.34" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

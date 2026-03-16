@@ -1,0 +1,1927 @@
+{
+  "generated": "2025-12-11T19:39:24.099650",
+  "total_duplicate_files": 240,
+  "total_duplicate_groups": 41,
+  "screenshots_to_recapture": [
+    {
+      "repository_name": "ARCHIVE_6_1_0_32BIT",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/ARCHIVE_6_1_0_32BIT",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-ARCHIVE_6_1_0_32BIT.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_ARCHIVE_6_1_0_32BIT_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "ARCHIVE_6_2_0",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/ARCHIVE_6_2_0",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-ARCHIVE_6_2_0.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_ARCHIVE_6_2_0_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "Archive-6-2-0",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/Archive-6-2-0",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-Archive-6-2-0.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_Archive-6-2-0_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "Archive-Media-Viewer-7_0",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/Archive-Media-Viewer-7_0",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-Archive-Media-Viewer-7_0.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_Archive-Media-Viewer-7_0_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "Atlassian-mcp-server",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/Atlassian-mcp-server",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-Atlassian-mcp-server.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_Atlassian-mcp-server_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "CheckPrinterPOC",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/CheckPrinterPOC",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-CheckPrinterPOC.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_CheckPrinterPOC_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "ECPIX_W19_19C",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/ECPIX_W19_19C",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-ECPIX_W19_19C.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_ECPIX_W19_19C_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "Fraud-Detection-In-Digital-Banking",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/Fraud-Detection-In-Digital-Banking",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-Fraud-Detection-In-Digital-Banking.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_Fraud-Detection-In-Digital-Banking_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "IMA-6_3-2024",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/IMA-6_3-2024",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-IMA-6_3-2024.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_IMA-6_3-2024_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "IMA-Pubs-2024",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/IMA-Pubs-2024",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-IMA-Pubs-2024.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_IMA-Pubs-2024_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "ITM-System-Requirements",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/ITM-System-Requirements",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-ITM-System-Requirements.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_ITM-System-Requirements_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "ITM_Server_Workstation_Install-Config_Guide",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/ITM_Server_Workstation_Install-Config_Guide",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-ITM_Server_Workstation_Install-Config_Guide.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_ITM_Server_Workstation_Install-Config_Guide_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "MCP-Servers-Package",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/MCP-Servers-Package",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-MCP-Servers-Package.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_MCP-Servers-Package_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "NEW-6-2-1-ArchivePubs",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/NEW-6-2-1-ArchivePubs",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-NEW-6-2-1-ArchivePubs.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_NEW-6-2-1-ArchivePubs_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "NEW-6-2-1-WebViewPubs",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/NEW-6-2-1-WebViewPubs",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-NEW-6-2-1-WebViewPubs.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_NEW-6-2-1-WebViewPubs_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "NEW-6-3-WebViewPubs",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/NEW-6-3-WebViewPubs",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-NEW-6-3-WebViewPubs.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_NEW-6-3-WebViewPubs_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "Network-Manager-Report-UG",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/Network-Manager-Report-UG",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-Network-Manager-Report-UG.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_Network-Manager-Report-UG_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "OUTDATEDTellerNow",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/OUTDATEDTellerNow",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-OUTDATEDTellerNow.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_OUTDATEDTellerNow_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "Online-Cheque-DD-clearance-using-Blockchain",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/Online-Cheque-DD-clearance-using-Blockchain",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-Online-Cheque-DD-clearance-using-Blockchain.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_Online-Cheque-DD-clearance-using-Blockchain_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "Online-Scheduler-for-Banking",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/Online-Scheduler-for-Banking",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-Online-Scheduler-for-Banking.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_Online-Scheduler-for-Banking_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "SIST-RT-solution",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/SIST-RT-solution",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-SIST-RT-solution.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_SIST-RT-solution_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "SIST-Research-And-Development",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/SIST-Research-And-Development",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-SIST-Research-And-Development.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_SIST-Research-And-Development_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "Slack-MCP-Server",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/Slack-MCP-Server",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-Slack-MCP-Server.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_Slack-MCP-Server_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "Smart-banking-with-cognitive-services",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/Smart-banking-with-cognitive-services",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-Smart-banking-with-cognitive-services.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_Smart-banking-with-cognitive-services_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "Smart_Cheques",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/Smart_Cheques",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-Smart_Cheques.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_Smart_Cheques_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "TG-5-4-0-2024",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/TG-5-4-0-2024",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-TG-5-4-0-2024.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_TG-5-4-0-2024_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "TG-TGOC",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/TG-TGOC",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-TG-TGOC.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_TG-TGOC_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "TM-Perl_Source",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/TM-Perl_Source",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-TM-Perl_Source.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_TM-Perl_Source_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "TellerNow",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/TellerNow",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-TellerNow.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_TellerNow_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "Vidyo-Guides",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/Vidyo-Guides",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-Vidyo-Guides.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_Vidyo-Guides_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "Vidyo-Install-Guides",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/Vidyo-Install-Guides",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-Vidyo-Install-Guides.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_Vidyo-Install-Guides_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "Vidyo-Server-Upgrade-Guide",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/Vidyo-Server-Upgrade-Guide",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-Vidyo-Server-Upgrade-Guide.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_Vidyo-Server-Upgrade-Guide_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "WebView-6-2-1",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/WebView-6-2-1",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-WebView-6-2-1.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_WebView-6-2-1_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "WebView-6-2-2",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/WebView-6-2-2",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-WebView-6-2-2.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_WebView-6-2-2_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "WindowSocketDemoApp",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/WindowSocketDemoApp",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-WindowSocketDemoApp.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_WindowSocketDemoApp_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "WindowSocketServerDemoApp",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/WindowSocketServerDemoApp",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-WindowSocketServerDemoApp.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_WindowSocketServerDemoApp_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "accelerator",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/accelerator",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-accelerator.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_accelerator_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "alexa-digital-banking-skill",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/alexa-digital-banking-skill",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-alexa-digital-banking-skill.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_alexa-digital-banking-skill_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "aptraclear_publications",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/aptraclear_publications",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-aptraclear_publications.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_aptraclear_publications_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "archive_publications",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/archive_publications",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-archive_publications.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_archive_publications_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "axcards-events-library",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/axcards-events-library",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-axcards-events-library.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_axcards-events-library_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "banker-branch-config-api",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/banker-branch-config-api",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-banker-branch-config-api.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_banker-branch-config-api_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "banking-sw-interactiveteller",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/banking-sw-interactiveteller",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-banking-sw-interactiveteller.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_banking-sw-interactiveteller_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "banking-therapists",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/banking-therapists",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-banking-therapists.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_banking-therapists_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "branch-e2e-automation",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/branch-e2e-automation",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-branch-e2e-automation.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_branch-e2e-automation_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "branch-guard-frontend",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/branch-guard-frontend",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-branch-guard-frontend.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_branch-guard-frontend_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "build-financial",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/build-financial",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-build-financial.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_build-financial_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "candescent-flare-template",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/candescent-flare-template",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-candescent-flare-template.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_candescent-flare-template_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "candescent-liftandshift-cloudbuild-jobs",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/candescent-liftandshift-cloudbuild-jobs",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-candescent-liftandshift-cloudbuild-jobs.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_candescent-liftandshift-cloudbuild-jobs_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "citc-docs",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/citc-docs",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-citc-docs.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_citc-docs_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "clamav",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/clamav",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-clamav.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_clamav_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "cloud-image-pipeline",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/cloud-image-pipeline",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-cloud-image-pipeline.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_cloud-image-pipeline_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collab-api-toolkit-library",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collab-api-toolkit-library",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collab-api-toolkit-library.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collab-api-toolkit-library_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collab-atm-channel-adapter",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collab-atm-channel-adapter",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collab-atm-channel-adapter.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collab-atm-channel-adapter_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collab-atm-package-builder",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collab-atm-package-builder",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collab-atm-package-builder.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collab-atm-package-builder_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collab-chat-service",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collab-chat-service",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collab-chat-service.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collab-chat-service_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collab-content-harvest-logger",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collab-content-harvest-logger",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collab-content-harvest-logger.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collab-content-harvest-logger_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collab-event-split-service",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collab-event-split-service",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collab-event-split-service.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collab-event-split-service_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collab-frontend-contact-center-service",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collab-frontend-contact-center-service",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collab-frontend-contact-center-service.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collab-frontend-contact-center-service_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collab-jenkins-lib",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collab-jenkins-lib",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collab-jenkins-lib.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collab-jenkins-lib_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collab-media-harvest-container",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collab-media-harvest-container",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collab-media-harvest-container.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collab-media-harvest-container_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collab-media-library",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collab-media-library",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collab-media-library.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collab-media-library_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collab-monitoring-service",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collab-monitoring-service",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collab-monitoring-service.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collab-monitoring-service_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collab-poc-reporting-dataflow",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collab-poc-reporting-dataflow",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collab-poc-reporting-dataflow.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collab-poc-reporting-dataflow_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collab-remote-device-service",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collab-remote-device-service",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collab-remote-device-service.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collab-remote-device-service_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collab-report-plugin-tellerstatus",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collab-report-plugin-tellerstatus",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collab-report-plugin-tellerstatus.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collab-report-plugin-tellerstatus_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collab-twilio-integration-service",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collab-twilio-integration-service",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collab-twilio-integration-service.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collab-twilio-integration-service_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collaboration-service",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collaboration-service",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collaboration-service.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collaboration-service_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "collaboration-test-app",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/collaboration-test-app",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-collaboration-test-app.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_collaboration-test-app_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "couldflare",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/couldflare",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-couldflare.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_couldflare_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-alarm-service",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-alarm-service",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-alarm-service.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-alarm-service_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-api-security-gateway",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-api-security-gateway",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-api-security-gateway.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-api-security-gateway_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-automated-deployment-misc",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-automated-deployment-misc",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-automated-deployment-misc.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-automated-deployment-misc_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-base-image-corretto",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-base-image-corretto",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-base-image-corretto.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-base-image-corretto_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-base-image-ubuntu",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-base-image-ubuntu",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-base-image-ubuntu.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-base-image-ubuntu_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-cashbox",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-cashbox",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-cashbox.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-cashbox_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-cashbox-exporter",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-cashbox-exporter",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-cashbox-exporter.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-cashbox-exporter_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-cashbox-setup",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-cashbox-setup",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-cashbox-setup.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-cashbox-setup_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-cassandra-cleanup",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-cassandra-cleanup",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-cassandra-cleanup.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-cassandra-cleanup_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-configuration-base-saas",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-configuration-base-saas",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-configuration-base-saas.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-configuration-base-saas_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-configuration-loader",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-configuration-loader",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-configuration-loader.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-configuration-loader_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-configuration-test",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-configuration-test",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-configuration-test.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-configuration-test_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-consumer-service",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-consumer-service",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-consumer-service.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-consumer-service_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-core-adapter-citi",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-core-adapter-citi",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-core-adapter-citi.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-core-adapter-citi_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-core-adapter-cleartouch",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-core-adapter-cleartouch",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-core-adapter-cleartouch.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-core-adapter-cleartouch_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-core-adapter-common",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-core-adapter-common",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-core-adapter-common.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-core-adapter-common_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-core-adapter-dna",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-core-adapter-dna",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-core-adapter-dna.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-core-adapter-dna_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-core-adapter-fis",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-core-adapter-fis",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-core-adapter-fis.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-core-adapter-fis_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-core-adapter-keystone",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-core-adapter-keystone",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-core-adapter-keystone.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-core-adapter-keystone_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-core-adapter-pnc",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-core-adapter-pnc",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-core-adapter-pnc.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-core-adapter-pnc_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-core-adapter-portico-ess",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-core-adapter-portico-ess",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-core-adapter-portico-ess.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-core-adapter-portico-ess_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-core-adapter-precision",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-core-adapter-precision",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-core-adapter-precision.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-core-adapter-precision_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-core-adapter-premier",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-core-adapter-premier",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-core-adapter-premier.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-core-adapter-premier_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-core-adapter-symxchange",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-core-adapter-symxchange",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-core-adapter-symxchange.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-core-adapter-symxchange_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-core-adapter-wintrust",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-core-adapter-wintrust",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-core-adapter-wintrust.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-core-adapter-wintrust_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-core-adapter-xp2",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-core-adapter-xp2",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-core-adapter-xp2.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-core-adapter-xp2_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-core-auth-lib",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-core-auth-lib",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-core-auth-lib.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-core-auth-lib_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-cxi-fx-adapter",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-cxi-fx-adapter",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-cxi-fx-adapter.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-cxi-fx-adapter_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-defenders-sandbox",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-defenders-sandbox",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-defenders-sandbox.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-defenders-sandbox_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-deferred-record-processor",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-deferred-record-processor",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-deferred-record-processor.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-deferred-record-processor_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-deployment-dataload",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-deployment-dataload",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-deployment-dataload.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-deployment-dataload_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-developer",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-developer",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-developer.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-developer_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-ej-exporter",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-ej-exporter",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-ej-exporter.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-ej-exporter_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-elasticsearch-bulkload",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-elasticsearch-bulkload",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-elasticsearch-bulkload.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-elasticsearch-bulkload_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-external-notification-adapter-api",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-external-notification-adapter-api",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-external-notification-adapter-api.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-external-notification-adapter-api_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-external-notification-service",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-external-notification-service",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-external-notification-service.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-external-notification-service_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-file-encryption",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-file-encryption",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-file-encryption.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-file-encryption_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-foundation-api-lite",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-foundation-api-lite",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-foundation-api-lite.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-foundation-api-lite_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-foundation-warm-up",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-foundation-warm-up",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-foundation-warm-up.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-foundation-warm-up_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-fraud-detector",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-fraud-detector",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-fraud-detector.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-fraud-detector_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-git-server",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-git-server",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-git-server.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-git-server_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-kubernetes-deployment",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-kubernetes-deployment",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-kubernetes-deployment.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-kubernetes-deployment_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-lite-postman",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-lite-postman",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-lite-postman.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-lite-postman_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-parent",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-parent",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-parent.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-parent_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-renovate-configurations",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-renovate-configurations",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-renovate-configurations.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-renovate-configurations_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-report-engine",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-report-engine",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-report-engine.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-report-engine_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-session",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-session",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-session.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-session_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-sftp-client",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-sftp-client",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-sftp-client.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-sftp-client_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-tcr-cashware-agent",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-tcr-cashware-agent",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-tcr-cashware-agent.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-tcr-cashware-agent_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-tcr-cashware-agent-automation",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-tcr-cashware-agent-automation",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-tcr-cashware-agent-automation.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-tcr-cashware-agent-automation_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-teller-bot",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-teller-bot",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-teller-bot.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-teller-bot_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-tenant-data-validator",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-tenant-data-validator",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-tenant-data-validator.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-tenant-data-validator_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-test-auth-server",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-test-auth-server",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-test-auth-server.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-test-auth-server_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-transaction-counter-report",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-transaction-counter-report",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-transaction-counter-report.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-transaction-counter-report_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-transaction-sist-ui-automation",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-transaction-sist-ui-automation",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-transaction-sist-ui-automation.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-transaction-sist-ui-automation_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-transaction-ui",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-transaction-ui",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-transaction-ui.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-transaction-ui_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-transaction-ui-dryrun",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-transaction-ui-dryrun",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-transaction-ui-dryrun.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-transaction-ui-dryrun_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-transaction-ui-hackathon",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-transaction-ui-hackathon",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-transaction-ui-hackathon.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-transaction-ui-hackathon_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-tx-hogan-simulator",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-tx-hogan-simulator",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-tx-hogan-simulator.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-tx-hogan-simulator_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-tx-hogan-simulator-dryrun",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-tx-hogan-simulator-dryrun",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-tx-hogan-simulator-dryrun.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-tx-hogan-simulator-dryrun_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-tx-nginx",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-tx-nginx",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-tx-nginx.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-tx-nginx_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-tx-soap-mock",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-tx-soap-mock",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-tx-soap-mock.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-tx-soap-mock_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-ui-micro-frontend-template",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-ui-micro-frontend-template",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-ui-micro-frontend-template.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-ui-micro-frontend-template_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "csp-ui-semantic-release",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/csp-ui-semantic-release",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-csp-ui-semantic-release.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_csp-ui-semantic-release_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "dbk-apex-dev-portal-promotions",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/dbk-apex-dev-portal-promotions",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-dbk-apex-dev-portal-promotions.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_dbk-apex-dev-portal-promotions_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "dbk-demo-data-pipelines",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/dbk-demo-data-pipelines",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-dbk-demo-data-pipelines.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_dbk-demo-data-pipelines_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "dbk-perf-NxGFMISAdminPortlet",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/dbk-perf-NxGFMISAdminPortlet",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-dbk-perf-NxGFMISAdminPortlet.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_dbk-perf-NxGFMISAdminPortlet_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "dbk-sre-blueprints",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/dbk-sre-blueprints",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-dbk-sre-blueprints.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_dbk-sre-blueprints_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "dbk-sre-shared-workflows",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/dbk-sre-shared-workflows",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-dbk-sre-shared-workflows.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_dbk-sre-shared-workflows_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "dbk-sre-template-iac",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/dbk-sre-template-iac",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-dbk-sre-template-iac.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_dbk-sre-template-iac_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "deprecated-fin-csp-global-iac",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/deprecated-fin-csp-global-iac",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-deprecated-fin-csp-global-iac.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_deprecated-fin-csp-global-iac_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "deprecated-fin-dynatrace-one-agent",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/deprecated-fin-dynatrace-one-agent",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-deprecated-fin-dynatrace-one-agent.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_deprecated-fin-dynatrace-one-agent_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "digitalassetbuilder",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/digitalassetbuilder",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-digitalassetbuilder.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_digitalassetbuilder_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "digitalbanking-kyc",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/digitalbanking-kyc",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-digitalbanking-kyc.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_digitalbanking-kyc_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "eCheck",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/eCheck",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-eCheck.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_eCheck_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "enhanced-teller",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/enhanced-teller",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-enhanced-teller.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_enhanced-teller_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-action-branch-report",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-action-branch-report",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-action-branch-report.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-action-branch-report_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-action-validate-pr",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-action-validate-pr",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-action-validate-pr.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-action-validate-pr_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-action-validate-pr-jy",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-action-validate-pr-jy",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-action-validate-pr-jy.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-action-validate-pr-jy_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-base-image-busybox",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-base-image-busybox",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-base-image-busybox.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-base-image-busybox_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-carbon-black-operator",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-carbon-black-operator",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-carbon-black-operator.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-carbon-black-operator_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-chart-manifests",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-chart-manifests",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-chart-manifests.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-chart-manifests_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-clamav",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-clamav",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-clamav.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-clamav_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-clamav-mirror",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-clamav-mirror",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-clamav-mirror.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-clamav-mirror_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-cloud-armor",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-cloud-armor",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-cloud-armor.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-cloud-armor_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-csp-cloud-architecture",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-csp-cloud-architecture",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-csp-cloud-architecture.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-csp-cloud-architecture_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-developer-machine",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-developer-machine",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-developer-machine.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-developer-machine_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-iac",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-iac",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-iac.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-iac_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-infrastructure-common",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-infrastructure-common",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-infrastructure-common.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-infrastructure-common_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-jenkins-agent-base",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-jenkins-agent-base",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-jenkins-agent-base.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-jenkins-agent-base_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-jenkins-config",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-jenkins-config",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-jenkins-config.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-jenkins-config_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-jenkins-leader",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-jenkins-leader",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-jenkins-leader.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-jenkins-leader_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-jenkins-pipeline",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-jenkins-pipeline",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-jenkins-pipeline.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-jenkins-pipeline_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-kafka",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-kafka",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-kafka.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-kafka_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-newman-collections",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-newman-collections",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-newman-collections.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-newman-collections_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-nodejs",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-nodejs",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-nodejs.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-nodejs_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-orchestration-iac",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-orchestration-iac",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-orchestration-iac.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-orchestration-iac_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-orchestration-iac-3",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-orchestration-iac-3",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-orchestration-iac-3.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-orchestration-iac-3_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-orchestration-iac-4",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-orchestration-iac-4",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-orchestration-iac-4.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-orchestration-iac-4_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-orchestration-iac-5",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-orchestration-iac-5",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-orchestration-iac-5.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-orchestration-iac-5_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-orchestration-iac-8",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-orchestration-iac-8",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-orchestration-iac-8.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-orchestration-iac-8_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-orchestration-jenkins",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-orchestration-jenkins",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-orchestration-jenkins.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-orchestration-jenkins_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-prometheus",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-prometheus",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-prometheus.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-prometheus_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-rabbitmq",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-rabbitmq",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-rabbitmq.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-rabbitmq_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-slo-tf",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-slo-tf",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-slo-tf.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-slo-tf_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-sre-auditing-scripts",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-sre-auditing-scripts",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-sre-auditing-scripts.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-sre-auditing-scripts_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-sre-deployments-report",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-sre-deployments-report",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-sre-deployments-report.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-sre-deployments-report_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-sre-maintenance",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-sre-maintenance",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-sre-maintenance.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-sre-maintenance_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-sre-maintenance-atleos",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-sre-maintenance-atleos",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-sre-maintenance-atleos.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-sre-maintenance-atleos_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-sre-slackbot",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-sre-slackbot",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-sre-slackbot.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-sre-slackbot_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-tf-fis-cbs-global",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-tf-fis-cbs-global",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-tf-fis-cbs-global.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-tf-fis-cbs-global_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "fin-zookeeper",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/fin-zookeeper",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-fin-zookeeper.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_fin-zookeeper_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "flare-comm",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/flare-comm",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-flare-comm.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_flare-comm_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "generic-workspace-service",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/generic-workspace-service",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-generic-workspace-service.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_generic-workspace-service_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "genesys-spa",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/genesys-spa",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-genesys-spa.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_genesys-spa_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "gsre-ansible",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/gsre-ansible",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-gsre-ansible.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_gsre-ansible_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "gsre-compute-images",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/gsre-compute-images",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-gsre-compute-images.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_gsre-compute-images_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "gsre-terraform-modules-gcp",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/gsre-terraform-modules-gcp",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-gsre-terraform-modules-gcp.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_gsre-terraform-modules-gcp_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "gsre-terraform-modules-gcp1",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/gsre-terraform-modules-gcp1",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-gsre-terraform-modules-gcp1.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_gsre-terraform-modules-gcp1_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "iSat-apps",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/iSat-apps",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-iSat-apps.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_iSat-apps_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "iat_help_online",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/iat_help_online",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-iat_help_online.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_iat_help_online_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "image-storage-service",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/image-storage-service",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-image-storage-service.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_image-storage-service_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "interactive-tutorial-teller-ui",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/interactive-tutorial-teller-ui",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-interactive-tutorial-teller-ui.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_interactive-tutorial-teller-ui_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "itel-infrastructure-smartoffice",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/itel-infrastructure-smartoffice",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-itel-infrastructure-smartoffice.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_itel-infrastructure-smartoffice_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "itel-staging",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/itel-staging",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-itel-staging.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_itel-staging_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "ncr-banking-helpdesk",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/ncr-banking-helpdesk",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-ncr-banking-helpdesk.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_ncr-banking-helpdesk_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "ncr-senior-banking",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/ncr-senior-banking",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-ncr-senior-banking.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_ncr-senior-banking_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "ncr-seniors-banking",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/ncr-seniors-banking",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-ncr-seniors-banking.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_ncr-seniors-banking_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "new-transaction-gateway",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/new-transaction-gateway",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-new-transaction-gateway.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_new-transaction-gateway_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "notification-service",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/notification-service",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-notification-service.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_notification-service_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "palo-alto",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/palo-alto",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-palo-alto.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_palo-alto_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "passport-base-docker-images",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/passport-base-docker-images",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-passport-base-docker-images.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_passport-base-docker-images_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "passport-enhanced-teller",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/passport-enhanced-teller",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-passport-enhanced-teller.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_passport-enhanced-teller_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "passport-ncrmobile",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/passport-ncrmobile",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-passport-ncrmobile.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_passport-ncrmobile_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "passport-ncrmobile-client",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/passport-ncrmobile-client",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-passport-ncrmobile-client.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_passport-ncrmobile-client_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "passport-review-ui",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/passport-review-ui",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-passport-review-ui.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_passport-review-ui_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "passport-teller-ui",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/passport-teller-ui",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-passport-teller-ui.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_passport-teller-ui_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "passport-user-services",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/passport-user-services",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-passport-user-services.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_passport-user-services_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "passport-user-services-fork",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/passport-user-services-fork",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-passport-user-services-fork.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_passport-user-services-fork_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "passport_checkimage",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/passport_checkimage",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-passport_checkimage.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_passport_checkimage_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "remote-assistant-channel-adapter",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/remote-assistant-channel-adapter",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-remote-assistant-channel-adapter.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_remote-assistant-channel-adapter_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "sample-Githubapi",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/sample-Githubapi",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-sample-Githubapi.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_sample-Githubapi_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "sist-isat-backend-clone",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/sist-isat-backend-clone",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-sist-isat-backend-clone.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_sist-isat-backend-clone_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "site24x7",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/site24x7",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-site24x7.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_site24x7_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "spl-InteractiveServicesUS4GProduct",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/spl-InteractiveServicesUS4GProduct",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-spl-InteractiveServicesUS4GProduct.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_spl-InteractiveServicesUS4GProduct_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "spl-bussrv-AS2Core",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/spl-bussrv-AS2Core",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-spl-bussrv-AS2Core.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_spl-bussrv-AS2Core_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "spl-bussrv-AssistanceSrv",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/spl-bussrv-AssistanceSrv",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-spl-bussrv-AssistanceSrv.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_spl-bussrv-AssistanceSrv_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "spl-chnapp-Cnsmr-AssistanceFlowExtensions",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/spl-chnapp-Cnsmr-AssistanceFlowExtensions",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-spl-chnapp-Cnsmr-AssistanceFlowExtensions.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_spl-chnapp-Cnsmr-AssistanceFlowExtensions_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "spl-chnapp-Supv-BranchSupportTasks",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/spl-chnapp-Supv-BranchSupportTasks",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-spl-chnapp-Supv-BranchSupportTasks.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_spl-chnapp-Supv-BranchSupportTasks_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "spl-chnapp-supv-IBConfigTasks",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/spl-chnapp-supv-IBConfigTasks",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-spl-chnapp-supv-IBConfigTasks.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_spl-chnapp-supv-IBConfigTasks_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "sreg-gcp-modules",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/sreg-gcp-modules",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-sreg-gcp-modules.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_sreg-gcp-modules_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "task-coordinator",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/task-coordinator",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-task-coordinator.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_task-coordinator_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "techstack",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/techstack",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-techstack.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_techstack_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "teller-client-library-demo",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/teller-client-library-demo",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-teller-client-library-demo.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_teller-client-library-demo_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "teller-translator",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/teller-translator",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-teller-translator.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_teller-translator_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "tg-notification-client",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/tg-notification-client",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-tg-notification-client.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_tg-notification-client_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "tg-notification-service",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/tg-notification-service",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-tg-notification-service.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_tg-notification-service_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "tg-sequence-app",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/tg-sequence-app",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-tg-sequence-app.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_tg-sequence-app_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "tg-sequence-client",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/tg-sequence-client",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-tg-sequence-client.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_tg-sequence-client_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "tg-sequence-service",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/tg-sequence-service",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-tg-sequence-service.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_tg-sequence-service_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "tg-wds-app",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/tg-wds-app",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-tg-wds-app.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_tg-wds-app_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "tg-wds-client",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/tg-wds-client",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-tg-wds-client.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_tg-wds-client_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "tg-wds-service",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/tg-wds-service",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-tg-wds-service.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_tg-wds-service_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "tg-x9-exporter-app",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/tg-x9-exporter-app",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-tg-x9-exporter-app.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_tg-x9-exporter-app_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "tm-java",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/tm-java",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-tm-java.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_tm-java_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "ui-cds-docs",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/ui-cds-docs",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-ui-cds-docs.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_ui-cds-docs_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "venafi",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/venafi",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-venafi.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_venafi_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "webview-ui",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/webview-ui",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-webview-ui.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_webview-ui_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "webview_api",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/webview_api",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-webview_api.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_webview_api_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    },
+    {
+      "repository_name": "xpayments",
+      "repository_url": "https://github.com/dfh-swt-banking-DRYRUN/xpayments",
+      "screenshot_path": "/tmp/cursor/screenshots/repo-xpayments.png",
+      "assessment_file": "/home/augustine/Cursor_Projects/JARVIS/Projects/GitHub-Organization-Security/reports/assessments/dfh-swt-banking-DRYRUN_xpayments_assessment.yaml",
+      "status": "pending",
+      "recaptured": false
+    }
+  ]
+}

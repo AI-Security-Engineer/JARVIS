@@ -1,0 +1,32 @@
+---
+- name: Deploy nightly backup script
+  template:
+    src: jarvis-nightly-backup.sh.j2
+    dest: "{{ backup_script }}"
+    mode: "0755"
+
+- name: Ensure systemd user directory
+  file:
+    path: "{{ ansible_env.HOME }}/.config/systemd/user"
+    state: directory
+    mode: "0755"
+
+- name: Deploy backup service
+  template:
+    src: jarvis-backup.service.j2
+    dest: "{{ ansible_env.HOME }}/.config/systemd/user/jarvis-backup.service"
+    mode: "0644"
+
+- name: Deploy backup timer
+  template:
+    src: jarvis-backup.timer.j2
+    dest: "{{ ansible_env.HOME }}/.config/systemd/user/jarvis-backup.timer"
+    mode: "0644"
+
+- name: Enable and start backup timer
+  systemd:
+    name: jarvis-backup.timer
+    enabled: true
+    state: started
+    daemon_reload: true
+    scope: user
